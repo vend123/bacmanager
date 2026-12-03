@@ -1,0 +1,70 @@
+# BACManager
+
+> BACnet and Modbus commissioning tool for Windows 10/11: BACnet/IP, BACnet MS/TP over RS-485 and BACnet/SC, plus Modbus RTU and TCP, dashboards and a BACnet / Modbus / MQTT gateway. $149 one-time with 12 months of free updates, 14-day free trial, no subscription, no per-point fees, offline.
+
+BACManager is a native Windows desktop application from E-Netter OÜ (Estonia), the BACnet sibling of [ModbusManager](https://modbusmanager.com/). It discovers BACnet devices, browses and writes their objects with the priority array in view, edits schedules, reads trend logs and alarms, decodes the traffic, and polls the Modbus meters of the same building. The site publishes points lists and setup guides for more than 20 BACnet devices, each with a free ready-made workspace file.
+
+## Licence and editions
+
+- BACManager, $149 one-time: perpetual, one machine, 12 months of free updates. Everything below is included.
+- Runtime, $39 per machine: a dashboard designed in BACManager, run full screen on OEM equipment (kiosk mode, opens BACnet by itself).
+- Trial: 14 days, every feature, no account.
+- Languages: English, German, Spanish, French, Portuguese, Ukrainian, Chinese, Polish, Estonian.
+- Platform: Windows 10/11, 64-bit.
+
+## Start here
+
+- [Home, download and pricing](https://bacmanager.com/): what the tool does and the free trial
+- [User manual](https://bacmanager.com/manual.html): every view of the current version, with PDF
+- [Workspaces](https://bacmanager.com/workspace.html): the .json file with dashboard, tags, BACnet points and script; moving one to your device instance
+- [BACnet device guides](https://bacmanager.com/bacnet-devices.html): index of all device points lists
+- [YABE alternative](https://bacmanager.com/bacnet-explorer-alternative.html) and [CAS BACnet Explorer alternative](https://bacmanager.com/cas-bacnet-explorer-alternative.html): comparisons
+
+## Features
+
+- [BACnet scanner and discovery](https://bacmanager.com/bacnet-scanner.html): whoIs, every object of a device, devices behind routers
+- [BACnet MS/TP over RS-485](https://bacmanager.com/bacnet-mstp-rs485.html): a real master node in the token ring
+- [BBMD and foreign device registration](https://bacmanager.com/bacnet-bbmd-foreign-device.html): BACnet broadcasts across subnets
+- [BACnet/SC Secure Connect](https://bacmanager.com/bacnet-sc-secure-connect.html): hub connection with PEM or PFX certificates, failover hub
+- [Priority array](https://bacmanager.com/bacnet-priority-array.html): the 16 priorities, why a write does not stick, relinquishing a slot
+- [Schedule and calendar editor](https://bacmanager.com/bacnet-schedule-editor.html): weekly grid and exception schedules
+- [Trend Log reader](https://bacmanager.com/bacnet-trend-log.html): ReadRange, chart, CSV, gap-free History
+- [Alarms](https://bacmanager.com/bacnet-alarms.html): event notifications, GetEventInformation, AcknowledgeAlarm
+- [Traffic analyzer](https://bacmanager.com/bacnet-traffic-analyzer.html): decoded requests, answer times, Error / Reject / Abort, MS/TP frames, .pcap
+- [BACnet / Modbus / MQTT gateway](https://bacmanager.com/bacnet-modbus-gateway.html): Modbus meters as a BACnet device, BACnet points as a Modbus map
+- [BACnet to MQTT and Home Assistant](https://bacmanager.com/bacnet-to-mqtt-home-assistant.html): one retained topic per point, discovery, writes at a set priority
+- [BACnet HMI Runtime for OEM equipment](https://bacmanager.com/bacnet-hmi-runtime.html): $39 per machine
+
+## Device guides: chillers, rooftop units, air handlers and boilers
+
+- [Trane Symbio 700](https://bacmanager.com/trane-symbio-700-bacnet.html): rooftop unit, rotary address, the priority 14 rule
+- [Carrier AquaSnap 30RC](https://bacmanager.com/carrier-30rc-bacnet.html): BACnet menu off from the factory, device ID 1600001
+- [Daikin MicroTech III](https://bacmanager.com/daikin-microtech-iii-bacnet.html): chillers, priority 8 writes
+- [York YLAA](https://bacmanager.com/york-ylaa-bacnet.html): instance = address x 100 + offset
+- [Liebert iCOM](https://bacmanager.com/liebert-icom-bacnet.html): IntelliSlot Unity card, relinquish trap
+- [AAON VCCX2](https://bacmanager.com/aaon-vccx2-bacnet.html): overrides released by 65535
+- [Lennox CORE](https://bacmanager.com/lennox-core-bacnet.html): the 5-minute backup rule
+- [Systemair Access](https://bacmanager.com/systemair-access-bacnet.html): Geniox air handlers, BMS watchdog
+- [Swegon GOLD](https://bacmanager.com/swegon-gold-bacnet.html): IQlogic, device ID 0 from the factory
+- [KMC Conquest VAV](https://bacmanager.com/kmc-conquest-vav-bacnet.html): BAC-9001A, which setpoints to write
+- [Lochinvar Crest](https://bacmanager.com/lochinvar-crest-bacnet.html): boiler, MTR-01 board, BAS timer
+- [Daikin iTM](https://bacmanager.com/daikin-itm-bacnet.html) and [Mitsubishi AE-200](https://bacmanager.com/mitsubishi-ae200-bacnet.html): VRF BACnet gateways
+
+## Device guides: drives, pumps, valves, meters and routers
+
+- [ABB ACH580](https://bacmanager.com/abb-ach580-bacnet.html): MS/TP, group 58, EFB comm loss 6681
+- [Danfoss VLT FC 102](https://bacmanager.com/danfoss-fc102-bacnet.html): native MS/TP, terminal 27, alarm 17
+- [Siemens SINAMICS G120P](https://bacmanager.com/siemens-g120p-bacnet.html): macro 110, F01910
+- [Yaskawa HV600](https://bacmanager.com/yaskawa-hv600-bacnet.html): instance in hex across H5-14 / H5-15
+- [Schneider Altivar ATV600](https://bacmanager.com/schneider-atv600-bacnet.html): VW3A3725, 1 s fieldbus timeout
+- [Grundfos MAGNA3 with CIM 300 / 500](https://bacmanager.com/grundfos-cim-bacnet.html): instance 227000 + MAC, watchdog
+- [Wilo-Stratos MAXO with CIF](https://bacmanager.com/wilo-cif-bacnet.html): no ReadPropertyMultiple on MS/TP
+- [Belimo Energy Valve](https://bacmanager.com/belimo-energy-valve-bacnet.html): protocol None from the factory
+- [Accuenergy Acuvim II](https://bacmanager.com/acuvim-ii-bacnet.html): 71 analog inputs
+- [Contemporary Controls BASrouter](https://bacmanager.com/basrouter-bacnet-router.html): MS/TP to BACnet/IP, network numbers
+
+## Optional
+
+- [Licence terms](https://bacmanager.com/license-terms.html)
+- [Privacy policy](https://bacmanager.com/privacy.html)
+- Support: support@bacmanager.com
