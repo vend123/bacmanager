@@ -338,7 +338,7 @@
           "resetVal": 1,
           "resetBack": 0,
           "resetMs": 1000,
-          "fbTimeout": 10,
+          "fbTimeout": 40,
           "askFirst": true,
           "items": [
             {
