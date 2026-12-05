@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BACnet HMI Dashboard Software for Windows | BACManager</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<meta name="description" content="Build a live BACnet operator dashboard on Windows: air handlers, chillers, VRF, meters and PID loops bound to BACnet objects, writes at a priority you choose. No server, one-time licence.">
+<meta name="keywords" content="BACnet HMI, BACnet dashboard, BACnet HMI software, BACnet operator panel, BACnet graphics Windows, AHU dashboard BACnet, BACnet SCADA alternative">
+<meta name="author" content="BACManager">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://bacmanager.com/bacnet-hmi-dashboard.html">
+<meta property="og:title" content="BACnet HMI dashboard for Windows">
+<meta property="og:site_name" content="BACManager">
+<meta property="og:description" content="Bind dashboard elements to BACnet objects and run it as your operator panel. No server, no subscription.">
+<meta property="og:url" content="https://bacmanager.com/bacnet-hmi-dashboard.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://bacmanager.com/og-hmi-dashboard.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BACnet HMI dashboard for Windows">
+<meta name="twitter:description" content="Bind dashboard elements to BACnet objects and run it as your operator panel. No server, no subscription.">
+<meta name="twitter:image" content="https://bacmanager.com/og-hmi-dashboard.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "BACnet HMI Dashboard Software for Windows",
+    "description": "Build a live BACnet operator dashboard on Windows: air handlers, chillers, VRF, meters and PID loops bound to BACnet objects, writes at a priority you choose. No server, one-time licence.",
+    "url": "https://bacmanager.com/bacnet-hmi-dashboard.html",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": {
+      "@type": "Organization",
+      "name": "BACManager",
+      "url": "https://bacmanager.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "BACManager",
+      "url": "https://bacmanager.com"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "BACManager",
+      "operatingSystem": "Windows 10, Windows 11",
+      "applicationCategory": "DeveloperApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "149",
+        "priceCurrency": "USD"
+      },
+      "url": "https://bacmanager.com/"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I build a BACnet HMI without a BMS server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. BACManager reads the BACnet objects itself, on BACnet/IP or MS/TP, and draws the dashboard on the same Windows PC. There is no server, database or web front end to install."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which BACnet objects can a dashboard element show?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The present value of analog, binary and multi-state inputs, outputs and values. Ready workspaces bind them for you; in your own, you pick the device, the object type and the instance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "At which priority does BACManager write?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At priority 8 unless you choose another for the point. The BACnet priority element shows which priority holds a point now, so a manual override does not go unnoticed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can one dashboard mix BACnet and Modbus?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Elements can be bound to BACnet points and to Modbus registers in the same workspace."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I put the dashboard on a panel PC?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Export it as a runtime package and install it on the panel PC. It starts full screen and opens BACnet by itself; a Runtime licence is $39 per machine."
+        }
+      }
+    ]
+  }
+]
+</script>
+<style>
+:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
+.mono{font-family:'IBM Plex Mono',monospace}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--enclosure2);z-index:100}
+.logo{font-family:'Saira Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--amber-ink)}
+.nav-links{display:flex;gap:1.1rem;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.04em;color:var(--muted);flex-wrap:wrap;align-items:center}
+.nav-links a{color:inherit;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--safety);padding:0.5rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.nav-cta:hover{color:#fff}
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--safety) 0 14px,var(--ink) 14px 28px)}
+.hero{padding:4rem 3rem 3.5rem;max-width:1140px;margin:0 auto}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.9rem}
+.hero h1{font-family:'Saira Condensed',sans-serif;font-size:3rem;font-weight:700;line-height:1;color:var(--ink);margin-bottom:1rem;letter-spacing:0.01em;text-transform:uppercase;max-width:760px}
+.hero h1 .accent{color:var(--amber-ink)}
+.hero-desc{font-size:1rem;color:var(--body);line-height:1.7;margin-bottom:1.8rem;max-width:660px}
+.hero-ctas{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn-primary{background:var(--run);color:#fff;padding:0.75rem 1.8rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer}
+.btn-primary:hover{background:#186040}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.btn-ghost:hover{background:var(--ink);color:var(--safety)}
+.hero-note{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--muted);margin-top:0.7rem}
+.section{padding:3.5rem 3rem;max-width:1140px;margin:0 auto}
+.sec-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem}
+.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;margin-bottom:0.6rem}
+.sec-sub{font-size:0.95rem;color:var(--body);line-height:1.7;margin-bottom:2rem;max-width:680px}
+.divider-line{border:none;border-top:2px solid var(--ink)}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.feat{background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.4rem 1.6rem}
+.feat-icon{font-size:1.6rem;margin-bottom:0.7rem}
+.feat h3{font-family:'Saira Condensed',sans-serif;font-size:1.08rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.5rem}
+.feat p{font-size:0.85rem;color:var(--body);line-height:1.65}
+.way{border-left:3px solid var(--safety);padding:4px 0 4px 18px;margin-bottom:26px}
+.way h3{margin:0 0 6px;font-size:1.15rem;color:var(--ink);font-family:'Saira Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.02em}
+.way p{margin:0;color:var(--body);line-height:1.65;font-size:0.95rem}
+.compare-table{width:100%;border-collapse:collapse;font-size:0.88rem}
+.compare-table th{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase;padding:0.7rem 1rem;border-bottom:2px solid var(--ink);text-align:left;background:var(--enclosure2)}
+.compare-table td{padding:0.65rem 1rem;border-bottom:1px solid var(--steel)}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table .hl{background:rgba(30,122,79,0.06)}
+.faq-list{display:flex;flex-direction:column;gap:0}
+.faq-item{border-top:1px solid var(--steel)}
+.faq-item:last-child{border-bottom:1px solid var(--steel)}
+.faq-q{font-family:'Saira Condensed',sans-serif;font-size:1.05rem;font-weight:600;letter-spacing:0.02em;padding:1.1rem 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q:hover{color:var(--amber-ink)}
+.faq-q .icon{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;flex-shrink:0;transition:transform 0.2s}
+.faq-a{font-size:0.9rem;color:var(--body);line-height:1.75;padding:0 0 1.1rem;display:none}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .icon{transform:rotate(45deg)}
+.cta-strip{background:var(--ink);color:var(--safety);padding:3.5rem 3rem;text-align:center}
+.cta-strip h2{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.6rem}
+.cta-strip p{font-size:0.95rem;color:var(--enclosure);margin-bottom:1.8rem;max-width:540px;margin-left:auto;margin-right:auto}
+.cta-strip .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-cta-yellow{background:var(--safety);color:var(--ink);padding:0.8rem 2rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer}
+.btn-cta-yellow:hover{background:#e09800}
+.btn-cta-outline{background:transparent;color:var(--safety);border:2px solid var(--safety);padding:0.7rem 1.8rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+footer{background:var(--ink);color:var(--steel);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:0.75rem}
+.footer-logo{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:0.05em;text-transform:uppercase}
+footer a{color:var(--steel);text-decoration:none}
+footer a:hover{color:#fff}
+.nav-burger{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink);cursor:pointer;padding:0 0.3rem;line-height:1}
+@media(max-width:768px){
+  nav{padding:0.75rem 1.2rem;flex-wrap:wrap;gap:0.5rem}
+  .nav-burger{display:block;margin-left:auto}
+  nav .nav-links{display:none}
+  nav .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2);border-bottom:2px solid var(--ink);padding:0.8rem 1.2rem;gap:0.7rem;z-index:150}
+  .hero{padding:2.5rem 1.2rem 2rem}
+  .hero h1{font-size:2.2rem}
+  .section{padding:2.5rem 1.2rem}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .cta-strip{padding:2.5rem 1.2rem}
+  footer{padding:1.5rem 1.2rem;flex-direction:column;align-items:flex-start;gap:0.75rem}
+}
+@media(max-width:520px){.feat-grid{grid-template-columns:1fr}}
+@media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;max-width:100%}}
+
+/* family slogan band, slim (2026-10-22) */
+.slogan-band.slim{background:var(--safety,#F2A900);border-bottom:2px solid var(--ink,#16181A);padding:0.5rem 1rem;text-align:center;color:var(--ink,#16181A);display:flex;gap:0.3rem 1rem;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.slogan-band.slim .sb-main{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim .sb-sub{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim a{color:var(--ink,#16181A);font-weight:700}
+@media(max-width:768px){.slogan-band.slim .sb-main{font-size:1.05rem}.slogan-band.slim .sb-sub{display:none}}
+/* ELEMENT GALLERY (3.82) */
+.el-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1140px;margin:0 auto}
+.el-fig{margin:0;background:var(--plate);border:2px solid var(--ink);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
+.el-fig .el-shot{background:#0b1220;aspect-ratio:16/10;padding:0.6rem;box-sizing:border-box}
+.el-fig img{width:100%;height:100%;object-fit:contain;display:block}
+.el-fig figcaption{padding:0.9rem 1.1rem 1.1rem}
+.el-fig .el-name{font-family:'Saira Condensed',sans-serif;font-size:1.05rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.3rem}
+.el-fig .el-desc{font-size:0.83rem;color:var(--body);line-height:1.6}
+.el-note{max-width:820px;margin:1.6rem auto 0;text-align:center;color:var(--body);font-size:0.88rem;line-height:1.7}
+@media(max-width:1000px){.el-gallery{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.el-gallery{grid-template-columns:1fr}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HGQC0VZ6MK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {'ad_storage': 'denied','ad_user_data': 'denied','ad_personalization': 'denied','analytics_storage': 'denied'});
+  try { if (localStorage.getItem('bac_consent') === 'granted') { gtag('consent', 'update', {'analytics_storage': 'granted'}); } } catch(e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-HGQC0VZ6MK');
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org","@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"name": "BACManager","item": "https://bacmanager.com/"},{"@type": "ListItem","position": 2,"name": "Features","item": "https://bacmanager.com/#features"},{"@type": "ListItem","position": 3,"name": "BACnet HMI Dashboard", "item": "https://bacmanager.com/bacnet-hmi-dashboard.html"}]}
+</script>
+<style id="site-nav">
+/* site menu (tools/web-research/site-nav.js) */
+.nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
+.nav-drop-label{cursor:pointer;text-transform:uppercase;white-space:nowrap;color:inherit;display:inline-block}
+.nav-drop.nd-has>.nav-drop-label{color:var(--ink,#16181A);font-weight:600}
+.nav-drop-menu{position:absolute;top:100%;left:0;padding-top:0.6rem;display:none;z-index:200}
+.nav-drop:hover>.nav-drop-menu,.nav-drop:focus-within>.nav-drop-menu{display:block}
+.nd-box{display:flex;flex-direction:column;background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,0.18);padding:0.35rem 0;min-width:210px}
+.nav-drop-menu a,.nd-glabel{display:flex;align-items:center;gap:0.55rem;padding:0.45rem 1rem;white-space:nowrap;text-transform:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.02em;color:var(--ink,#16181A);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.nav-drop-menu a:hover,.nd-glabel:hover,.nd-group:hover>.nd-glabel,.nd-group.open>.nd-glabel{background:var(--safety,#F2A900);color:var(--ink,#16181A)}
+.nav-drop-menu .ni{display:inline-block;width:1.25rem;text-align:center;flex:none;font-size:0.9rem;line-height:1}
+.nav-drop-menu a.nd-sub{padding-left:2.1rem;font-size:0.75rem}
+.nav-drop-menu .nd-hot{color:#9A6700;font-weight:600}
+.nav-drop-menu a[aria-current="page"]{font-weight:700;box-shadow:inset 3px 0 0 var(--safety,#F2A900)}
+.nd-group.nd-has>.nd-glabel{font-weight:700}
+.nd-arrow{margin-left:auto;padding-left:1rem;font-size:0.7rem;color:var(--muted,#5F5E5A);display:inline-block;transform-origin:calc(50% + 0.5rem) 50%}
+.nd-group{position:relative}
+.nd-flyout{display:none;position:absolute;left:100%;top:-0.4rem;padding-left:0.25rem;z-index:210}
+.nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
+.nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
+.nd-box>.nd-head:first-child{border-top:none;margin-top:0}
+/* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
+   wrapped to two or three lines and the download button ran off the screen (2026-11-10).
+   769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
+   901-1100px keeps the row, tighter. The small text download link repeats the button,
+   so it goes in this range, as it already does on phones. */
+@media(min-width:769px) and (max-width:1100px){
+nav{gap:1rem!important;padding-left:1.2rem!important;padding-right:1.2rem!important}
+nav .nav-links{gap:1.1rem!important;letter-spacing:0.02em!important;white-space:nowrap}
+nav>div>a:not(.nav-cta){display:none!important}
+nav .nav-cta{white-space:nowrap;padding:0.45rem 0.9rem!important}
+}
+@media(min-width:769px) and (max-width:900px){
+nav .nav-burger{display:block!important;margin-left:auto}
+nav .nav-links{display:none!important}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15);white-space:normal;margin:0!important}
+}
+@media(max-width:900px){
+nav .nav-links.open{align-items:stretch;text-align:left}
+nav .nav-links.open .nav-drop{padding-bottom:0;margin-bottom:0}
+nav .nav-links.open .nav-drop-label{font-weight:700;color:var(--ink,#16181A)}
+nav .nav-links.open .nav-drop-menu{position:static;display:block;padding:0;margin:0.3rem 0 0.2rem}
+nav .nav-links.open .nd-box{border:none;box-shadow:none;background:none;padding:0;min-width:0}
+nav .nav-links.open .nav-drop-menu a,nav .nav-links.open .nd-glabel{padding:0.4rem 0;font-size:0.82rem;white-space:normal}
+nav .nav-links.open .nav-drop-menu a.nd-sub{padding-left:1.8rem}
+nav .nav-links.open .nd-flyout a[aria-current="page"]{padding-left:0.6rem}
+nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none}
+nav .nav-links.open .nd-group:hover>.nd-flyout,nav .nav-links.open .nd-group:focus-within>.nd-flyout{display:none}
+nav .nav-links.open .nd-group.open>.nd-flyout{display:block}
+nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hover>.nd-glabel{background:none}
+nav .nav-links.open .nd-group.open .nd-arrow{transform:rotate(90deg)}
+nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
+}
+.nav-search{position:relative}
+.nav-search .ns-link{text-decoration:none;display:inline-flex;align-items:center;line-height:1}
+.nav-search .ns-i{display:block}
+.nav-search .ns-link:hover .ns-i,.nav-search .ns-link[aria-current="page"] .ns-i{color:var(--amber-ink,#9A6700)}
+.nav-search .ns-l{display:none}
+nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-size:0.82rem}
+.nav-search .ns-form{display:none;position:relative;margin:0}
+.nav-search .ns-form .ns-i{position:absolute;left:0.55rem;top:50%;transform:translateY(-50%);color:var(--muted,#5F5E5A);pointer-events:none}
+.nav-search .ns-in{width:180px;box-sizing:border-box;font:500 0.76rem 'IBM Plex Mono',monospace;letter-spacing:0.02em;text-transform:none;padding:0.45rem 0.6rem 0.45rem 1.95rem;border:1.5px solid var(--ink,#16181A);border-radius:3px;background:var(--plate,#fff);color:var(--ink,#16181A)}
+.nav-search .ns-in:focus{outline:2px solid var(--safety,#F2A900);outline-offset:1px}
+.nav-search .ns-drop{position:absolute;right:0;top:calc(100% + 0.4rem);width:340px}
+.ns-drop{background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,0.2);z-index:300;padding:0.3rem 0;text-transform:none;letter-spacing:normal;white-space:normal;text-align:left}
+.ns-drop[hidden]{display:none}
+.nav-search .ns-drop a,.nav-search .ns-drop .nd-t,.nav-search .ns-drop .nd-u,.nav-search .ns-drop .nd-none{text-transform:none!important;letter-spacing:normal!important;white-space:normal!important;overflow-wrap:anywhere}
+.ns-drop a{display:block;padding:0.45rem 0.9rem;text-decoration:none;color:var(--ink,#16181A)}
+.ns-drop a.on,.ns-drop a:hover{background:var(--safety,#F2A900)}
+.ns-drop .nd-t{display:block;font:600 0.86rem 'Archivo',sans-serif;line-height:1.3}
+.ns-drop .nd-u{display:block;font:0.66rem 'IBM Plex Mono',monospace;color:var(--muted,#5F5E5A);margin-top:0.1rem}
+.ns-drop .nd-none{padding:0.55rem 0.9rem;font-size:0.82rem;line-height:1.45;color:var(--body,#3d3d3a)}
+.ns-drop .nd-all{border-top:1px solid var(--steel,#B9BDB6);margin-top:0.2rem;font:600 0.7rem 'IBM Plex Mono',monospace;text-transform:uppercase!important;letter-spacing:0.04em!important}
+@media(min-width:1240px){.nav-search .ns-form{display:block}.nav-search .ns-link{display:none}}
+</style>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<div class="hazard"></div>
+
+<nav>
+  <a href="/" class="logo">BAC<span>MANAGER</span></a>
+  <button class="nav-burger" aria-label="Menu" onclick="document.getElementById('navLinks').classList.toggle('open')">&#9776;</button>
+  <ul class="nav-links" id="navLinks">
+    <li class="nav-drop nd-has">
+      <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/bacnet-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>BACnet Scanner</a>
+        <a href="/bacnet-schedule-editor.html"><span class="ni">&#128197;&#65039;</span>Schedule &amp; Calendar Editor</a>
+        <a href="/bacnet-modbus-gateway.html"><span class="ni">&#128256;&#65039;</span>BACnet &harr; Modbus Gateway</a>
+        <a href="/bacnet-to-mqtt-home-assistant.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>BACnet to MQTT</a>
+        <a href="/bacnet-trend-log.html"><span class="ni">&#128200;&#65039;</span>Trend Log Reader</a>
+        <a href="/bacnet-alarms.html"><span class="ni">&#128276;&#65039;</span>Device Alarms</a>
+        <a href="/bacnet-traffic-analyzer.html"><span class="ni">&#128246;&#65039;</span>Traffic Analyzer</a>
+        <a href="/bacnet-sc-secure-connect.html"><span class="ni">&#128272;&#65039;</span>BACnet/SC Secure Connect</a>
+        <a href="/bacnet-hmi-runtime.html"><span class="ni">&#128421;&#65039;</span>BACnet HMI Runtime (OEM)</a>
+        <a href="/#features"><span class="ni">&#128203;&#65039;</span>All features</a>
+      </div></div>
+    </li>
+    <li class="nav-drop">
+      <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <div class="nd-group">
+          <button type="button" class="nd-glabel nd-hot" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128295;&#65039;</span>Device guides<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/bacnet-devices.html">All device guides &rarr;</a>
+            <div class="nd-head">Chillers and rooftop units</div>
+            <a href="/daikin-microtech-iii-bacnet.html">Daikin MicroTech III chiller</a>
+            <a href="/trane-symbio-700-bacnet.html">Trane Symbio 700</a>
+            <a href="/carrier-30rc-bacnet.html">Carrier AquaSnap 30RC</a>
+            <a href="/york-ylaa-bacnet.html">York YLAA chiller</a>
+            <a href="/aaon-vccx2-bacnet.html">AAON VCCX2</a>
+            <a href="/lennox-core-bacnet.html">Lennox CORE</a>
+            <div class="nd-head">Air handling units</div>
+            <a href="/swegon-gold-bacnet.html">Swegon GOLD</a>
+            <a href="/systemair-access-bacnet.html">Systemair Access (Geniox, Topvex)</a>
+            <div class="nd-head">VAV and room controllers</div>
+            <a href="/kmc-conquest-vav-bacnet.html">KMC Conquest VAV</a>
+            <div class="nd-head">Data centre cooling</div>
+            <a href="/liebert-icom-bacnet.html">Vertiv Liebert iCOM</a>
+            <div class="nd-head">Boilers</div>
+            <a href="/lochinvar-crest-bacnet.html">Lochinvar Crest boiler</a>
+            <div class="nd-head">VRF and split systems</div>
+            <a href="/daikin-itm-bacnet.html">Daikin iTM (VRV)</a>
+            <a href="/mitsubishi-ae200-bacnet.html">Mitsubishi AE-200</a>
+            <div class="nd-head">Drives</div>
+            <a href="/abb-ach580-bacnet.html">ABB ACH580</a>
+            <a href="/schneider-atv600-bacnet.html">Schneider ATV600</a>
+            <a href="/siemens-g120p-bacnet.html">Siemens SINAMICS G120P</a>
+            <a href="/danfoss-fc102-bacnet.html">Danfoss VLT FC 102</a>
+            <a href="/yaskawa-hv600-bacnet.html">Yaskawa HV600</a>
+            <div class="nd-head">Pumps and valves</div>
+            <a href="/grundfos-cim-bacnet.html">Grundfos MAGNA3 (CIM)</a>
+            <a href="/wilo-cif-bacnet.html">Wilo Stratos MAXO (CIF)</a>
+            <a href="/belimo-energy-valve-bacnet.html">Belimo Energy Valve</a>
+            <div class="nd-head">Energy meters</div>
+            <a href="/acuvim-ii-bacnet.html">Accuenergy Acuvim II</a>
+            <div class="nd-head">Routers</div>
+            <a href="/basrouter-bacnet-router.html">BASrouter (MS/TP to IP)</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128216;&#65039;</span>BACnet basics<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/bacnet-mstp-rs485.html">MS/TP &amp; RS-485</a>
+            <a href="/bacnet-priority-array.html">Priority Array Explained</a>
+            <a href="/bacnet-bbmd-foreign-device.html">BBMD &amp; Foreign Device</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9878;&#65039;</span>Comparisons<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/bacnet-explorer-alternative.html">Alternative to YABE</a>
+            <a href="/cas-bacnet-explorer-alternative.html">Alternative to CAS</a>
+          </div></div>
+        </div>
+        <a href="/workspace.html"><span class="ni">&#128190;&#65039;</span>Workspaces: open &amp; use</a>
+        <a href="/manual.html"><span class="ni">&#128214;&#65039;</span>User Manual</a>
+      </div></div>
+    </li>
+    <li><a href="/#compare">Why one tool</a></li>
+    <li><a href="/#faq">FAQ</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="https://modbusmanager.com">ModbusManager &#8599;</a></li>
+    <li class="nav-search"><form class="ns-form" role="search" action="/search.html" method="get"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><input class="ns-in" type="search" name="q" placeholder="Search devices…" autocomplete="off" spellcheck="false" aria-label="Search this site"><div class="ns-drop" role="listbox" hidden></div></form><a class="ns-link" href="/search.html" title="Search this site" aria-label="Search this site"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="ns-l">Search</span></a><script src="/search.js" defer></script></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="openBuyModal();return false">Get BACManager</a>
+</nav>
+<div class="slogan-band slim">
+  <span class="sb-main">Every device. One tool. Pay once.</span>
+  <span class="sb-sub">Modbus &middot; BACnet &middot; Siemens S7 &middot; one-time licence &middot; also from us: <a href="https://modbusmanager.com">ModbusManager&nbsp;&#8599;</a></span>
+</div>
+<!-- crumbs (site-crumbs.js) --><style>.sc-crumbs{max-width:1140px;margin:0 auto;padding:.75rem 3rem 0;font-family:'IBM Plex Mono',monospace;font-size:.72rem;line-height:1.5;color:var(--muted,#5F5E5A)}.sc-crumbs a{color:var(--muted,#5F5E5A);text-decoration:none;border-bottom:1px dotted currentColor}.sc-crumbs a:hover{color:var(--ink,#16181A)}.sc-crumbs .sep{margin:0 .45rem;opacity:.7}.sc-crumbs [aria-current]{color:var(--ink,#16181A)}@media(max-width:768px){.sc-crumbs{padding:.6rem 1.2rem 0}}</style><div class="sc-crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">BACManager</a><span class="sep">&rsaquo;</span><a href="/#features">Features</a><span class="sep">&rsaquo;</span><span aria-current="page">HMI Dashboard</span></div><!-- /crumbs -->
+
+<section class="hero">
+  <div class="eyebrow">// BACManager &mdash; HMI dashboard</div>
+  <h1>A BACnet HMI<br><span class="accent">on your own PC</span></h1>
+  <p class="hero-desc">Build a live operator dashboard straight from BACnet objects: drop an air handler, a chiller or a PID faceplate on the canvas, bind it to the controller&rsquo;s points and run it full screen. Setpoints and commands are written at the priority you choose. No BMS server, no subscription.</p>
+  <div class="hero-ctas">
+    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.13/BACManager.Setup.1.4.13.exe" class="btn-primary" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'BACManager-HMI-Hero', 'value': 1})">Download the free trial</a>
+    <a href="#element-gallery" class="btn-ghost">See the elements</a>
+  </div>
+  <p class="hero-note">Windows 10/11 &middot; BACnet/IP and MS/TP, and Modbus too &middot; one-time licence</p>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// from object list to panel</div>
+  <h2 class="sec-title">From the object list to a dashboard</h2>
+  <div style="max-width:820px;margin:0 auto;color:var(--body);line-height:1.8">
+    <p style="margin:0 0 1rem">Discover the devices, open one, and its objects are listed with their present values. Every dashboard element binds to those points: a value, a state text, a setpoint you can write, or a whole piece of equipment with all of its values around it.</p>
+    <p style="margin:0 0 1rem">For many devices there is a ready workspace: open it from the <a href="/bacnet-devices.html" style="color:var(--amber-ink)">device library</a>, point it at your controller, and the dashboard reads it. How workspaces are opened and moved between PCs is on the <a href="/workspace.html" style="color:var(--amber-ink)">workspace page</a>.</p>
+    <p style="margin:0">Next to the dashboard sit the controller&rsquo;s own <a href="/bacnet-trend-log.html" style="color:var(--amber-ink)">trend logs</a>, its <a href="/bacnet-alarms.html" style="color:var(--amber-ink)">alarms</a> and <a href="/bacnet-schedule-editor.html" style="color:var(--amber-ink)">schedules</a>.</p>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- ELEMENT GALLERY (work list 3.82) -->
+<section class="section" id="element-gallery">
+  <div class="sec-label">// straight from the app</div>
+  <h2 class="sec-title">Element gallery</h2>
+  <p style="max-width:820px;margin:0 auto 2rem;text-align:center;color:var(--body);line-height:1.75">Pictures of the dashboard elements taken in BACManager, with live values from a simulated device. Each one is a single element you drop on the canvas and bind to BACnet points.</p>
+  <div class="el-gallery">
+    <figure class="el-fig">
+      <div class="el-shot"><img src="bm-hmi-el-ahu.png" alt="Air handling unit element with live BACnet values" loading="lazy"></div>
+      <figcaption><div class="el-name">Air handling unit</div><div class="el-desc">The unit in section with its air temperatures, coil valves and airflow, each value where it belongs.</div></figcaption>
+    </figure>
+    <figure class="el-fig">
+      <div class="el-shot"><img src="bm-hmi-el-chiller.png" alt="Chiller element with water temperatures and capacity" loading="lazy"></div>
+      <figcaption><div class="el-name">Chiller</div><div class="el-desc">Chilled and condenser water in and out, capacity and compressors on one symbol.</div></figcaption>
+    </figure>
+    <figure class="el-fig">
+      <div class="el-shot"><img src="bm-hmi-el-rtu.png" alt="Rooftop unit element" loading="lazy"></div>
+      <figcaption><div class="el-name">Rooftop unit</div><div class="el-desc">Outdoor, return and supply air with the economizer, the fan and the compressor stages.</div></figcaption>
+    </figure>
+    <figure class="el-fig">
+      <div class="el-shot"><img src="bm-hmi-el-vrf.png" alt="VRF indoor unit element" loading="lazy"></div>
+      <figcaption><div class="el-name">VRF indoor unit</div><div class="el-desc">Mode, fan speed, setpoint, room temperature and the fault code of one indoor unit.</div></figcaption>
+    </figure>
+    <figure class="el-fig">
+      <div class="el-shot"><img src="bm-hmi-el-bacprio.png" alt="BACnet priority element showing the priority in control" loading="lazy"></div>
+      <figcaption><div class="el-name">BACnet priority</div><div class="el-desc">Which priority holds a commanded point now, so a forgotten manual override shows up.</div></figcaption>
+    </figure>
+    <figure class="el-fig">
+      <div class="el-shot"><img src="bm-hmi-el-devtable.png" alt="Device table element" loading="lazy"></div>
+      <figcaption><div class="el-name">Device table</div><div class="el-desc">One row per device of the same kind, with status, values, totals and the faulted ones marked.</div></figcaption>
+    </figure>
+    <figure class="el-fig">
+      <div class="el-shot"><img src="bm-hmi-el-pid.png" alt="PID faceplate element" loading="lazy"></div>
+      <figcaption><div class="el-name">PID faceplate</div><div class="el-desc">Process value, setpoint and output of a loop, with Auto / Manual, bound to a controller’s Loop object or its points.</div></figcaption>
+    </figure>
+    <figure class="el-fig">
+      <div class="el-shot"><img src="bm-hmi-el-annunc.png" alt="Annunciator element with alarm tiles" loading="lazy"></div>
+      <figcaption><div class="el-name">Alarm annunciator</div><div class="el-desc">A tile per alarm or status bit, with the first alarm marked and the unacknowledged ones counted.</div></figcaption>
+    </figure>
+    <figure class="el-fig">
+      <div class="el-shot"><img src="bm-hmi-el-meter3.png" alt="Three-phase meter element" loading="lazy"></div>
+      <figcaption><div class="el-name">Three-phase meter</div><div class="el-desc">Volts, amps, kilowatts and power factor per phase, the totals and the energy.</div></figcaption>
+    </figure>
+  </div>
+  <p class="el-note">Every element comes in two looks: Classic, flat and dense, and Modern, shown here, with cards and depth. The theme is chosen per workspace.</p>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// writing to BACnet</div>
+  <h2 class="sec-title">Writes at a priority you choose</h2>
+  <div style="max-width:820px;margin:0 auto;color:var(--body);line-height:1.8">
+    <p style="margin:0 0 1rem">A setpoint, a slider or a command button writes the point at priority 8 unless you choose another.</p>
+    <p style="margin:0">The <a href="/bacnet-priority-array.html" style="color:var(--amber-ink)">BACnet priority element</a> shows which priority holds a commanded point now. A manual override left at priority 8 by someone else is the most common reason a unit &ldquo;ignores the BMS&rdquo;; on the dashboard it shows at a glance.</p>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// shipping equipment?</div>
+  <h2 class="sec-title">The same dashboard on every unit</h2>
+  <div style="max-width:820px;margin:0 auto;background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem">
+    <p style="color:var(--body);line-height:1.75;margin:0 0 1.1rem">Built a panel for equipment you deliver more than once? Export it as a runtime package and run it full screen and locked on each panel PC &mdash; no editor, a PIN for service, and a $39 Runtime licence per machine.</p>
+    <a href="/bacnet-hmi-runtime.html" style="font-family:'IBM Plex Mono',monospace;font-size:0.8rem;font-weight:600;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase">BACnet HMI Runtime for OEM equipment &rarr;</a>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section" id="faq">
+  <div class="sec-label">// frequently asked questions</div>
+  <h2 class="sec-title">BACnet HMI dashboard &mdash; FAQ</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I build a BACnet HMI without a BMS server?<span class="icon">+</span></div>
+      <div class="faq-a">Yes. BACManager reads the BACnet objects itself, on BACnet/IP or MS/TP, and draws the dashboard on the same Windows PC. There is no server, database or web front end to install.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Which BACnet objects can a dashboard element show?<span class="icon">+</span></div>
+      <div class="faq-a">The present value of analog, binary and multi-state inputs, outputs and values. Ready workspaces bind them for you; in your own, you pick the device, the object type and the instance.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">At which priority does BACManager write?<span class="icon">+</span></div>
+      <div class="faq-a">At priority 8 unless you choose another for the point. The BACnet priority element shows which priority holds a point now, so a manual override does not go unnoticed.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can one dashboard mix BACnet and Modbus?<span class="icon">+</span></div>
+      <div class="faq-a">Yes. Elements can be bound to BACnet points and to Modbus registers in the same workspace.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I put the dashboard on a panel PC?<span class="icon">+</span></div>
+      <div class="faq-a">Export it as a runtime package and install it on the panel PC. It starts full screen and opens BACnet by itself; a Runtime licence is $39 per machine.</div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <h2>Build your BACnet dashboard</h2>
+  <p>Try it on your own controllers, or on BACManager&rsquo;s BACnet simulator, with the free 14-day trial.</p>
+  <div class="ctas">
+    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.13/BACManager.Setup.1.4.13.exe" class="btn-cta-yellow" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'BACManager-HMI-CTA', 'value': 1})">Download the trial</a>
+    <a href="/#pricing" class="btn-cta-outline">See pricing</a>
+  </div>
+</div>
+
+
+<footer class="sf" id="support">
+  <div class="sf-cols">
+    <div class="sf-col"><div class="sf-h">Features</div>
+      <a href="/bacnet-scanner.html">Scanner</a>
+      <a href="/bacnet-schedule-editor.html">Schedule editor</a>
+      <a href="/bacnet-priority-array.html">Priority array</a>
+      <a href="/bacnet-mstp-rs485.html">MS/TP over RS-485</a>
+      <a href="/bacnet-bbmd-foreign-device.html">BBMD &amp; Foreign Device</a>
+      <a href="/bacnet-modbus-gateway.html">Gateway</a>
+      <a href="/bacnet-to-mqtt-home-assistant.html">BACnet to MQTT</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Guides</div>
+      <a href="/bacnet-devices.html">Device guides</a>
+      <a href="/bacnet-explorer-alternative.html">Alternative to YABE</a>
+      <a href="/cas-bacnet-explorer-alternative.html">Alternative to CAS</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Help</div>
+      <a href="/manual.html">User manual</a>
+      <a href="mailto:support@bacmanager.com">Support</a>
+      <a href="/license-terms.html#refund">Refund policy</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Company</div>
+      <a href="/">Home</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/license-terms.html">License terms</a>
+      <a href="https://modbusmanager.com">ModbusManager (Modbus) &#8599;</a>
+    </div>
+  </div>
+  <div class="sf-bot"><span class="sf-logo">BACManager</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;</span><a href="mailto:support@bacmanager.com">support@bacmanager.com</a></div>
+<script id="sf-js">(function(){
+  function box(t){for(var e=t,i=0;e&&i<3;e=e.parentElement,i++){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return e}return null}
+  function check(b){var h=b.previousElementSibling,wide=b.scrollWidth>b.clientWidth+4;
+    if(!h||!h.classList.contains('sf-swipe')){if(!wide)return;h=document.createElement('div');h.className='sf-swipe';h.textContent='Table continues \u2014 swipe sideways \u2192';b.parentNode.insertBefore(h,b);
+      b.addEventListener('scroll',function(){if(b.scrollLeft>20)h.hidden=true},{passive:true})}
+    if(!wide)h.hidden=true;else if(b.scrollLeft<=20)h.hidden=false}
+  function run(){var seen=[];document.querySelectorAll('table').forEach(function(t){var b=box(t);if(b&&seen.indexOf(b)<0){seen.push(b);check(b);if(window.ResizeObserver)new ResizeObserver(function(){check(b)}).observe(b)}})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</footer>
+
+<script>
+function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+function trackDownload(){ if (typeof gtag === 'function') { gtag('event', 'download', { 'event_category': 'Download', 'event_label': 'BACManager-Trial' }); } return true; }
+function openBuyModal(){
+  window.location.href = '/#pricing';
+}
+</script>
+
+<style>
+#bac-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink,#16181A);color:#E6E8E3;border-top:3px solid var(--safety,#F2A900);padding:1rem 1.4rem;display:none;font-family:'Archivo',sans-serif;font-size:0.88rem;line-height:1.5}
+#bac-consent.show{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;justify-content:center}
+#bac-consent p{margin:0;max-width:720px}
+#bac-consent a{color:var(--safety,#F2A900);text-decoration:underline}
+#bac-consent .bac-btns{display:flex;gap:.6rem;flex-shrink:0}
+#bac-consent button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.1rem;border:2px solid var(--safety,#F2A900);border-radius:3px;cursor:pointer}
+#bac-consent .bac-accept{background:var(--safety,#F2A900);color:var(--ink,#16181A);font-weight:600}
+#bac-consent .bac-decline{background:transparent;color:var(--safety,#F2A900)}
+</style>
+<div id="bac-consent" role="dialog" aria-label="Cookie consent">
+  <p>We use Google Analytics cookies to see how the site is used. You can accept or decline &mdash; declining keeps analytics off.</p>
+  <div class="bac-btns">
+    <button class="bac-decline" type="button" onclick="bacConsent(false)">Decline</button>
+    <button class="bac-accept" type="button" onclick="bacConsent(true)">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  function apply(g){ if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage': g?'granted':'denied'}); } }
+  window.bacConsent=function(ok){
+    try{ localStorage.setItem('bac_consent', ok?'granted':'denied'); }catch(e){}
+    apply(ok);
+    var b=document.getElementById('bac-consent'); if(b){ b.classList.remove('show'); }
+  };
+  function init(){
+    var c=null; try{ c=localStorage.getItem('bac_consent'); }catch(e){}
+    if(c==='granted'){ apply(true); }
+    else if(c==='denied'){ apply(false); }
+    else { var b=document.getElementById('bac-consent'); if(b){ b.classList.add('show'); } }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+
+
+<script>
+/* Download buttons (2026-10-26): the installer is fetched on a click, not
+   through the link's href, so crawlers that follow every link no longer count
+   as downloads on GitHub. data-dl is the address without https://.
+   Each click is also counted in our own Google Sheet (Apps Script), cookie
+   consent or not: site, product, version, page, referrer, language, time
+   zone. No cookies, no IP address. The download never waits for it.
+   A workspace (.json or .zip on this site) is counted as product "Workspace" with
+   the file name as its version, a manual (.pdf) as product "Manual"; both
+   download as before. */
+function dlCount(product, version) {
+  try {
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec', JSON.stringify({
+      site: location.hostname, product: product, version: version,
+      page: location.pathname, referrer: document.referrer, lang: navigator.language,
+      tz: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''
+    }));
+  } catch (err) {}
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  var w = e.target.closest('a[href$=".json"], a[href$=".zip"]');
+  if (w) { dlCount('Workspace', (w.getAttribute('href').match(/([^\/]+)\.(?:json|zip)$/) || [])[1] || ''); return; }
+  var m = e.target.closest('a[href$=".pdf"]');
+  if (m) { dlCount('Manual', (m.getAttribute('href').match(/([^\/]+)\.pdf$/) || [])[1] || ''); return; }
+  var a = e.target.closest('a[data-dl]');
+  if (!a || e.defaultPrevented) return;
+  e.preventDefault();
+  var dl = a.getAttribute('data-dl');
+  dlCount(/bacmanager/i.test(dl) ? 'BACManager' : (/Pro\.Setup|pro-v/i.test(dl) ? 'ModbusManager Pro' : 'ModbusManager Standard'),
+    (dl.match(/(\d+(?:\.\d+)+)\.exe$/) || [])[1] || '');
+  window.location.href = 'https://' + dl;
+});
+</script>
+<script src="/count.js" defer></script>
+</body>
+</html>
