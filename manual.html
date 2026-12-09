@@ -8,14 +8,14 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<meta name="description" content="BACManager 1.4.13 manual: BACnet/IP and MS/TP discovery, property browser, priority writes, COV, schedules, EDE, simulator, Modbus, dashboards, gateway and MQTT.">
+<meta name="description" content="BACManager 1.4.14 manual: BACnet/IP and MS/TP discovery, property browser, priority writes, COV, schedules, EDE, simulator, Modbus, dashboards, gateway and MQTT.">
 <meta name="keywords" content="BACManager manual, BACnet explorer documentation, BACnet MS/TP how to, BACnet priority array write, BACnet schedule editor, BACnet EDE export, BACnet Modbus gateway setup, BACnet simulator">
 <meta name="author" content="BACManager">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bacmanager.com/manual.html">
 <meta property="og:title" content="BACManager User Manual &amp; Documentation">
 <meta property="og:site_name" content="BACManager">
-<meta property="og:description" content="The complete BACManager 1.4.13 manual: BACnet/IP and MS/TP, discovery and BBMD, property browser and priorities, COV, schedules, EDE, simulator, Modbus, dashboards, Historian, alarms, gateway with MQTT and Home Assistant, and Runtime.">
+<meta property="og:description" content="The complete BACManager 1.4.14 manual: BACnet/IP and MS/TP, discovery and BBMD, property browser and priorities, COV, schedules, EDE, simulator, Modbus, dashboards, Historian, alarms, gateway with MQTT and Home Assistant, and Runtime.">
 <meta property="og:url" content="https://bacmanager.com/manual.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://bacmanager.com/og-bacmanager.png">
@@ -29,7 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 [
-{"@context":"https://schema.org","@type":"TechArticle","headline":"BACManager User Manual","description":"User manual for BACManager 1.4.13: BACnet/IP and MS/TP discovery, BBMD, property browser, priority-array writes, COV, schedule and calendar editor, EDE export, BACnet simulator, Modbus tools, dashboards with PID faceplate, Historian, alarms, BACnet-Modbus gateway with MQTT and Home Assistant discovery, and Runtime.","url":"https://bacmanager.com/manual.html","datePublished":"2026-10-18","dateModified":"2026-11-17","author":{"@type":"Organization","name":"BACManager","url":"https://bacmanager.com"},"publisher":{"@type":"Organization","name":"BACManager","url":"https://bacmanager.com"},"about":{"@type":"SoftwareApplication","name":"BACManager","operatingSystem":"Windows 10, Windows 11","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"149","priceCurrency":"USD"},"downloadUrl":"https://bacmanager.com/#pricing"}},
+{"@context":"https://schema.org","@type":"TechArticle","headline":"BACManager User Manual","description":"User manual for BACManager 1.4.14: BACnet/IP and MS/TP discovery, BBMD, property browser, priority-array writes, COV, schedule and calendar editor, EDE export, BACnet simulator, Modbus tools, dashboards with PID faceplate, Historian, alarms, BACnet-Modbus gateway with MQTT and Home Assistant discovery, and Runtime.","url":"https://bacmanager.com/manual.html","datePublished":"2026-10-18","dateModified":"2026-11-17","author":{"@type":"Organization","name":"BACManager","url":"https://bacmanager.com"},"publisher":{"@type":"Organization","name":"BACManager","url":"https://bacmanager.com"},"about":{"@type":"SoftwareApplication","name":"BACManager","operatingSystem":"Windows 10, Windows 11","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"149","priceCurrency":"USD"},"downloadUrl":"https://bacmanager.com/#pricing"}},
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Does BACManager work on MS/TP or only BACnet/IP?","acceptedAnswer":{"@type":"Answer","text":"Both. With a USB-RS485 adapter it joins an MS/TP trunk as a master node and does everything it does on BACnet/IP: discover, browse, write with priority, COV, schedules and EDE export."}},
 {"@type":"Question","name":"Which priority does BACManager write with?","acceptedAnswer":{"@type":"Answer","text":"The one you choose in Write priority. Tags, dashboard elements and gateway rows default to 8, Manual Operator. An empty value relinquishes the slot."}},
@@ -324,6 +324,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
         <a href="/bacnet-alarms.html"><span class="ni">&#128276;&#65039;</span>Device Alarms</a>
         <a href="/bacnet-traffic-analyzer.html"><span class="ni">&#128246;&#65039;</span>Traffic Analyzer</a>
         <a href="/bacnet-sc-secure-connect.html"><span class="ni">&#128272;&#65039;</span>BACnet/SC Secure Connect</a>
+        <a href="/bacnet-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>BACnet HMI Dashboard</a>
         <a href="/bacnet-hmi-runtime.html"><span class="ni">&#128421;&#65039;</span>BACnet HMI Runtime (OEM)</a>
         <a href="/#features"><span class="ni">&#128203;&#65039;</span>All features</a>
       </div></div>
@@ -404,12 +405,12 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 <!-- crumbs (site-crumbs.js) --><style>.sc-crumbs{max-width:1140px;margin:0 auto;padding:.75rem 3rem 0;font-family:'IBM Plex Mono',monospace;font-size:.72rem;line-height:1.5;color:var(--muted,#5F5E5A)}.sc-crumbs a{color:var(--muted,#5F5E5A);text-decoration:none;border-bottom:1px dotted currentColor}.sc-crumbs a:hover{color:var(--ink,#16181A)}.sc-crumbs .sep{margin:0 .45rem;opacity:.7}.sc-crumbs [aria-current]{color:var(--ink,#16181A)}@media(max-width:768px){.sc-crumbs{padding:.6rem 1.2rem 0}}</style><div class="sc-crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">BACManager</a><span class="sep">&rsaquo;</span><span aria-current="page">User Manual</span></div><!-- /crumbs -->
 
 <header class="hero">
-  <div class="eyebrow">Documentation &mdash; BACManager v1.4.13 &middot; updated 3 December 2026</div>
+  <div class="eyebrow">Documentation &mdash; BACManager v1.4.14 &middot; updated 3 December 2026</div>
   <h1>BACManager <span class="accent">User Manual</span></h1>
   <p class="hero-desc">How to discover, browse, write and schedule BACnet/IP and MS/TP devices, read Modbus devices in the same window, and build dashboards, logs, alarms and a BACnet&ndash;Modbus gateway with BACManager on Windows. Jump to a topic, or download the manual as a PDF.</p>
   <div class="hero-ctas">
     <a href="/BACManager_UserManual.pdf" class="btn-primary">Download PDF manual</a>
-    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.13/BACManager.Setup.1.4.13.exe" class="btn-ghost" onclick="trackDownload()">Download free trial</a>
+    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.14/BACManager.Setup.1.4.14.exe" class="btn-ghost" onclick="trackDownload()">Download free trial</a>
   </div>
   <p class="hero-note">Free 14-day trial &bull; BACManager &#36;149 one-time &bull; Runtime &#36;39 per machine &bull; Windows 10 / 11</p>
 </header>
@@ -472,7 +473,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 
 <section id="main-window" class="doc-section">
 <h2>The main window</h2>
-<p>The tabs are, in order: <b>BACnet</b> (the explorer, opened at start), <b>Slave sim</b> (the BACnet simulator), then the Modbus tools <b>Registers, Chart, Write, Serial Monitor, Test Center, Slave Scan, Address Scan, Slave</b>, and the shared tools <b>Dashboard, Tags, History, Alarms, Gateway</b>. The toolbar above them belongs to Modbus: Connect, the poll window settings, display options, Workspace, Templates, Print and <b>License</b>. While the BACnet tab is open, the Modbus TX/RX log is hidden and BACnet has its own <a class="inline-link" href="#objects">activity log</a>.</p>
+<p>The tabs are, in order: <b>BACnet</b> (the explorer, opened at start), <b>Slave sim</b> (the BACnet simulator), then the Modbus tools <b>Registers, Chart, Write, Serial Monitor, Test Center, Slave Scan, Address Scan, Slave</b>, and the shared tools <b>Dashboard, Tags, History, Alarms, Gateway</b>. The <b>menu bar</b> holds File, Edit, View, Connection, Tools, Settings and Help. The toolbar belongs to Modbus: Connect, the poll window settings and display options; the <b>workspace bar</b> shows the open workspace&rsquo;s name, with a dot while it has unsaved changes, then <b>&#128194; Open workspace</b>, <b>&#128190; Save workspace</b> and <b>&#128218; Library</b>; then Templates, Print and <b>License</b>. The top bar and the status bar also show <b>BACnet</b>: the link and the devices found, requests per second, answer time and errors. While the BACnet tab is open, the Modbus TX/RX log is hidden and BACnet has its own <a class="inline-link" href="#objects">activity log</a>.</p>
 <p>The tray icon offers <i>Keep running when window is closed</i> and <i>Start with Windows</i>, for a gateway or alarms that must run unattended. On quit, BACManager asks whether to save the workspace.</p>
 </section>
 
@@ -674,14 +675,14 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 <li><b>Indoor Unit</b> faceplate <b>Bind</b>: Daikin iTM (the device is the unit) and Mitsubishi AE-200 (device and group) bind every point in one click.</li>
 <li><b>Motor / Drive</b> faceplate presets <b>ABB ACH580</b> and <b>Schneider ATV600</b>: the drive&rsquo;s BACnet objects of one device; Start writes the run command after a confirmation. <b>Write the command again every (ms)</b> keeps a drive running whose fieldbus watchdog counts only writes: while it runs, BACManager writes the run command and the reference again at that interval, and stops on Stop, Reset, a fault or a lost link.</li>
 <li>A <b>Trend</b> or <b>Multi Trend</b> can take a <b>History</b> series as its source (also a device&rsquo;s Trend Log kept in History): it draws what History holds and follows as new samples are stored. A trend line breaks only where the data really stopped (5 s, or three samples, whichever is longer).</li>
-<li>An element bound to a register takes a <b>Data type</b> (UInt16, Int16, UInt32, Int32, Float32) and <b>Word order</b>; several selected elements copy and paste together, also to another page; a single <b>Trend</b> has <b>Y Min</b> / <b>Y Max</b> (blank = automatic). A write sends only a number the target can hold &mdash; a text such as &ldquo;On&rdquo; is refused, never written as 0.</li>
+<li>An element bound to a register takes a <b>Data type</b> (UInt16, Int16, UInt32, Int32, Float32) and <b>Word order</b>; a <b>Value</b> element also takes <b>String (ASCII)</b> for text kept in registers (a timestamp, a serial number): <b>Registers</b> 1&ndash;64, two characters each, and <b>Byte order</b>; the text ends at the first NUL character; several selected elements copy and paste together, also to another page; a single <b>Trend</b> has <b>Y Min</b> / <b>Y Max</b> (blank = automatic). A write sends only a number the target can hold &mdash; a text such as &ldquo;On&rdquo; is refused, never written as 0.</li>
 <li><b>Status Bits</b>, <b>Annunciator</b> tiles and the <b>Group Frame</b>&rsquo;s alarm point read BACnet objects as well; an Annunciator tile can also follow a BACManager alarm and acknowledge it.</li>
 <li>The <b>AHU</b>, <b>Chiller</b>, <b>Rooftop Unit</b> and <b>VRF Indoor Unit</b> have a <b>With values</b> view: every bound value in its own labelled box at the place where it is measured (<a class="inline-link" href="https://modbusmanager.com/manual.html#equipment-values">details</a>). Their points are registers or tags, so a BACnet object is bound through a tag.</li>
 <li>So have the pump, valve, tank, pipe, motor, fan, damper, coils, filter, humidifier, heat exchanger, boiler and compressor, each with a <b>fault</b> point that turns the symbol red with FAULT; Value, Icon + Value and KPI Card have <b>Limits</b> with hysteresis; both can go to the alarm list. The 3-phase meter, PV energy flow, the electrical single-line elements, energy accounting, refrigeration, weather and water elements, and the Button, Setpoint and Lamp options are described in the <a class="inline-link" href="https://modbusmanager.com/manual.html#with-values">ModbusManager manual</a>.</li>
 <li><b>BACnet Priority</b> shows who holds one commandable object (AO, AV, BO, BV, MSO, MSV): its value with the device&rsquo;s unit or state names, the holding priority by name (1 Manual life safety &hellip; 8 Manual operator, plus your own, e.g. <code>16=Schedule</code>), all 16 slots and the relinquish default. Held at 3&ndash;8 it warns and says what would take over. In Runtime <b>Release</b> writes NULL to the holding slot &mdash; only a slot listed in <b>May release</b> (8 by default), never 1 or 2, after a question that names the value that takes over. <b>Override &rarr; internal tag</b> sets a tag to 1 while the warning shows, for an alarm. The one-line view fits 20 points on an overview page (<a class="inline-link" href="/bacnet-priority-array.html#workspace">free workspace</a>).</li>
 </ul>
 <figure class="shot mid"><img src="/manual-dash.jpg" width="680" height="280" loading="lazy" alt="Dashboard in Runtime with a PID faceplate for Loop 0: PV 27.9 degrees, setpoint 28.0, output 64.7 percent, a small trend of the setpoint step and the process following, P 8, I 20, D 0; beside it room temperature and supply humidity from analog inputs"><figcaption>A PID faceplate bound to a BACnet Loop after a setpoint step from 25 to 28 &deg;C, with two analog inputs.</figcaption></figure>
-<p>Write elements write only in <b>Runtime</b> and only after the element has read a value. A BACnet write uses priority 8 unless the tag says otherwise.</p>
+<p>In Runtime the page sits in the middle of the window; <b>&#10530; Fit to window</b> scales it to the window (saved in the workspace), and a larger page scrolls from its top left corner. Write elements write only in <b>Runtime</b> and only after the element has read a value. A BACnet write uses priority 8 unless the tag says otherwise.</p>
 </section>
 
 <section id="history-alarms" class="doc-section">
@@ -753,7 +754,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 
 <section id="limits" class="doc-section">
 <h2>Not supported yet</h2>
-<p>So you know before you need it, BACManager 1.4.13 does <b>not</b>:</p>
+<p>So you know before you need it, BACManager 1.4.14 does <b>not</b>:</p>
 <ul class="body-list">
 <li>send DeviceCommunicationControl, ReinitializeDevice or TimeSynchronization;</li>
 <li>discover routers (Who-Is-Router-To-Network) or set Who-Is instance limits;</li>
@@ -793,7 +794,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <h2>Try it on your building</h2>
   <p>Download the 14-day trial, open the BACnet client and discover your devices &mdash; or start the simulator and follow this manual.</p>
   <div class="ctas">
-    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.13/BACManager.Setup.1.4.13.exe" class="btn-cta-yellow" onclick="trackDownload()">Download free trial</a>
+    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.14/BACManager.Setup.1.4.14.exe" class="btn-cta-yellow" onclick="trackDownload()">Download free trial</a>
     <a href="/BACManager_UserManual.pdf" class="btn-cta-outline">Download PDF manual</a>
   </div>
   <p style="margin-top:1rem;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--steel)">Windows 10/11 &middot; $149 one-time</p>

@@ -33,6 +33,7 @@ BACManager is a native Windows desktop application from E-Netter OÜ (Estonia), 
 - [Traffic analyzer](https://bacmanager.com/bacnet-traffic-analyzer.html): decoded requests, answer times, Error / Reject / Abort, MS/TP frames, .pcap
 - [BACnet / Modbus / MQTT gateway](https://bacmanager.com/bacnet-modbus-gateway.html): Modbus meters as a BACnet device, BACnet points as a Modbus map
 - [BACnet to MQTT and Home Assistant](https://bacmanager.com/bacnet-to-mqtt-home-assistant.html): one retained topic per point, discovery, writes at a set priority
+- [BACnet HMI dashboard](https://bacmanager.com/bacnet-hmi-dashboard.html): build HMI pages on live BACnet and Modbus data - AHU, chiller, VRF, 3-phase meter, PID, annunciator, device table
 - [BACnet HMI Runtime for OEM equipment](https://bacmanager.com/bacnet-hmi-runtime.html): $39 per machine
 
 ## Device guides: chillers, rooftop units, air handlers and boilers
