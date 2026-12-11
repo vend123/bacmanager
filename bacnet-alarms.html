@@ -57,6 +57,14 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Where are BACnet alarm notifications sent?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "To the recipients listed in the Recipient_List of the object's Notification Class - normally the operator workstation (the BMS front end), a supervisory controller that collects and forwards alarms, or both. Never to a router: a BACnet router only passes messages between networks and is not a recipient. Each recipient can be limited to certain days, hours and transitions (to-offnormal, to-fault, to-normal), and a confirmed notification expects a reply from the recipient and is retried if none comes. BACManager can be added to that list as one more recipient, or simply ask the device for its active alarms every 30 seconds."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Can BACManager receive BACnet event notifications?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -474,6 +482,10 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <div class="sec-label">// questions</div>
   <h2 class="sec-title">BACnet alarms &mdash; FAQ</h2>
   <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Where are BACnet alarm notifications sent?<span class="icon">+</span></div>
+      <div class="faq-a">To the recipients listed in the Recipient_List of the object&rsquo;s Notification Class &mdash; normally the operator workstation (the BMS front end), a supervisory controller that collects and forwards alarms, or both. Never to a router: a BACnet router only passes messages between networks and is not a recipient. Each recipient can be limited to certain days, hours and transitions (to-offnormal, to-fault, to-normal), and a confirmed notification expects a reply from the recipient and is retried if none comes. BACManager can be added to that list as one more recipient, or simply ask the device for its active alarms every 30 seconds.</div>
+    </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">Can BACManager receive BACnet event notifications?<span class="icon">+</span></div>
       <div class="faq-a">Yes. Confirmed and unconfirmed event notifications from a device appear in the Alarms tab at once, marked device, with the object, priority, transition and the device's message. Confirmed notifications are confirmed.</div>
