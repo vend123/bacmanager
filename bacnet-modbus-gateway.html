@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BACnet to Modbus &amp; MQTT Gateway Software for Windows</title>
+<title>Modbus to BACnet Gateway &amp; Converter Software for Windows</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -13,14 +13,14 @@
 <meta name="author" content="BACManager">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bacmanager.com/bacnet-modbus-gateway.html">
-<meta property="og:title" content="BACnet to Modbus &amp; MQTT Gateway Software for Windows">
+<meta property="og:title" content="Modbus to BACnet Gateway &amp; Converter Software for Windows">
 <meta property="og:site_name" content="BACManager">
 <meta property="og:description" content="Bridge BACnet and Modbus in both directions from one Windows PC, and publish BACnet and Modbus points to MQTT and Home Assistant &mdash; no dedicated gateway hardware. Runs unattended in the background.">
 <meta property="og:url" content="https://bacmanager.com/bacnet-modbus-gateway.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://bacmanager.com/og-bacmanager.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BACnet to Modbus &amp; MQTT Gateway Software for Windows">
+<meta name="twitter:title" content="Modbus to BACnet Gateway &amp; Converter Software for Windows">
 <meta name="twitter:description" content="Software gateway, both directions: BACnet devices exposed as a Modbus map for a PLC, Modbus meters exposed as a BACnet device for a BMS, and both published to MQTT and Home Assistant.">
 <meta name="twitter:image" content="https://bacmanager.com/og-bacmanager.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -29,29 +29,95 @@
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 [
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "BACnet to Modbus Gateway for Windows",
-  "description": "A software gateway bridging BACnet and Modbus in both directions on one Windows PC, publishing to MQTT and Home Assistant, running unattended in the background.",
-  "url": "https://bacmanager.com/bacnet-modbus-gateway.html",
-  "datePublished": "2026-08-30",
-  "dateModified": "2026-10-26",
-  "author": {"@type": "Organization", "name": "BACManager", "url": "https://bacmanager.com"},
-  "publisher": {"@type": "Organization", "name": "BACManager", "url": "https://bacmanager.com"}
-},
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "Does this replace a hardware BACnet-Modbus gateway box?", "acceptedAnswer": {"@type": "Answer", "text": "For most sites, yes. A PC (or a small always-on Windows box) running BACManager does the same job a dedicated protocol converter appliance does — no separate hardware to buy, wire and maintain, as long as the PC stays powered on."}},
-    {"@type": "Question", "name": "Does the Gateway run without keeping the window open?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It can minimize to the system tray and auto-start with Windows, so it behaves like a background service rather than an application someone has to remember to open."}},
-    {"@type": "Question", "name": "Are writes from a BMS or PLC safe?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Writes forwarded to a BACnet device use the standard 16-level priority array (default priority 8, Manual Operator) instead of a blind overwrite, so they interact correctly with schedules and other controllers already writing to the same point."}},
-    {"@type": "Question", "name": "Can I bridge multiple Modbus devices and multiple BACnet objects at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Gateway maps as many source points as needed — Modbus TCP, Modbus RTU, already-discovered BACnet devices, Siemens S7 data blocks and the application's own tags — into a shared Modbus map, a BACnet server device, an S7 data block or MQTT, row by row."}},
-    {"@type": "Question", "name": "Can BACManager send BACnet values to MQTT or Home Assistant?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Set a mapping row's destination to MQTT and the value is published to your broker as a retained topic. With Home Assistant discovery switched on, each row appears in Home Assistant as a sensor, binary sensor, switch or number with its unit. Rows in write mode accept commands back from Home Assistant and write them to the BACnet object at the priority you choose."}},
-    {"@type": "Question", "name": "Does this cost extra on top of the BACManager license?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Gateway is included in the standard $149 one-time BACManager license — no separate module fee."}}
-  ]
-}
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "BACnet to Modbus Gateway for Windows",
+    "description": "A software gateway bridging BACnet and Modbus in both directions on one Windows PC, publishing to MQTT and Home Assistant, running unattended in the background.",
+    "url": "https://bacmanager.com/bacnet-modbus-gateway.html",
+    "datePublished": "2026-08-30",
+    "dateModified": "2026-10-26",
+    "author": {
+      "@type": "Organization",
+      "name": "BACManager",
+      "url": "https://bacmanager.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "BACManager",
+      "url": "https://bacmanager.com"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does this replace a hardware BACnet-Modbus gateway box?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For most sites, yes. A PC (or a small always-on Windows box) running BACManager does the same job a dedicated protocol converter appliance does — no separate hardware to buy, wire and maintain, as long as the PC stays powered on."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the Gateway run without keeping the window open?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It can minimize to the system tray and auto-start with Windows, so it behaves like a background service rather than an application someone has to remember to open."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are writes from a BMS or PLC safe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Writes forwarded to a BACnet device use the standard 16-level priority array (default priority 8, Manual Operator) instead of a blind overwrite, so they interact correctly with schedules and other controllers already writing to the same point."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I bridge multiple Modbus devices and multiple BACnet objects at once?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The Gateway maps as many source points as needed — Modbus TCP, Modbus RTU, already-discovered BACnet devices, Siemens S7 data blocks and the application's own tags — into a shared Modbus map, a BACnet server device, an S7 data block or MQTT, row by row."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can BACManager send BACnet values to MQTT or Home Assistant?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Set a mapping row's destination to MQTT and the value is published to your broker as a retained topic. With Home Assistant discovery switched on, each row appears in Home Assistant as a sensor, binary sensor, switch or number with its unit. Rows in write mode accept commands back from Home Assistant and write them to the BACnet object at the priority you choose."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this cost extra on top of the BACManager license?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The Gateway is included in the standard $149 one-time BACManager license — no separate module fee."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this a Modbus to BACnet converter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, in software. It turns Modbus TCP and Modbus RTU registers into BACnet/IP objects with units for the BMS, and BACnet objects into Modbus registers for a PLC, with its own data type, scale and offset on every row. A converter box usually works in one fixed direction; here each row picks its own, so one PC covers both."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can Modbus devices appear on BACnet MS/TP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The gateway's BACnet server is a BACnet/IP device. If the BMS only has an MS/TP trunk, a BACnet/IP to MS/TP router in between makes the device visible there. The other way round needs no router: MS/TP devices discovered through an RS-485 port of the PC can be gateway sources, mapped to Modbus or MQTT like BACnet/IP devices."
+        }
+      }
+    ]
+  }
 ]
 </script>
 <style>
@@ -395,6 +461,41 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 
 <div class="divider-line"></div>
 
+<section class="section" id="example">
+  <div class="sec-label">// a worked example</div>
+  <h2 class="sec-title">Modbus to BACnet and back: one meter, one rooftop unit</h2>
+  <p class="sec-sub">An energy meter on Modbus TCP goes to the BMS as a BACnet/IP device, and a rooftop unit on BACnet/IP goes to a PLC as a Modbus map. Five rows in one Gateway on one PC &mdash; the setup from the video above.</p>
+  <figure style="margin:1.6rem auto 0;max-width:1100px;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
+    <img src="bacnet-gateway-mapping-rows.png" width="1180" height="585" alt="BACManager Gateway tab: PLC-side Modbus TCP slave on port 15022, two source endpoints (a Modbus TCP meter and the BACnet rooftop unit RTU-12, device 12) and five mapping rows, two reading the meter&#39;s holding registers 0 and 2 with scale 0.1 and three using the analog values 11178, 10127 and 11181 of RTU-12, the setpoint row in write mode at priority 8" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);padding:0.6rem 0.9rem;border-top:1px solid var(--steel)">Two sources, five rows. Each row picks its own direction; the setpoint row writes at BACnet priority 8.</figcaption>
+  </figure>
+  <table class="compare-table" style="margin-top:1.6rem">
+    <thead><tr><th>Row</th><th>Read from</th><th class="hl">Exposed as</th></tr></thead>
+    <tbody>
+      <tr><td>Main meter voltage</td><td>Modbus TCP, unit 1, holding register 0, uint16, scale 0.1</td><td class="hl">BACnet analog input 1, volts</td></tr>
+      <tr><td>Main meter power</td><td>Modbus TCP, unit 1, holding register 2, uint16, scale 0.1</td><td class="hl">BACnet analog input 2, kilowatts</td></tr>
+      <tr><td>RTU-12 space temperature</td><td>BACnet device 12, analog value 11178, present value</td><td class="hl">Modbus holding registers 0&ndash;1, float32</td></tr>
+      <tr><td>RTU-12 setpoint from the PLC</td><td>Modbus holding registers 2&ndash;3, float32, written by the PLC</td><td class="hl">Written to analog value 10127 at priority 8</td></tr>
+      <tr><td>RTU-12 active setpoint</td><td>BACnet device 12, analog value 11181</td><td class="hl">Modbus holding registers 4&ndash;5, float32</td></tr>
+    </tbody>
+  </table>
+  <h3 style="max-width:820px;margin:2.2rem auto 0;font-family:'Saira Condensed',sans-serif;font-size:1.35rem;color:var(--ink)">What the BMS sees</h3>
+  <figure style="margin:1.6rem auto 0;max-width:1100px;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
+    <img src="bacnet-gateway-bms-view.png" width="945" height="290" alt="BACnet discovery from the BMS side: device 2001, Gateway BACnet Server, with the objects Main meter voltage (analog-input 1) and Main meter power (analog-input 2)" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);padding:0.6rem 0.9rem;border-top:1px solid var(--steel)">The Modbus meter, discovered as BACnet device 2001 with two analog inputs.</figcaption>
+  </figure>
+  <p style="max-width:820px;margin:1.4rem auto 0;color:var(--body);line-height:1.75">The meter answers Who-Is as device 2001, <em>Gateway BACnet Server</em>, with <em>Main meter voltage</em> and <em>Main meter power</em> as analog inputs in volts and kilowatts. The BMS needs no Modbus driver: it discovers the meter like any other BACnet/IP device. Device ID, name and UDP port are set in the Gateway.</p>
+  <h3 style="max-width:820px;margin:2.2rem auto 0;font-family:'Saira Condensed',sans-serif;font-size:1.35rem;color:var(--ink)">What the PLC sees</h3>
+  <figure style="margin:1.6rem auto 0;max-width:1100px;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
+    <img src="bacnet-gateway-plc-view.png" width="1250" height="205" alt="The gateway read as a Modbus TCP slave: holding registers 0 to 5, register 0 shown as 32-bit float 73.2 and register 4 as 72" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);padding:0.6rem 0.9rem;border-top:1px solid var(--steel)">The rooftop unit as a Modbus map: register 0 is the space temperature, register 4 the active setpoint.</figcaption>
+  </figure>
+  <p style="max-width:820px;margin:1.4rem auto 0;color:var(--body);line-height:1.75">The PLC reads the gateway as an ordinary Modbus TCP slave (port 15022 in the video, 502 on site): registers 0&ndash;1 hold the space temperature as a float, 73.2&nbsp;&deg;F in the picture, and registers 4&ndash;5 the active setpoint, 72.0. When the PLC writes 70.0 to register 2, the gateway writes it to analog value 10127 at priority 8, and register 4 reads 70.0 a moment later &mdash; the unit has taken the new setpoint.</p>
+  <p style="max-width:820px;margin:1.4rem auto 0;color:var(--body);line-height:1.75">All five rows can also be built in a spreadsheet and imported as CSV, and the whole gateway is saved in the workspace, so the next site starts from this one.</p>
+</section>
+
+<div class="divider-line"></div>
+
 <section class="section">
   <div class="sec-label">// how it fits</div>
   <h2 class="sec-title">What you gain over a hardware box</h2>
@@ -441,6 +542,14 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">Can BACManager send BACnet values to MQTT or Home Assistant?<span class="icon">+</span></div>
       <div class="faq-a">Yes. Set a mapping row's destination to <em>MQTT</em>, enter the broker, and the value is published as a retained topic under your base topic. Switch on <em>Home Assistant discovery</em> and each row appears in Home Assistant as a sensor, binary sensor, switch or number with its unit &mdash; no YAML, no cloud. Rows in write mode accept commands from Home Assistant and write them to the BACnet object at the priority you choose.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is this a Modbus to BACnet converter?<span class="icon">+</span></div>
+      <div class="faq-a">Yes, in software. It turns Modbus TCP and Modbus RTU registers into BACnet/IP objects with units for the BMS, and BACnet objects into Modbus registers for a PLC, with its own data type, scale and offset on every row. A converter box usually works in one fixed direction; here each row picks its own, so one PC covers both.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can Modbus devices appear on BACnet MS/TP?<span class="icon">+</span></div>
+      <div class="faq-a">The gateway&#39;s BACnet server is a BACnet/IP device. If the BMS only has an MS/TP trunk, a BACnet/IP to MS/TP router in between makes the device visible there. The other way round needs no router: MS/TP devices discovered through an RS-485 port of the PC can be gateway sources, mapped to Modbus or MQTT like BACnet/IP devices.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">Does this cost extra on top of the BACManager license?<span class="icon">+</span></div>

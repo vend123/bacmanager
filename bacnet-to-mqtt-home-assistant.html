@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BACnet to MQTT &amp; Home Assistant (BACnet/IP and MS/TP)</title>
+<title>BACnet to MQTT Gateway &amp; Home Assistant (BACnet/IP, MS/TP)</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -13,7 +13,7 @@
 <meta name="author" content="BACManager">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bacmanager.com/bacnet-to-mqtt-home-assistant.html">
-<meta property="og:title" content="BACnet to MQTT &amp; Home Assistant (BACnet/IP and MS/TP)">
+<meta property="og:title" content="BACnet to MQTT Gateway &amp; Home Assistant (BACnet/IP, MS/TP)">
 <meta property="og:site_name" content="BACManager">
 <meta property="og:description" content="Read BACnet/IP and MS/TP objects and publish them to MQTT; Home Assistant creates the entities by itself, and setpoints go back to the BACnet object at the priority you choose. Free AHU workspace.">
 <meta property="og:url" content="https://bacmanager.com/bacnet-to-mqtt-home-assistant.html">
@@ -22,7 +22,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BACnet to MQTT &amp; Home Assistant (BACnet/IP and MS/TP)">
+<meta name="twitter:title" content="BACnet to MQTT Gateway &amp; Home Assistant (BACnet/IP, MS/TP)">
 <meta name="twitter:description" content="Read BACnet/IP and MS/TP objects and publish them to MQTT; Home Assistant creates the entities by itself, and setpoints go back to the BACnet object at the priority you choose. Free AHU workspace.">
 <meta name="twitter:image" content="https://bacmanager.com/og-bacnet-to-mqtt.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -101,6 +101,14 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "No. The gateway with MQTT and Home Assistant discovery is part of the standard $149 one-time BACManager license, version 1.4.5 or newer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is BACManager a BACnet MQTT gateway?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, a software one on a Windows PC. It reads BACnet/IP and MS/TP objects and publishes them to a standard MQTT broker such as Mosquitto or the Home Assistant add-on, with TLS, user and password, and it takes writes on /set topics. There is no separate gateway box to buy or configure."
         }
       }
     ]
@@ -467,6 +475,11 @@ ahu1/loop_auto/state                 1</pre>
     </tbody>
   </table>
   <p style="max-width:820px;margin:1.6rem auto 0;color:var(--body);line-height:1.75">Values are published when they change and again every 60 seconds, retained, so anything that subscribes later gets the current state at once. Energy rows (device class <em>energy</em>) are announced as <em>total_increasing</em> for Home Assistant's Energy dashboard. A row you delete disappears from Home Assistant, and when Home Assistant restarts the gateway announces everything again.</p>
+  <figure style="margin:1.8rem auto 0;max-width:1100px;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
+    <img src="bacnet-mqtt-running.png" width="1200" height="320" alt="BACManager gateway running with Dest MQTT: read rows for the analog inputs filter pressure drop and supply airflow, the analog outputs heating valve and outdoor air damper, the binary inputs supply fan running and filter alarm, and write rows for the supply air setpoint (AV) and loop auto (BV) at priority 8, each with its live value" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);padding:0.6rem 0.9rem;border-top:1px solid var(--steel)">The AHU workspace running: analog and binary objects of device 2001 read every few seconds, two write rows at priority 8.</figcaption>
+  </figure>
+  <p style="max-width:820px;margin:1rem auto 0;color:var(--body);line-height:1.75">Send <span class="mono">22</span> to <span class="mono">ahu1/supply_air_setpoint/set</span> and the gateway writes 22 to the analog value at priority 8, reads it back and publishes the accepted value on the state topic.</p>
 </section>
 
 <div class="divider-line"></div>
@@ -516,6 +529,10 @@ ahu1/loop_auto/state                 1</pre>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">Can BACManager send BACnet data to MQTT?<span class="icon">+</span></div>
       <div class="faq-a">Yes. The gateway reads any BACnet object you add as a row &mdash; from BACnet/IP or MS/TP devices &mdash; and publishes its present value to an MQTT broker as a retained topic, <span class="mono">&lt;base&gt;/&lt;topic&gt;/state</span>.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is BACManager a BACnet MQTT gateway?<span class="icon">+</span></div>
+      <div class="faq-a">Yes, a software one on a Windows PC. It reads BACnet/IP and MS/TP objects and publishes them to a standard MQTT broker such as Mosquitto or the Home Assistant add-on, with TLS, user and password, and it takes writes on <span class="mono">/set</span> topics. There is no separate gateway box to buy or configure.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">How do I get BACnet into Home Assistant?<span class="icon">+</span></div>
