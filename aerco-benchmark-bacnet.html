@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AERCO Benchmark BACnet Points List &amp; Setup (Edge Controller)</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<meta name="description" content="AERCO Benchmark boiler on BACnet with the Edge controller: device instance, Remote Setpt + BAS, AV0 setpoint, failsafe, MS/TP slave. Free workspace.">
+<meta name="keywords" content="AERCO BACnet points list, AERCO Benchmark BACnet, AERCO Edge controller BACnet, AERCO Benchmark BACnet points list, AERCO boiler BACnet, AERCO Edge BACnet MSTP, AERCO BMS integration, Benchmark boiler remote setpoint BACnet, AERCO ProtoNode BACnet, AERCO Edge device instance">
+<meta name="author" content="BACManager">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://bacmanager.com/aerco-benchmark-bacnet.html">
+<meta property="og:title" content="AERCO Benchmark BACnet Points List &amp; Setup (Edge Controller)">
+<meta property="og:site_name" content="BACManager">
+<meta property="og:description" content="Bring an AERCO Benchmark boiler onto a BMS with the BACnet built into its Edge controller: the BAS screen, device instance = Node Offset + Communication Address, SH Operating Mode and Remote Signal before Net Remote Setpt counts, the BAS timeout and failsafe mode, and why on MS/TP the Edge is a slave. Free BACManager workspace.">
+<meta property="og:url" content="https://bacmanager.com/aerco-benchmark-bacnet.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://bacmanager.com/og-aerco-benchmark.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AERCO Benchmark BACnet Points List &amp; Setup (Edge Controller)">
+<meta name="twitter:description" content="Bring an AERCO Benchmark boiler onto a BMS with the BACnet built into its Edge controller: the BAS screen, device instance = Node Offset + Communication Address, SH Operating Mode and Remote Signal before Net Remote Setpt counts, the BAS timeout and failsafe mode, and why on MS/TP the Edge is a slave. Free BACManager workspace.">
+<meta name="twitter:image" content="https://bacmanager.com/og-aerco-benchmark.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "AERCO Benchmark BACnet Points List and Setup with the Edge Controller",
+    "description": "Bring an AERCO Benchmark boiler onto a BMS with the BACnet built into its Edge controller: the BAS screen, device instance = Node Offset + Communication Address, SH Operating Mode and Remote Signal before Net Remote Setpt counts, the BAS timeout and failsafe mode, and why on MS/TP the Edge is a slave. Free BACManager workspace.",
+    "url": "https://bacmanager.com/aerco-benchmark-bacnet.html",
+    "image": "https://bacmanager.com/og-aerco-benchmark.png",
+    "datePublished": "2026-12-12",
+    "dateModified": "2026-12-12",
+    "author": {
+      "@type": "Organization",
+      "name": "BACManager",
+      "url": "https://bacmanager.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "BACManager",
+      "url": "https://bacmanager.com"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where is the AERCO Benchmark BACnet points list?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In AERCO's Edge Controller Communication Manual, OMM-0140, section 4.2: stand-alone or BST client objects, BST Manager objects and the cascade units read through the manager. The table on this page lists the points a BMS uses most."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a Benchmark boiler need a ProtoNode for BACnet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not with the Edge controller: it has BACnet/IP and BACnet MS/TP built in. AERCO uses a ProtoNode only for protocols other than BACnet and Modbus, such as LonWorks."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is the device instance of an Edge controller set?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is the Node Offset plus the Communication Address (0&ndash;127), both on Main Menu → Advanced Setup → Comm & Network → BAS. The result is shown read-only as Device Instance and must be unique on the network."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does a BMS send a setpoint to a Benchmark boiler?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Set AV12 SH Operating Mode to 1 (Remote Setpt) and AV13 Remote Signal to 3 (BAS), then write the setpoint to AV0 Net Remote Setpt and keep writing it. For a firing rate instead, AV12 = 2 (Direct Drive) and AV1 Net Direct Drive."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens when the BMS stops communicating?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "After the BAS timeout the unit goes to its Unit Failsafe Mode (AV24): shut down, or run at a constant failsafe setpoint. After five minutes it also shows message 105, No BAS Communication."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why can't my BMS find the boiler on MS/TP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AERCO's PICS lists the Edge as an MS/TP slave, and a slave cannot answer Who-Is. The BMS or router has to address it by its MAC; or connect the Ethernet port and use BACnet/IP."
+        }
+      }
+    ]
+  }
+]
+</script>
+<style>
+:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
+.mono{font-family:'IBM Plex Mono',monospace}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--enclosure2);z-index:100}
+.logo{font-family:'Saira Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--amber-ink)}
+.nav-links{display:flex;gap:1.1rem;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.04em;color:var(--muted);flex-wrap:wrap;align-items:center}
+.nav-links a{color:inherit;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--safety);padding:0.5rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.nav-cta:hover{color:#fff}
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--safety) 0 14px,var(--ink) 14px 28px)}
+.hero{padding:4rem 3rem 3.5rem;max-width:1140px;margin:0 auto}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.9rem}
+.hero h1{font-family:'Saira Condensed',sans-serif;font-size:3rem;font-weight:700;line-height:1;color:var(--ink);margin-bottom:1rem;letter-spacing:0.01em;text-transform:uppercase;max-width:760px}
+.hero h1 .accent{color:var(--amber-ink)}
+.hero-desc{font-size:1rem;color:var(--body);line-height:1.7;margin-bottom:1.8rem;max-width:660px}
+.hero-ctas{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn-primary{background:var(--run);color:#fff;padding:0.75rem 1.8rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer}
+.btn-primary:hover{background:#186040}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.btn-ghost:hover{background:var(--ink);color:var(--safety)}
+.hero-note{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--muted);margin-top:0.7rem}
+.section{padding:3.5rem 3rem;max-width:1140px;margin:0 auto}
+.sec-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem}
+.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;margin-bottom:0.6rem}
+.sec-sub{font-size:0.95rem;color:var(--body);line-height:1.7;margin-bottom:2rem;max-width:680px}
+.divider-line{border:none;border-top:2px solid var(--ink)}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.feat{background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.4rem 1.6rem}
+.feat-icon{font-size:1.6rem;margin-bottom:0.7rem}
+.feat h3{font-family:'Saira Condensed',sans-serif;font-size:1.08rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.5rem}
+.feat p{font-size:0.85rem;color:var(--body);line-height:1.65}
+.way{border-left:3px solid var(--safety);padding:4px 0 4px 18px;margin-bottom:26px}
+.way h3{margin:0 0 6px;font-size:1.15rem;color:var(--ink);font-family:'Saira Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.02em}
+.way p{margin:0;color:var(--body);line-height:1.65;font-size:0.95rem}
+figure.shot{margin:1.1rem 0 0;max-width:900px;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);padding:0.6rem 0.9rem;border-top:1px solid var(--steel)}
+.pa-table{width:100%;border-collapse:collapse;font-size:0.86rem;max-width:640px;margin:0 auto}
+.pa-table th{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.05em;text-transform:uppercase;padding:0.55rem 0.9rem;border-bottom:2px solid var(--ink);text-align:left;background:var(--enclosure2)}
+.pa-table td{padding:0.5rem 0.9rem;border-bottom:1px solid var(--steel);font-family:'IBM Plex Mono',monospace;font-size:0.82rem}
+.pa-table tr.hl td{background:rgba(242,169,0,0.12);font-weight:600}
+.pa-table tr:last-child td{border-bottom:none}
+.compare-table{width:100%;border-collapse:collapse;font-size:0.88rem}
+.compare-table th{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase;padding:0.7rem 1rem;border-bottom:2px solid var(--ink);text-align:left;background:var(--enclosure2)}
+.compare-table td{padding:0.65rem 1rem;border-bottom:1px solid var(--steel)}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table .hl{background:rgba(30,122,79,0.06)}
+.yes{color:var(--run);font-weight:600}
+.no{color:var(--bad)}
+.faq-list{display:flex;flex-direction:column;gap:0}
+.faq-item{border-top:1px solid var(--steel)}
+.faq-item:last-child{border-bottom:1px solid var(--steel)}
+.faq-q{font-family:'Saira Condensed',sans-serif;font-size:1.05rem;font-weight:600;letter-spacing:0.02em;padding:1.1rem 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q:hover{color:var(--amber-ink)}
+.faq-q .icon{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;flex-shrink:0;transition:transform 0.2s}
+.faq-a{font-size:0.9rem;color:var(--body);line-height:1.75;padding:0 0 1.1rem;display:none}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .icon{transform:rotate(45deg)}
+.cta-strip{background:var(--ink);color:var(--safety);padding:3.5rem 3rem;text-align:center}
+.cta-strip h2{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.6rem}
+.cta-strip p{font-size:0.95rem;color:var(--enclosure);margin-bottom:1.8rem;max-width:540px;margin-left:auto;margin-right:auto}
+.cta-strip .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-cta-yellow{background:var(--safety);color:var(--ink);padding:0.8rem 2rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer}
+.btn-cta-yellow:hover{background:#e09800}
+.btn-cta-outline{background:transparent;color:var(--safety);border:2px solid var(--safety);padding:0.7rem 1.8rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+footer{background:var(--ink);color:var(--steel);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:0.75rem}
+.footer-logo{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:0.05em;text-transform:uppercase}
+footer a{color:var(--steel);text-decoration:none}
+footer a:hover{color:#fff}
+.nav-burger{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink);cursor:pointer;padding:0 0.3rem;line-height:1}
+@media(max-width:768px){
+  nav{padding:0.75rem 1.2rem;flex-wrap:wrap;gap:0.5rem}
+  .nav-burger{display:block;margin-left:auto}
+  nav .nav-links{display:none}
+  nav .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2);border-bottom:2px solid var(--ink);padding:0.8rem 1.2rem;gap:0.7rem;z-index:150}
+  .hero{padding:2.5rem 1.2rem 2rem}
+  .hero h1{font-size:2.2rem}
+  .section{padding:2.5rem 1.2rem}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .cta-strip{padding:2.5rem 1.2rem}
+  footer{padding:1.5rem 1.2rem;flex-direction:column;align-items:flex-start;gap:0.75rem}
+}
+@media(max-width:520px){.feat-grid{grid-template-columns:1fr}}
+@media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;max-width:100%}}
+
+/* family slogan band, slim (2026-10-22) */
+.slogan-band.slim{background:var(--safety,#F2A900);border-bottom:2px solid var(--ink,#16181A);padding:0.5rem 1rem;text-align:center;color:var(--ink,#16181A);display:flex;gap:0.3rem 1rem;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.slogan-band.slim .sb-main{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim .sb-sub{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim a{color:var(--ink,#16181A);font-weight:700}
+@media(max-width:768px){.slogan-band.slim .sb-main{font-size:1.05rem}.slogan-band.slim .sb-sub{display:none}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HGQC0VZ6MK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {'ad_storage': 'denied','ad_user_data': 'denied','ad_personalization': 'denied','analytics_storage': 'denied'});
+  try { if (localStorage.getItem('bac_consent') === 'granted') { gtag('consent', 'update', {'analytics_storage': 'granted'}); } } catch(e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-HGQC0VZ6MK');
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org","@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"name": "BACManager","item": "https://bacmanager.com/"},{"@type": "ListItem","position": 2,"name": "Device guides","item": "https://bacmanager.com/bacnet-devices.html"},{"@type": "ListItem","position": 3,"name": "AERCO Benchmark BACnet","item": "https://bacmanager.com/aerco-benchmark-bacnet.html"}]}
+</script>
+<style id="site-nav">
+/* site menu (tools/web-research/site-nav.js) */
+.nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
+.nav-drop-label{cursor:pointer;text-transform:uppercase;white-space:nowrap;color:inherit;display:inline-block}
+.nav-drop.nd-has>.nav-drop-label{color:var(--ink,#16181A);font-weight:600}
+.nav-drop-menu{position:absolute;top:100%;left:0;padding-top:0.6rem;display:none;z-index:200}
+.nav-drop:hover>.nav-drop-menu,.nav-drop:focus-within>.nav-drop-menu{display:block}
+.nd-box{display:flex;flex-direction:column;background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,0.18);padding:0.35rem 0;min-width:210px}
+.nav-drop-menu a,.nd-glabel{display:flex;align-items:center;gap:0.55rem;padding:0.45rem 1rem;white-space:nowrap;text-transform:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.02em;color:var(--ink,#16181A);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.nav-drop-menu a:hover,.nd-glabel:hover,.nd-group:hover>.nd-glabel,.nd-group.open>.nd-glabel{background:var(--safety,#F2A900);color:var(--ink,#16181A)}
+.nav-drop-menu .ni{display:inline-block;width:1.25rem;text-align:center;flex:none;font-size:0.9rem;line-height:1}
+.nav-drop-menu a.nd-sub{padding-left:2.1rem;font-size:0.75rem}
+.nav-drop-menu .nd-hot{color:#9A6700;font-weight:600}
+.nav-drop-menu a[aria-current="page"]{font-weight:700;box-shadow:inset 3px 0 0 var(--safety,#F2A900)}
+.nd-group.nd-has>.nd-glabel{font-weight:700}
+.nd-arrow{margin-left:auto;padding-left:1rem;font-size:0.7rem;color:var(--muted,#5F5E5A);display:inline-block;transform-origin:calc(50% + 0.5rem) 50%}
+.nd-group{position:relative}
+.nd-flyout{display:none;position:absolute;left:100%;top:-0.4rem;padding-left:0.25rem;z-index:210}
+.nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
+.nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
+.nd-box>.nd-head:first-child{border-top:none;margin-top:0}
+/* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
+   wrapped to two or three lines and the download button ran off the screen (2026-11-10).
+   769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
+   901-1100px keeps the row, tighter. The small text download link repeats the button,
+   so it goes in this range, as it already does on phones. */
+@media(min-width:769px) and (max-width:1100px){
+nav{gap:1rem!important;padding-left:1.2rem!important;padding-right:1.2rem!important}
+nav .nav-links{gap:1.1rem!important;letter-spacing:0.02em!important;white-space:nowrap}
+nav>div>a:not(.nav-cta){display:none!important}
+nav .nav-cta{white-space:nowrap;padding:0.45rem 0.9rem!important}
+}
+@media(min-width:769px) and (max-width:900px){
+nav .nav-burger{display:block!important;margin-left:auto}
+nav .nav-links{display:none!important}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15);white-space:normal;margin:0!important}
+}
+@media(max-width:900px){
+nav .nav-links.open{align-items:stretch;text-align:left}
+nav .nav-links.open .nav-drop{padding-bottom:0;margin-bottom:0}
+nav .nav-links.open .nav-drop-label{font-weight:700;color:var(--ink,#16181A)}
+nav .nav-links.open .nav-drop-menu{position:static;display:block;padding:0;margin:0.3rem 0 0.2rem}
+nav .nav-links.open .nd-box{border:none;box-shadow:none;background:none;padding:0;min-width:0}
+nav .nav-links.open .nav-drop-menu a,nav .nav-links.open .nd-glabel{padding:0.4rem 0;font-size:0.82rem;white-space:normal}
+nav .nav-links.open .nav-drop-menu a.nd-sub{padding-left:1.8rem}
+nav .nav-links.open .nd-flyout a[aria-current="page"]{padding-left:0.6rem}
+nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none}
+nav .nav-links.open .nd-group:hover>.nd-flyout,nav .nav-links.open .nd-group:focus-within>.nd-flyout{display:none}
+nav .nav-links.open .nd-group.open>.nd-flyout{display:block}
+nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hover>.nd-glabel{background:none}
+nav .nav-links.open .nd-group.open .nd-arrow{transform:rotate(90deg)}
+nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
+}
+.nav-search{position:relative}
+.nav-search .ns-link{text-decoration:none;display:inline-flex;align-items:center;line-height:1}
+.nav-search .ns-i{display:block}
+.nav-search .ns-link:hover .ns-i,.nav-search .ns-link[aria-current="page"] .ns-i{color:var(--amber-ink,#9A6700)}
+.nav-search .ns-l{display:none}
+nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-size:0.82rem}
+.nav-search .ns-form{display:none;position:relative;margin:0}
+.nav-search .ns-form .ns-i{position:absolute;left:0.55rem;top:50%;transform:translateY(-50%);color:var(--muted,#5F5E5A);pointer-events:none}
+.nav-search .ns-in{width:180px;box-sizing:border-box;font:500 0.76rem 'IBM Plex Mono',monospace;letter-spacing:0.02em;text-transform:none;padding:0.45rem 0.6rem 0.45rem 1.95rem;border:1.5px solid var(--ink,#16181A);border-radius:3px;background:var(--plate,#fff);color:var(--ink,#16181A)}
+.nav-search .ns-in:focus{outline:2px solid var(--safety,#F2A900);outline-offset:1px}
+.nav-search .ns-drop{position:absolute;right:0;top:calc(100% + 0.4rem);width:340px}
+.ns-drop{background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,0.2);z-index:300;padding:0.3rem 0;text-transform:none;letter-spacing:normal;white-space:normal;text-align:left}
+.ns-drop[hidden]{display:none}
+.nav-search .ns-drop a,.nav-search .ns-drop .nd-t,.nav-search .ns-drop .nd-u,.nav-search .ns-drop .nd-none{text-transform:none!important;letter-spacing:normal!important;white-space:normal!important;overflow-wrap:anywhere}
+.ns-drop a{display:block;padding:0.45rem 0.9rem;text-decoration:none;color:var(--ink,#16181A)}
+.ns-drop a.on,.ns-drop a:hover{background:var(--safety,#F2A900)}
+.ns-drop .nd-t{display:block;font:600 0.86rem 'Archivo',sans-serif;line-height:1.3}
+.ns-drop .nd-u{display:block;font:0.66rem 'IBM Plex Mono',monospace;color:var(--muted,#5F5E5A);margin-top:0.1rem}
+.ns-drop .nd-none{padding:0.55rem 0.9rem;font-size:0.82rem;line-height:1.45;color:var(--body,#3d3d3a)}
+.ns-drop .nd-all{border-top:1px solid var(--steel,#B9BDB6);margin-top:0.2rem;font:600 0.7rem 'IBM Plex Mono',monospace;text-transform:uppercase!important;letter-spacing:0.04em!important}
+@media(min-width:1240px){.nav-search .ns-form{display:block}.nav-search .ns-link{display:none}}
+</style>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<div class="hazard"></div>
+
+<nav>
+  <a href="/" class="logo">BAC<span>MANAGER</span></a>
+  <button class="nav-burger" aria-label="Menu" onclick="document.getElementById('navLinks').classList.toggle('open')">&#9776;</button>
+  <ul class="nav-links" id="navLinks">
+    <li class="nav-drop">
+      <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/bacnet-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>BACnet Scanner</a>
+        <a href="/bacnet-schedule-editor.html"><span class="ni">&#128197;&#65039;</span>Schedule &amp; Calendar Editor</a>
+        <a href="/bacnet-modbus-gateway.html"><span class="ni">&#128256;&#65039;</span>BACnet &harr; Modbus Gateway</a>
+        <a href="/bacnet-to-mqtt-home-assistant.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>BACnet to MQTT</a>
+        <a href="/bacnet-trend-log.html"><span class="ni">&#128200;&#65039;</span>Trend Log Reader</a>
+        <a href="/bacnet-alarms.html"><span class="ni">&#128276;&#65039;</span>Device Alarms</a>
+        <a href="/bacnet-traffic-analyzer.html"><span class="ni">&#128246;&#65039;</span>Traffic Analyzer</a>
+        <a href="/bacnet-sc-secure-connect.html"><span class="ni">&#128272;&#65039;</span>BACnet/SC Secure Connect</a>
+        <a href="/bacnet-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>BACnet HMI Dashboard</a>
+        <a href="/bacnet-hmi-runtime.html"><span class="ni">&#128421;&#65039;</span>BACnet HMI Runtime (OEM)</a>
+        <a href="/#features"><span class="ni">&#128203;&#65039;</span>All features</a>
+      </div></div>
+    </li>
+    <li class="nav-drop nd-has">
+      <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <div class="nd-group nd-has">
+          <button type="button" class="nd-glabel nd-hot" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128295;&#65039;</span>Device guides<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/bacnet-devices.html">All device guides &rarr;</a>
+            <div class="nd-head">Chillers and rooftop units</div>
+            <a href="/daikin-microtech-iii-bacnet.html">Daikin MicroTech III chiller</a>
+            <a href="/trane-symbio-700-bacnet.html">Trane Symbio 700</a>
+            <a href="/carrier-30rc-bacnet.html">Carrier AquaSnap 30RC</a>
+            <a href="/york-ylaa-bacnet.html">York YLAA chiller</a>
+            <a href="/aaon-vccx2-bacnet.html">AAON VCCX2</a>
+            <a href="/lennox-core-bacnet.html">Lennox CORE</a>
+            <div class="nd-head">Air handling units</div>
+            <a href="/swegon-gold-bacnet.html">Swegon GOLD</a>
+            <a href="/systemair-access-bacnet.html">Systemair Access (Geniox, Topvex)</a>
+            <div class="nd-head">VAV and room controllers</div>
+            <a href="/kmc-conquest-vav-bacnet.html">KMC Conquest VAV</a>
+            <a href="/schneider-se8000-bacnet.html">Schneider SE8300 room controller</a>
+            <div class="nd-head">Data centre cooling</div>
+            <a href="/liebert-icom-bacnet.html">Vertiv Liebert iCOM</a>
+            <div class="nd-head">Boilers</div>
+            <a href="/lochinvar-crest-bacnet.html">Lochinvar Crest boiler</a>
+            <a href="/viessmann-vitocrossal-200-bacnet.html">Viessmann Vitocrossal 200 (WAGO)</a>
+            <a href="/aerco-benchmark-bacnet.html" aria-current="page">AERCO Benchmark boiler</a>
+            <div class="nd-head">VRF and split systems</div>
+            <a href="/daikin-itm-bacnet.html">Daikin iTM (VRV)</a>
+            <a href="/mitsubishi-ae200-bacnet.html">Mitsubishi AE-200</a>
+            <a href="/lg-multi-v-bacnet.html">LG Multi V (ACP BACnet)</a>
+            <div class="nd-head">Drives</div>
+            <a href="/abb-ach580-bacnet.html">ABB ACH580</a>
+            <a href="/schneider-atv600-bacnet.html">Schneider ATV600</a>
+            <a href="/siemens-g120p-bacnet.html">Siemens SINAMICS G120P</a>
+            <a href="/danfoss-fc102-bacnet.html">Danfoss VLT FC 102</a>
+            <a href="/yaskawa-hv600-bacnet.html">Yaskawa HV600</a>
+            <div class="nd-head">Pumps and valves</div>
+            <a href="/grundfos-cim-bacnet.html">Grundfos MAGNA3 (CIM)</a>
+            <a href="/wilo-cif-bacnet.html">Wilo Stratos MAXO (CIF)</a>
+            <a href="/belimo-energy-valve-bacnet.html">Belimo Energy Valve</a>
+            <div class="nd-head">Energy meters</div>
+            <a href="/acuvim-ii-bacnet.html">Accuenergy Acuvim II</a>
+            <a href="/veris-e51-bacnet.html">Veris E51H2 / E51H5</a>
+            <div class="nd-head">Routers</div>
+            <a href="/basrouter-bacnet-router.html">BASrouter (MS/TP to IP)</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128216;&#65039;</span>BACnet basics<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/bacnet-mstp-rs485.html">MS/TP &amp; RS-485</a>
+            <a href="/bacnet-priority-array.html">Priority Array Explained</a>
+            <a href="/bacnet-bbmd-foreign-device.html">BBMD &amp; Foreign Device</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9878;&#65039;</span>Comparisons<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/bacnet-explorer-alternative.html">Alternative to YABE</a>
+            <a href="/cas-bacnet-explorer-alternative.html">Alternative to CAS</a>
+          </div></div>
+        </div>
+        <a href="/workspace.html"><span class="ni">&#128190;&#65039;</span>Workspaces: open &amp; use</a>
+        <a href="/manual.html"><span class="ni">&#128214;&#65039;</span>User Manual</a>
+      </div></div>
+    </li>
+    <li><a href="/#compare">Why one tool</a></li>
+    <li><a href="/#faq">FAQ</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="https://modbusmanager.com">ModbusManager &#8599;</a></li>
+    <li class="nav-search"><form class="ns-form" role="search" action="/search.html" method="get"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><input class="ns-in" type="search" name="q" placeholder="Search devices…" autocomplete="off" spellcheck="false" aria-label="Search this site"><div class="ns-drop" role="listbox" hidden></div></form><a class="ns-link" href="/search.html" title="Search this site" aria-label="Search this site"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="ns-l">Search</span></a><script src="/search.js" defer></script></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="openBuyModal();return false">Get BACManager</a>
+</nav>
+<div class="slogan-band slim">
+  <span class="sb-main">Every device. One tool. Pay once.</span>
+  <span class="sb-sub">Modbus &middot; BACnet &middot; Siemens S7 &middot; one-time licence &middot; also from us: <a href="https://modbusmanager.com">ModbusManager&nbsp;&#8599;</a></span>
+</div>
+<!-- crumbs (site-crumbs.js) --><style>.sc-crumbs{max-width:1140px;margin:0 auto;padding:.75rem 3rem 0;font-family:'IBM Plex Mono',monospace;font-size:.72rem;line-height:1.5;color:var(--muted,#5F5E5A)}.sc-crumbs a{color:var(--muted,#5F5E5A);text-decoration:none;border-bottom:1px dotted currentColor}.sc-crumbs a:hover{color:var(--ink,#16181A)}.sc-crumbs .sep{margin:0 .45rem;opacity:.7}.sc-crumbs [aria-current]{color:var(--ink,#16181A)}@media(max-width:768px){.sc-crumbs{padding:.6rem 1.2rem 0}}</style><div class="sc-crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">BACManager</a><span class="sep">&rsaquo;</span><a href="/bacnet-devices.html">Device guides</a><span class="sep">&rsaquo;</span><span aria-current="page">AERCO Benchmark BACnet</span></div><!-- /crumbs -->
+
+<section class="hero">
+  <div class="eyebrow">// aerco &middot; benchmark boiler &middot; edge [ii] controller</div>
+  <h1>AERCO Benchmark<br><span class="accent">BACnet Points List &amp; Setup</span></h1>
+  <p class="hero-desc">How to put an AERCO Benchmark condensing boiler on a BMS with the BACnet built into its Edge controller: the BAS menu, the device instance it makes from Node Offset and Communication Address, the two settings that hand the setpoint to the BMS, what happens when the BMS goes quiet &mdash; and why on MS/TP the Edge is a slave that Who-Is never finds. With a free BACManager workspace.</p>
+  <div class="hero-ctas">
+    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.15/BACManager.Setup.1.4.15.exe" class="btn-primary" onclick="trackDownload()">Download free trial</a>
+    <a href="#workspace" class="btn-ghost">Free Benchmark workspace</a>
+  </div>
+  <p class="hero-note">Source: AERCO <em>Edge Controller Communication Manual</em> OMM-0140_H (12/28/2023) and <em>Edge [ii] Controller Operation Manual</em> OMM-0139</p>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// before you start</div>
+  <h2 class="sec-title">BACnet is in the Edge controller</h2>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-icon">&#128268;</div><h3>No gateway for BACnet</h3><p>The Edge controller on Benchmark boilers speaks BACnet/IP on its Ethernet port and BACnet MS/TP on its BAS RS-485 terminals, and Modbus TCP/RTU as an alternative. One protocol at a time. AERCO's ProtoNode is only needed for LonWorks or Metasys N2.</p></div>
+    <div class="feat"><div class="feat-icon">&#128203;</div><h3>What the controller serves</h3><p>AERCO's PICS: B-ASC, BACnet protocol revision 12, vendor ID 983, no segmentation, no static binding, no BBMD or foreign-device registration. Only two object types: <strong>AI</strong> for readings (read only) and <strong>AV</strong> for settings (read/write). The BIBB list in the PICS is left blank.</p></div>
+    <div class="feat"><div class="feat-icon">X</div><h3>Benchmark E or NX?</h3><p>The newer Benchmark E and Benchmark NX use the <strong>Edge X</strong> controller, with BACnet only and a different object list, in AERCO's OMM-0173. This page is for Benchmark boilers with the Edge [ii] (and Edge [i]) controller and OMM-0140.</p></div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// setup</div>
+  <h2 class="sec-title">The BAS screen on the Edge</h2>
+  <p class="sec-sub">Main Menu &rarr; Advanced Setup &rarr; Comm &amp; Network &rarr; BAS (the operation manual calls the menu Communication &amp; Failsafe). BAS is Off from the factory: pick BACnet IP or BACnet MSTP and these settings appear.</p>
+  <table class="compare-table">
+    <thead><tr><th>Setting</th><th>Range</th><th class="hl">What to know</th></tr></thead>
+    <tbody>
+      <tr><td>BAS</td><td>Off, BACnet IP, BACnet MSTP, Modbus RTU, Modbus TCP</td><td class="hl">Also readable as AV70 (0&ndash;4)</td></tr>
+      <tr><td>Communication Address</td><td>0&ndash;127</td><td class="hl">The unit's address; on MS/TP its MAC</td></tr>
+      <tr><td>Node Offset</td><td>&mdash;</td><td class="hl">The start of the instance range for a group of AERCO units. AERCO states no default</td></tr>
+      <tr><td>Device Instance</td><td>read only</td><td class="hl"><strong>Node Offset + Communication Address</strong>. Must be unique on the whole BACnet network</td></tr>
+      <tr><td>Port Number (IP)</td><td><strong>47808&ndash;47823</strong></td><td class="hl">47808 (0xBAC0) unless the site uses another</td></tr>
+      <tr><td>Baud Rate (MSTP)</td><td>9600&ndash;115200</td><td class="hl">The BAS screen lists 9600, 19200, 38400, 57600, 76800, 115200; the wiring section names only 9600, 19200, 38400 and 115200. 8 data bits, no parity, 1 stop bit</td></tr>
+      <tr><td>BAS Comm Timeout</td><td>not stated</td><td class="hl">How long without the BAS before the unit stops following it (see below)</td></tr>
+      <tr><td>BAS Temp Format</td><td>&deg;F, &deg;C (Points)</td><td class="hl">The unit of every temperature object. &ldquo;Points&rdquo; is for a ProtoNode</td></tr>
+      <tr><td>Security</td><td>Enabled / Disabled</td><td class="hl">When enabled, the Edge answers only the BAS IP and/or BAS MAC entered &mdash; a commissioning laptop on another address gets nothing</td></tr>
+    </tbody>
+  </table>
+  <p style="max-width:820px;margin:1.6rem auto 0;color:var(--body);line-height:1.75">The Ethernet port is on the controller's left side behind the front panel; the BAS has to be on the same LAN. For MS/TP, wire the BAS RS-485 to strip <span class="mono">J14</span> pin 1 (+) and pin 2 (&minus;) on the I/O board, shield as AERCO's figure shows. DIP switch <span class="mono">SW3</span> switch 5 terminates the BAS line: on only at the two ends. Biasing is not on the board &mdash; AERCO says to calculate and add it externally. In a cascade, AERCO recommends wiring the BAS to the Backup Manager as well, so it takes over the BAS link on a failover.</p>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// the rule that bites</div>
+  <h2 class="sec-title">On MS/TP the Edge is a slave</h2>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-icon">?</div><h3>Who-Is finds nothing</h3><p>AERCO's PICS ticks <strong>MS/TP slave</strong>, not master. An MS/TP slave never holds the token, so it cannot answer a Who-Is broadcast with I-Am. A BMS that discovers devices by Who-Is will not see the boiler on the trunk, however well it is wired.</p></div>
+    <div class="feat"><div class="feat-icon">&#8644;</div><h3>Bind it by MAC</h3><p>On MS/TP the BAS, or the BACnet router in front of the trunk, has to address the boiler by its MAC (the Communication Address) and device instance. Check that yours can; some routers offer a slave proxy for exactly this.</p></div>
+    <div class="feat"><div class="feat-icon">IP</div><h3>Or use BACnet/IP</h3><p>On the Ethernet port the Edge is an ordinary BACnet/IP device and answers Who-Is. That is also how BACManager reaches it: BACManager discovers with Who-Is, so it does not find an MS/TP slave.</p></div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// control</div>
+  <h2 class="sec-title">Two settings before the BMS setpoint counts</h2>
+  <p class="sec-sub">The Edge takes its demand from the BMS only when the operating mode says remote and the remote signal says BAS. Both are AVs, so the BMS can set them itself.</p>
+  <table class="compare-table">
+    <thead><tr><th>Object</th><th>Object name</th><th>Set to</th><th class="hl">Then</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">AV12</td><td class="mono">SH Operating Mode</td><td>1 Remote Setpt</td><td class="hl">The BMS sends a temperature in AV0 <span class="mono">Net Remote Setpt</span>; the Edge modulates to it</td></tr>
+      <tr><td class="mono">AV12</td><td class="mono">SH Operating Mode</td><td>2 Direct Drive</td><td class="hl">The BMS sends the firing rate in AV1 <span class="mono">Net Direct Drive</span>; the Edge only follows it</td></tr>
+      <tr><td class="mono">AV13</td><td class="mono">Remote Signal</td><td><strong>3 BAS</strong></td><td class="hl">Required for both. 0 and 1 are the analog inputs (4&ndash;20&nbsp;mA, 0&ndash;20&nbsp;mA), 2 Network, 4 BST (PWM) input</td></tr>
+      <tr><td class="mono">AV80</td><td class="mono">Remote Disable Code</td><td>85 / 0</td><td class="hl">85 disables the unit, 0 enables it again &mdash; when Allow System Disable on the BAS screen is Yes (the default). On a BST Manager, AV229 does the same for the plant</td></tr>
+    </tbody>
+  </table>
+  <div class="feat-grid" style="margin-top:1.8rem">
+    <div class="feat"><div class="feat-icon">!</div><h3>Check the scale once</h3><p>The manual gives AV0 and AV1 only a range, 0&ndash;9999, and no unit. Write a setpoint to AV0 and read <span class="mono">AI16 Active Setpoint Temp</span>; in direct drive read <span class="mono">AI8 Current Valve Position</span>. With BAS Temp Format in &deg;F the simulator on this page takes AV0 in &deg;F &mdash; confirm it on your unit.</p></div>
+    <div class="feat"><div class="feat-icon">0</div><h3>Other modes</h3><p>0 Constant Setpt runs on <span class="mono">AV4 SH Setpoint</span>, 4 Outdoor Reset on the controller's own curve; 3 Combination is described in OMM-0139. In those the BMS can still read everything, and still disable the unit with AV80.</p></div>
+    <div class="feat"><div class="feat-icon">#</div><h3>Numbers, not texts</h3><p>With only AI and AV objects, the status is a number: <span class="mono">AI1 Unit Status</span> 0&ndash;5 and <span class="mono">AI0 Message Code</span> from AERCO's fault/status table. Map them to text in the BMS; the workspace below does.</p></div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// when the bms goes quiet</div>
+  <h2 class="sec-title">BAS timeout, then the failsafe mode</h2>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-icon">&#9201;</div><h3>Timeout</h3><p>Each unit has a BAS Comm Timeout on its BAS screen; a BST Manager also has <span class="mono">AV53 Network Timeout</span>, 5&ndash;999&nbsp;s. AERCO does not say whether a read is enough to keep it alive or only a write of the setpoint &mdash; so keep writing AV0 (or AV1) well inside it.</p></div>
+    <div class="feat"><div class="feat-icon">&#8635;</div><h3>Failsafe</h3><p><span class="mono">AV24 Unit Failsafe Mode</span>: 0 Shutdown stops the boiler, 1 Constant Setpt keeps it running at the failsafe setpoint set under Communication Failsafe. Pick Constant Setpt for a building that must not go cold when the BMS is down.</p></div>
+    <div class="feat"><div class="feat-icon">105</div><h3>The warning</h3><p>After five minutes without the BMS the Edge raises message 105, No BAS Communication. If it shows up at a site, the BMS is either not writing or writing to the wrong instance.</p></div>
+  </div>
+  <p style="max-width:820px;margin:1.6rem auto 0;color:var(--body);line-height:1.75">In BACManager a BACnet tag has <strong>Refresh (s)</strong>: the last value written to it is written again every that many seconds. The free workspace sets 10&nbsp;s on Net Remote Setpt. AERCO does not say which BACnet priority to write at, nor whether the AVs have a priority array; BACManager writes at priority 8 unless you choose otherwise.</p>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section" id="points">
+  <div class="sec-label">// points list</div>
+  <h2 class="sec-title">The Benchmark points a BMS uses</h2>
+  <p class="sec-sub">Stand-alone unit or BST client, as AERCO's tables 4-1 and 4-2 list them. AI = read only, AV = read/write. Temperatures follow BAS Temp Format.</p>
+  <figure style="margin:1.4rem auto 1.6rem;max-width:1130px;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
+    <img src="aerco-benchmark-bacnet-objects.png" width="1130" height="700" alt="BACManager BACnet tab: device BMK3000-B1, instance 30001, with the Edge controller's objects listed by name and polled: Outlet 159.4, Lower Inlet 131.6, Exhaust 142.6, Current Valve Position 62, Active Setpoint Temp 160.0, Unit Status 3, Message Code 6, Net Remote Setpt 160, SH Operating Mode 1, Remote Signal 3 and the others" loading="lazy" style="display:block;width:100%;height:auto">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);padding:0.6rem 0.9rem;border-top:1px solid var(--steel)">The boiler's objects by name in BACManager (simulated Edge controller built from AERCO's object tables)</figcaption>
+  </figure>
+  <table class="compare-table">
+    <thead><tr><th>Object</th><th>Object name</th><th>Access</th><th class="hl">What it is</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">AI0</td><td class="mono">Message Code</td><td>R</td><td class="hl">2 Standby, 4 Purging, 5 Ignition Trial, 6 Flame Proven &hellip; faults such as 9 Low Water Level, 22/23 Flame Loss, 44 High Water Temp, 105 No BAS Communication</td></tr>
+      <tr><td class="mono">AI1</td><td class="mono">Unit Status</td><td>R</td><td class="hl">0 Disabled, 1 Standby, 2 Manual, 3 Remote, 4 Auto, 5 Fault</td></tr>
+      <tr><td class="mono">AI2 / AI3 / AI7</td><td class="mono">Outlet / Lower Inlet / Feed Forward</td><td>R</td><td class="hl">Water temperatures, 0&ndash;250 &deg;F</td></tr>
+      <tr><td class="mono">AI4 / AI5 / AI6</td><td class="mono">Air Inlet / Outside Temp / Exhaust</td><td>R</td><td class="hl">Combustion air, outdoor and flue temperature</td></tr>
+      <tr><td class="mono">AI8</td><td class="mono">Current Valve Position</td><td>R</td><td class="hl">Air/fuel valve, 0&ndash;100 % &mdash; the firing rate</td></tr>
+      <tr><td class="mono">AI16 / AI17 / AI18</td><td class="mono">Active Setpoint Temp / PID Output / SET Valve Position</td><td>R</td><td class="hl">The setpoint in force, the controller's output, the commanded valve position</td></tr>
+      <tr><td class="mono">AI9 / AI15</td><td class="mono">O2 / Flame Strength</td><td>R</td><td class="hl">Flue O<sub>2</sub> (0&ndash;24 %), flame signal (0&ndash;100)</td></tr>
+      <tr><td class="mono">AI11 / AI13</td><td class="mono">Run Cycles / Run Hours</td><td>R</td><td class="hl">Counters</td></tr>
+      <tr><td class="mono">AI148&ndash;AI152</td><td class="mono">Unit Alpha, Unit Year, Unit Serial #, Fuel Type, Unit Mode</td><td>R</td><td class="hl">Serial number in parts; 0 natural gas / 1 propane; 0 stand-alone, 1 client, 2 manager</td></tr>
+      <tr><td class="mono">AV0 / AV1</td><td class="mono">Net Remote Setpt / Net Direct Drive</td><td>W</td><td class="hl">The BMS demand (section above)</td></tr>
+      <tr><td class="mono">AV4</td><td class="mono">SH Setpoint</td><td>W</td><td class="hl">Constant setpoint, 20&ndash;245 &deg;F</td></tr>
+      <tr><td class="mono">AV12 / AV13</td><td class="mono">SH Operating Mode / Remote Signal</td><td>W</td><td class="hl">Who sets the demand</td></tr>
+      <tr><td class="mono">AV18 / AV19 / AV20</td><td class="mono">Setpoint Low Limit / Setpoint High Limit / Temperature High Limit</td><td>W</td><td class="hl">Limits the setpoint and the outlet</td></tr>
+      <tr><td class="mono">AV21</td><td class="mono">Max Valve Position</td><td>W</td><td class="hl">Caps the firing rate, 40&ndash;100 %</td></tr>
+      <tr><td class="mono">AV24</td><td class="mono">Unit Failsafe Mode</td><td>W</td><td class="hl">0 Shutdown, 1 Constant Setpt</td></tr>
+      <tr><td class="mono">AV70</td><td class="mono">BAS</td><td>W</td><td class="hl">0 Off, 1 BACnet MSTP, 2 BACnet IP, 3 Modbus RTU, 4 Modbus TCP</td></tr>
+      <tr><td class="mono">AV80</td><td class="mono">Remote Disable Code</td><td>W</td><td class="hl">85 disable, 0 enable</td></tr>
+      <tr><td class="mono">AV10 / AV11</td><td class="mono">Unit Type / Unit Size</td><td>W</td><td class="hl">e.g. 4 BMK Boiler LN; 14 = 3000 MBH</td></tr>
+    </tbody>
+  </table>
+  <p style="max-width:820px;margin:1.6rem auto 0;color:var(--body);line-height:1.75">On a <strong>BST Manager</strong> the same single connection gives the whole cascade: plant values AI100&ndash;AI133 (header temperature AI110, BST Fire Rate AI112, units ignited AI113, active setpoint AI114), plant settings AV200&ndash;AV229 (Plant Remote Setpoint AV200, Network Timeout AV53, Remote Disable AV229), and up to 16 units read through the manager at 300&ndash;319 for the first, 400&ndash;419 for the second, up to 1800&ndash;1819 &mdash; outlet at +3, inlet at +5, fire rate out at +10, fault code at +2. The full list, with the O<sub>2</sub> calibration data and the SmartPlate points, is section 4.2 of OMM-0140.</p>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section" id="workspace">
+  <div class="sec-label">// free download</div>
+  <h2 class="sec-title">The AERCO Benchmark workspace</h2>
+  <p class="sec-sub">One dashboard page for a Benchmark 3000 on BACnet/IP: Unit Status and Message Code as text, inlet, outlet, exhaust and the setpoint in force, valve position, flame strength, O<sub>2</sub>, counters, the failsafe mode &mdash; and the operating mode, remote signal, Net Remote Setpt and remote disable to write, with the setpoint written again every 10 seconds.</p>
+  <figure style="margin:1.6rem auto 0;max-width:1100px;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
+    <img src="aerco-benchmark-dashboard.png" width="1300" height="770" alt="BACManager dashboard for an AERCO Benchmark 3000 boiler: Unit Status Remote (BAS), Message Code Flame proven, lower inlet 131.6, exhaust 142.6 and outlet 159.4 degrees F, active setpoint 160.0, valve position 62 percent, flame strength 78 percent, O2 5.2 percent, air inlet 74.3, outside 38.5, feed forward 158.9, failsafe mode Constant setpoint, operating mode Remote Setpt, remote signal BAS, Net Remote Setpt 160 and a trend of the boiler water" loading="lazy" style="display:block;width:100%;height:auto">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);padding:0.6rem 0.9rem;border-top:1px solid var(--steel)">Remote Setpt from the BMS at 160 &deg;F, the boiler at 62 % holding the outlet on it (simulated Edge controller)</figcaption>
+  </figure>
+  <div class="feat-grid" style="margin-top:1.8rem">
+    <div class="feat"><div class="feat-icon">1</div><h3>Discover the boiler</h3><p>On the BACnet tab open BACnet/IP on the network card in the boiler's LAN and press Discover. The Edge answers with the instance Node Offset + Communication Address.</p></div>
+    <div class="feat"><div class="feat-icon">2</div><h3>Open the workspace</h3><p>Workspace &rarr; Open. The file reads device 30001; if yours has another instance, BACManager asks which discovered device takes its place and moves every point over.</p></div>
+    <div class="feat"><div class="feat-icon">3</div><h3>Run, then command once</h3><p>On the Dashboard press Run, set SH Operating Mode to Remote Setpt, Remote Signal to BAS and write the setpoint &mdash; from then on it is written again every 10 seconds. After BACManager restarts, write it once more.</p></div>
+  </div>
+  <div style="text-align:center;margin-top:1.6rem">
+    <a href="/AERCO_Benchmark_Edge_BACnet.json" download class="btn-primary">Download workspace</a>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// when it does not work</div>
+  <h2 class="sec-title">Typical problems</h2>
+  <table class="compare-table">
+    <thead><tr><th>What you see</th><th>Why</th><th class="hl">What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Boiler on MS/TP never discovered</td><td>The Edge is an MS/TP slave: it does not answer Who-Is</td><td class="hl">Bind it by MAC in the BAS or router, or use the Ethernet port and BACnet/IP</td></tr>
+      <tr><td>BACnet/IP: no answer at all</td><td>BAS still Off, wrong UDP port, other subnet, or Security on</td><td class="hl">BAS = BACnet IP; port 47808&ndash;47823 as set; same LAN; Security off or your IP/MAC entered</td></tr>
+      <tr><td>Setpoint written, boiler ignores it</td><td>SH Operating Mode or Remote Signal not set for the BMS</td><td class="hl">AV12 = 1 Remote Setpt, AV13 = 3 BAS; read AI16</td></tr>
+      <tr><td>Fault 40 Remote Setpt Signal / 39 Direct Drive Signal</td><td>Remote Signal still on an analog input with nothing wired</td><td class="hl">AV13 = 3 BAS</td></tr>
+      <tr><td>Works, then drops to its failsafe setpoint or stops</td><td>BAS timeout: nothing written for too long</td><td class="hl">Write AV0 every 10&nbsp;s; check AV24 Unit Failsafe Mode</td></tr>
+      <tr><td>Message 105 No BAS Communication</td><td>No BMS traffic for five minutes</td><td class="hl">Check the BMS writes this instance</td></tr>
+      <tr><td>Two boilers, one device instance</td><td>Same Node Offset and Communication Address</td><td class="hl">Change one address or offset</td></tr>
+      <tr><td>Unit disabled from nowhere</td><td>AV80 Remote Disable Code at 85</td><td class="hl">Write 0; or Allow System Disable = No</td></tr>
+      <tr><td>Temperatures in the wrong unit</td><td>BAS Temp Format</td><td class="hl">&deg;F or &deg;C on the BAS screen; Points only behind a ProtoNode</td></tr>
+      <tr><td>Objects do not match this list</td><td>Benchmark E or NX with the Edge X controller</td><td class="hl">Use AERCO OMM-0173</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section" id="faq">
+  <div class="sec-label">// questions</div>
+  <h2 class="sec-title">AERCO Benchmark BACnet &mdash; FAQ</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Where is the AERCO Benchmark BACnet points list?<span class="icon">+</span></div>
+      <div class="faq-a">In AERCO's Edge Controller Communication Manual, OMM-0140, section 4.2: stand-alone or BST client objects, BST Manager objects and the cascade units read through the manager. The table on this page lists the points a BMS uses most.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Does a Benchmark boiler need a ProtoNode for BACnet?<span class="icon">+</span></div>
+      <div class="faq-a">Not with the Edge controller: it has BACnet/IP and BACnet MS/TP built in. AERCO uses a ProtoNode only for protocols other than BACnet and Modbus, such as LonWorks.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How is the device instance of an Edge controller set?<span class="icon">+</span></div>
+      <div class="faq-a">It is the Node Offset plus the Communication Address (0&ndash;127), both on Main Menu &rarr; Advanced Setup &rarr; Comm &amp; Network &rarr; BAS. The result is shown read-only as Device Instance and must be unique on the network.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How does a BMS send a setpoint to a Benchmark boiler?<span class="icon">+</span></div>
+      <div class="faq-a">Set AV12 SH Operating Mode to 1 (Remote Setpt) and AV13 Remote Signal to 3 (BAS), then write the setpoint to AV0 Net Remote Setpt and keep writing it. For a firing rate instead, AV12 = 2 (Direct Drive) and AV1 Net Direct Drive.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What happens when the BMS stops communicating?<span class="icon">+</span></div>
+      <div class="faq-a">After the BAS timeout the unit goes to its Unit Failsafe Mode (AV24): shut down, or run at a constant failsafe setpoint. After five minutes it also shows message 105, No BAS Communication.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Why can't my BMS find the boiler on MS/TP?<span class="icon">+</span></div>
+      <div class="faq-a">AERCO's PICS lists the Edge as an MS/TP slave, and a slave cannot answer Who-Is. The BMS or router has to address it by its MAC; or connect the Ethernet port and use BACnet/IP.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// sources</div>
+  <h2 class="sec-title">Where this comes from</h2>
+  <p style="max-width:820px;margin:0 auto;color:var(--body);line-height:1.75">AERCO International: <em>Edge Controller Communication Manual for Systems Integrators</em>, OMM-0140_H (GF-214), 12/28/2023, sections 2&ndash;4 and 6; <em>Edge [ii] Controller Operation Manual</em>, OMM-0139, section 6.4; and, for the Edge X, <em>Edge X Communication Guide</em> OMM-0173. Get them from <a href="https://www.aerco.com/" rel="nofollow noopener" style="color:var(--amber-ink)">aerco.com</a> or your AERCO representative and check them against your controller's software. The scale of AV0/AV1 and what resets the BAS timeout are not in the manuals; the simulator's choices are ours. AERCO, Benchmark, Edge and SmartPlate are trademarks of AERCO International, Inc.; ProtoNode belongs to MSA Safety. BACManager is not affiliated with AERCO. The pictures on this page are from BACManager connected to a simulated controller built from the published object tables.</p>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// more device guides</div>
+  <h2 class="sec-title">Other BACnet devices</h2>
+  <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem 2rem">
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Chillers and rooftop units</div>
+      <div style="margin:0.25rem 0"><a href="/daikin-microtech-iii-bacnet.html" style="color:var(--amber-ink)">Daikin MicroTech III chiller</a></div>
+      <div style="margin:0.25rem 0"><a href="/trane-symbio-700-bacnet.html" style="color:var(--amber-ink)">Trane Symbio 700</a></div>
+      <div style="margin:0.25rem 0"><a href="/carrier-30rc-bacnet.html" style="color:var(--amber-ink)">Carrier AquaSnap 30RC</a></div>
+      <div style="margin:0.25rem 0"><a href="/york-ylaa-bacnet.html" style="color:var(--amber-ink)">York YLAA chiller</a></div>
+      <div style="margin:0.25rem 0"><a href="/aaon-vccx2-bacnet.html" style="color:var(--amber-ink)">AAON VCCX2</a></div>
+      <div style="margin:0.25rem 0"><a href="/lennox-core-bacnet.html" style="color:var(--amber-ink)">Lennox CORE</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Air handling units</div>
+      <div style="margin:0.25rem 0"><a href="/swegon-gold-bacnet.html" style="color:var(--amber-ink)">Swegon GOLD</a></div>
+      <div style="margin:0.25rem 0"><a href="/systemair-access-bacnet.html" style="color:var(--amber-ink)">Systemair Access (Geniox, Topvex)</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">VAV and room controllers</div>
+      <div style="margin:0.25rem 0"><a href="/kmc-conquest-vav-bacnet.html" style="color:var(--amber-ink)">KMC Conquest VAV</a></div>
+      <div style="margin:0.25rem 0"><a href="/schneider-se8000-bacnet.html" style="color:var(--amber-ink)">Schneider SE8300 room controller</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Data centre cooling</div>
+      <div style="margin:0.25rem 0"><a href="/liebert-icom-bacnet.html" style="color:var(--amber-ink)">Vertiv Liebert iCOM</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Boilers</div>
+      <div style="margin:0.25rem 0"><a href="/lochinvar-crest-bacnet.html" style="color:var(--amber-ink)">Lochinvar Crest boiler</a></div>
+      <div style="margin:0.25rem 0"><a href="/viessmann-vitocrossal-200-bacnet.html" style="color:var(--amber-ink)">Viessmann Vitocrossal 200 (WAGO)</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">VRF and split systems</div>
+      <div style="margin:0.25rem 0"><a href="/daikin-itm-bacnet.html" style="color:var(--amber-ink)">Daikin iTM (VRV)</a></div>
+      <div style="margin:0.25rem 0"><a href="/mitsubishi-ae200-bacnet.html" style="color:var(--amber-ink)">Mitsubishi AE-200</a></div>
+      <div style="margin:0.25rem 0"><a href="/lg-multi-v-bacnet.html" style="color:var(--amber-ink)">LG Multi V (ACP BACnet)</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Drives</div>
+      <div style="margin:0.25rem 0"><a href="/abb-ach580-bacnet.html" style="color:var(--amber-ink)">ABB ACH580</a></div>
+      <div style="margin:0.25rem 0"><a href="/schneider-atv600-bacnet.html" style="color:var(--amber-ink)">Schneider ATV600</a></div>
+      <div style="margin:0.25rem 0"><a href="/siemens-g120p-bacnet.html" style="color:var(--amber-ink)">Siemens SINAMICS G120P</a></div>
+      <div style="margin:0.25rem 0"><a href="/danfoss-fc102-bacnet.html" style="color:var(--amber-ink)">Danfoss VLT FC 102</a></div>
+      <div style="margin:0.25rem 0"><a href="/yaskawa-hv600-bacnet.html" style="color:var(--amber-ink)">Yaskawa HV600</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Pumps and valves</div>
+      <div style="margin:0.25rem 0"><a href="/grundfos-cim-bacnet.html" style="color:var(--amber-ink)">Grundfos MAGNA3 (CIM)</a></div>
+      <div style="margin:0.25rem 0"><a href="/wilo-cif-bacnet.html" style="color:var(--amber-ink)">Wilo Stratos MAXO (CIF)</a></div>
+      <div style="margin:0.25rem 0"><a href="/belimo-energy-valve-bacnet.html" style="color:var(--amber-ink)">Belimo Energy Valve</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Energy meters</div>
+      <div style="margin:0.25rem 0"><a href="/acuvim-ii-bacnet.html" style="color:var(--amber-ink)">Accuenergy Acuvim II</a></div>
+      <div style="margin:0.25rem 0"><a href="/veris-e51-bacnet.html" style="color:var(--amber-ink)">Veris E51H2 / E51H5</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Routers</div>
+      <div style="margin:0.25rem 0"><a href="/basrouter-bacnet-router.html" style="color:var(--amber-ink)">BASrouter (MS/TP to IP)</a></div>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:1.4rem"><a href="/bacnet-devices.html" style="color:var(--amber-ink)">All BACnet device guides &rarr;</a></p>
+</section>
+
+<div class="cta-strip">
+  <h2>Commission the Benchmark from your laptop</h2>
+  <p>Download the free trial, discover the Edge controller and open the Benchmark workspace &mdash; every point by name, status codes as text, the setpoint kept alive. No credit card.</p>
+  <div class="ctas">
+    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.15/BACManager.Setup.1.4.15.exe" class="btn-cta-yellow" onclick="trackDownload()">Download free trial</a>
+    <a href="/#pricing" class="btn-cta-outline">See pricing</a>
+  </div>
+  <p style="margin-top:1rem;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--steel)">Windows 10/11 &middot; $149 one-time</p>
+</div>
+
+<footer class="sf" id="support">
+  <div class="sf-cols">
+    <div class="sf-col"><div class="sf-h">Features</div>
+      <a href="/bacnet-scanner.html">Scanner</a>
+      <a href="/bacnet-schedule-editor.html">Schedule editor</a>
+      <a href="/bacnet-priority-array.html">Priority array</a>
+      <a href="/bacnet-mstp-rs485.html">MS/TP over RS-485</a>
+      <a href="/bacnet-bbmd-foreign-device.html">BBMD &amp; Foreign Device</a>
+      <a href="/bacnet-modbus-gateway.html">Gateway</a>
+      <a href="/bacnet-to-mqtt-home-assistant.html">BACnet to MQTT</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Guides</div>
+      <a href="/bacnet-devices.html">Device guides</a>
+      <a href="/bacnet-explorer-alternative.html">Alternative to YABE</a>
+      <a href="/cas-bacnet-explorer-alternative.html">Alternative to CAS</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Help</div>
+      <a href="/manual.html">User manual</a>
+      <a href="mailto:support@bacmanager.com">Support</a>
+      <a href="/license-terms.html#refund">Refund policy</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Company</div>
+      <a href="/">Home</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/license-terms.html">License terms</a>
+      <a href="https://modbusmanager.com">ModbusManager (Modbus) &#8599;</a>
+    </div>
+  </div>
+  <div class="sf-bot"><span class="sf-logo">BACManager</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;</span><a href="mailto:support@bacmanager.com">support@bacmanager.com</a></div>
+<script id="sf-js">(function(){
+  function box(t){for(var e=t,i=0;e&&i<3;e=e.parentElement,i++){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return e}return null}
+  function check(b){var h=b.previousElementSibling,wide=b.scrollWidth>b.clientWidth+4;
+    if(!h||!h.classList.contains('sf-swipe')){if(!wide)return;h=document.createElement('div');h.className='sf-swipe';h.textContent='Table continues \u2014 swipe sideways \u2192';b.parentNode.insertBefore(h,b);
+      b.addEventListener('scroll',function(){if(b.scrollLeft>20)h.hidden=true},{passive:true})}
+    if(!wide)h.hidden=true;else if(b.scrollLeft<=20)h.hidden=false}
+  function run(){var seen=[];document.querySelectorAll('table').forEach(function(t){var b=box(t);if(b&&seen.indexOf(b)<0){seen.push(b);check(b);if(window.ResizeObserver)new ResizeObserver(function(){check(b)}).observe(b)}})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</footer>
+
+<script>
+function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+function trackDownload(){ if (typeof gtag === 'function') { gtag('event', 'download', { 'event_category': 'Download', 'event_label': 'BACManager-Trial' }); } return true; }
+function openBuyModal(){
+  window.location.href = '/#pricing';
+}
+</script>
+
+<style>
+#bac-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink,#16181A);color:#E6E8E3;border-top:3px solid var(--safety,#F2A900);padding:1rem 1.4rem;display:none;font-family:'Archivo',sans-serif;font-size:0.88rem;line-height:1.5}
+#bac-consent.show{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;justify-content:center}
+#bac-consent p{margin:0;max-width:720px}
+#bac-consent a{color:var(--safety,#F2A900);text-decoration:underline}
+#bac-consent .bac-btns{display:flex;gap:.6rem;flex-shrink:0}
+#bac-consent button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.1rem;border:2px solid var(--safety,#F2A900);border-radius:3px;cursor:pointer}
+#bac-consent .bac-accept{background:var(--safety,#F2A900);color:var(--ink,#16181A);font-weight:600}
+#bac-consent .bac-decline{background:transparent;color:var(--safety,#F2A900)}
+</style>
+<div id="bac-consent" role="dialog" aria-label="Cookie consent">
+  <p>We use Google Analytics cookies to see how the site is used. You can accept or decline &mdash; declining keeps analytics off.</p>
+  <div class="bac-btns">
+    <button class="bac-decline" type="button" onclick="bacConsent(false)">Decline</button>
+    <button class="bac-accept" type="button" onclick="bacConsent(true)">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  function apply(g){ if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage': g?'granted':'denied'}); } }
+  window.bacConsent=function(ok){
+    try{ localStorage.setItem('bac_consent', ok?'granted':'denied'); }catch(e){}
+    apply(ok);
+    var b=document.getElementById('bac-consent'); if(b){ b.classList.remove('show'); }
+  };
+  function init(){
+    var c=null; try{ c=localStorage.getItem('bac_consent'); }catch(e){}
+    if(c==='granted'){ apply(true); }
+    else if(c==='denied'){ apply(false); }
+    else { var b=document.getElementById('bac-consent'); if(b){ b.classList.add('show'); } }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+
+
+<script>
+/* Download buttons (2026-10-26): the installer is fetched on a click, not
+   through the link's href, so crawlers that follow every link no longer count
+   as downloads on GitHub. data-dl is the address without https://.
+   Each click is also counted in our own Google Sheet (Apps Script), cookie
+   consent or not: site, product, version, page, referrer, language, time
+   zone. No cookies, no IP address. The download never waits for it.
+   A workspace (.json or .zip on this site) is counted as product "Workspace" with
+   the file name as its version, a manual (.pdf) as product "Manual"; both
+   download as before. */
+function dlCount(product, version) {
+  try {
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec', JSON.stringify({
+      site: location.hostname, product: product, version: version,
+      source: /[?&]utm_medium=update_notice(&|$)/.test(location.search) ? 'app-update' : '',
+      page: location.pathname, referrer: document.referrer, lang: navigator.language,
+      tz: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''
+    }));
+  } catch (err) {}
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  var w = e.target.closest('a[href$=".json"], a[href$=".zip"]');
+  if (w) { dlCount('Workspace', (w.getAttribute('href').match(/([^\/]+)\.(?:json|zip)$/) || [])[1] || ''); return; }
+  var m = e.target.closest('a[href$=".pdf"]');
+  if (m) { dlCount('Manual', (m.getAttribute('href').match(/([^\/]+)\.pdf$/) || [])[1] || ''); return; }
+  var a = e.target.closest('a[data-dl]');
+  if (!a || e.defaultPrevented) return;
+  e.preventDefault();
+  var dl = a.getAttribute('data-dl');
+  dlCount(/bacmanager/i.test(dl) ? 'BACManager' : (/Pro\.Setup|pro-v/i.test(dl) ? 'ModbusManager Pro' : 'ModbusManager Standard'),
+    (dl.match(/(\d+(?:\.\d+)+)\.exe$/) || [])[1] || '');
+  window.location.href = 'https://' + dl;
+});
+</script>
+<script src="/email-capture.js" defer></script>
+<script src="/count.js" defer></script>
+<script src="/open-in-app.js" defer></script>
+</body>
+</html>

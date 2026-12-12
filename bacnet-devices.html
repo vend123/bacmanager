@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BACnet Device Guides: Points Lists &amp; Setup for 23 Devices</title>
+<title>BACnet Device Guides: Points Lists &amp; Setup for 28 Devices</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -13,7 +13,7 @@
 <meta name="author" content="BACManager">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bacmanager.com/bacnet-devices.html">
-<meta property="og:title" content="BACnet Device Guides: Points Lists &amp; Setup for 23 Devices">
+<meta property="og:title" content="BACnet Device Guides: Points Lists &amp; Setup for 28 Devices">
 <meta property="og:site_name" content="BACManager">
 <meta property="og:description" content="Guides to bringing real equipment onto a BMS over BACnet: Daikin, Trane, AAON, Lennox, Lochinvar, Mitsubishi, ABB, Schneider, Grundfos, Wilo, Belimo and a BACnet router. Factory settings, points lists, the rule that bites and a free BACManager workspace for each.">
 <meta property="og:url" content="https://bacmanager.com/bacnet-devices.html">
@@ -22,7 +22,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BACnet Device Guides: Points Lists &amp; Setup for 23 Devices">
+<meta name="twitter:title" content="BACnet Device Guides: Points Lists &amp; Setup for 28 Devices">
 <meta name="twitter:description" content="Guides to bringing real equipment onto a BMS over BACnet: Daikin, Trane, AAON, Lennox, Lochinvar, Mitsubishi, ABB, Schneider, Grundfos, Wilo, Belimo and a BACnet router. Factory settings, points lists, the rule that bites and a free BACManager workspace for each.">
 <meta name="twitter:image" content="https://bacmanager.com/og-bacnet-devices.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -38,8 +38,8 @@
     "description": "Guides to bringing real equipment onto a BMS over BACnet: Daikin, Trane, AAON, Lennox, Lochinvar, Mitsubishi, ABB, Schneider, Grundfos, Wilo, Belimo and a BACnet router. Factory settings, points lists, the rule that bites and a free BACManager workspace for each.",
     "url": "https://bacmanager.com/bacnet-devices.html",
     "image": "https://bacmanager.com/og-bacnet-devices.png",
-    "datePublished": "2026-11-17",
-    "dateModified": "2026-11-17",
+    "datePublished": "2026-12-12",
+    "dateModified": "2026-12-12",
     "author": {
       "@type": "Organization",
       "name": "BACManager",
@@ -324,13 +324,17 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <a href="/systemair-access-bacnet.html">Systemair Access (Geniox, Topvex)</a>
             <div class="nd-head">VAV and room controllers</div>
             <a href="/kmc-conquest-vav-bacnet.html">KMC Conquest VAV</a>
+            <a href="/schneider-se8000-bacnet.html">Schneider SE8300 room controller</a>
             <div class="nd-head">Data centre cooling</div>
             <a href="/liebert-icom-bacnet.html">Vertiv Liebert iCOM</a>
             <div class="nd-head">Boilers</div>
             <a href="/lochinvar-crest-bacnet.html">Lochinvar Crest boiler</a>
+            <a href="/viessmann-vitocrossal-200-bacnet.html">Viessmann Vitocrossal 200 (WAGO)</a>
+            <a href="/aerco-benchmark-bacnet.html">AERCO Benchmark boiler</a>
             <div class="nd-head">VRF and split systems</div>
             <a href="/daikin-itm-bacnet.html">Daikin iTM (VRV)</a>
             <a href="/mitsubishi-ae200-bacnet.html">Mitsubishi AE-200</a>
+            <a href="/lg-multi-v-bacnet.html">LG Multi V (ACP BACnet)</a>
             <div class="nd-head">Drives</div>
             <a href="/abb-ach580-bacnet.html">ABB ACH580</a>
             <a href="/schneider-atv600-bacnet.html">Schneider ATV600</a>
@@ -343,6 +347,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <a href="/belimo-energy-valve-bacnet.html">Belimo Energy Valve</a>
             <div class="nd-head">Energy meters</div>
             <a href="/acuvim-ii-bacnet.html">Accuenergy Acuvim II</a>
+            <a href="/veris-e51-bacnet.html">Veris E51H2 / E51H5</a>
             <div class="nd-head">Routers</div>
             <a href="/basrouter-bacnet-router.html">BASrouter (MS/TP to IP)</a>
           </div></div>
@@ -403,7 +408,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.15/BACManager.Setup.1.4.15.exe" class="btn-primary" onclick="trackDownload()">Download free trial</a>
     <a href="#devices" class="btn-ghost">Pick a device</a>
   </div>
-  <p class="hero-note">23 devices &middot; made from the makers' own manuals, PICS and EDE lists</p>
+  <p class="hero-note">28 devices &middot; made from the makers' own manuals, PICS and EDE lists</p>
 </section>
 
 <div class="divider-line"></div>
@@ -439,6 +444,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <h2 class="sec-title">VAV and room controllers</h2>
   <div class="feat-grid">
     <div class="feat"><h3><a href="/kmc-conquest-vav-bacnet.html" style="color:inherit">KMC Conquest VAV</a></h3><p>KMC Conquest BAC-9001A VAV on BACnet: NetSensor COMM menu, default IP, °F/cfm object list, why to write AV5/AV6 not AV3/AV4. Free workspace.</p><p style="margin-top:0.6rem"><a href="/kmc-conquest-vav-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
+    <div class="feat"><h3><a href="/schneider-se8000-bacnet.html" style="color:inherit">Schneider SE8300 room controller</a></h3><p>SE8300 room controller on BACnet MS/TP: COM address 254 = off, instance 83000 + MAC, auto-baud, write Relinquish_Default not PV. Free workspace.</p><p style="margin-top:0.6rem"><a href="/schneider-se8000-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
   </div>
 </section>
 
@@ -459,6 +465,8 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <h2 class="sec-title">Boilers</h2>
   <div class="feat-grid">
     <div class="feat"><h3><a href="/lochinvar-crest-bacnet.html" style="color:inherit">Lochinvar Crest boiler</a></h3><p>Lochinvar Crest boiler on BACnet MS/TP: MTR-01 DIP switches, device instance, Configuration bits, the BAS timer, setpoint in %. Free workspace.</p><p style="margin-top:0.6rem"><a href="/lochinvar-crest-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
+    <div class="feat"><h3><a href="/viessmann-vitocrossal-200-bacnet.html" style="color:inherit">Viessmann Vitocrossal 200 (WAGO)</a></h3><p>Vitocrossal 200 CI2 on BACnet/IP via Viessmann's WAGO gateway: fixed object list, MV-1 = 3 every 10 s, device instance, cascade offsets. Free workspace.</p><p style="margin-top:0.6rem"><a href="/viessmann-vitocrossal-200-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
+    <div class="feat"><h3><a href="/aerco-benchmark-bacnet.html" style="color:inherit">AERCO Benchmark boiler</a></h3><p>AERCO Benchmark boiler on BACnet with the Edge controller: device instance, Remote Setpt + BAS, AV0 setpoint, failsafe, MS/TP slave. Free workspace.</p><p style="margin-top:0.6rem"><a href="/aerco-benchmark-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
   </div>
 </section>
 
@@ -470,6 +478,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <div class="feat-grid">
     <div class="feat"><h3><a href="/daikin-itm-bacnet.html" style="color:inherit">Daikin iTM (VRV)</a></h3><p>Daikin iTM BACnet Server Gateway: activation, the CSV, device instances 53PGGG, network 100, Occupancy Mode as on/off, EEPROM limits. Free workspace.</p><p style="margin-top:0.6rem"><a href="/daikin-itm-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
     <div class="feat"><h3><a href="/mitsubishi-ae200-bacnet.html" style="color:inherit">Mitsubishi AE-200</a></h3><p>Mitsubishi AE-200 / EW-50 on BACnet/IP: licence, Setting Tool, LAN2, Device No. 3, instance numbers per group, 200 ms per property. Free workspace.</p><p style="margin-top:0.6rem"><a href="/mitsubishi-ae200-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
+    <div class="feat"><h3><a href="/lg-multi-v-bacnet.html" style="color:inherit">LG Multi V (ACP BACnet)</a></h3><p>LG ACP BACnet gateway PQNFB17C1 for Multi V: Device ID 9000, hex unit addresses, instance = address x 256 + point, mode values. Free workspace.</p><p style="margin-top:0.6rem"><a href="/lg-multi-v-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
   </div>
 </section>
 
@@ -506,6 +515,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <h2 class="sec-title">Energy meters</h2>
   <div class="feat-grid">
     <div class="feat"><h3><a href="/acuvim-ii-bacnet.html" style="color:inherit">Accuenergy Acuvim II</a></h3><p>Accuenergy Acuvim II on BACnet MS/TP or IP: S38 Protocol 1, S52 device ID, the 71 Analog Inputs, read-only, AXM-BMS AV list. Free workspace.</p><p style="margin-top:0.6rem"><a href="/acuvim-ii-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
+    <div class="feat"><h3><a href="/veris-e51-bacnet.html" style="color:inherit">Veris E51H2 / E51H5</a></h3><p>Veris E51H2/E51H5 on BACnet MS/TP: MAC and baud on the display, random factory ID, AI1-AI83, CT size in AV3, AV1 energy reset, no COV. Free workspace.</p><p style="margin-top:0.6rem"><a href="/veris-e51-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
   </div>
 </section>
 

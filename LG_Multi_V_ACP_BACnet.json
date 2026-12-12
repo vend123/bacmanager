@@ -1,0 +1,928 @@
+{
+  "version": 2,
+  "activePoll": 0,
+  "polls": [],
+  "tags": [
+    {
+      "name": "_bac_9000_3_4098",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 3,
+      "bacInstance": 4098,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_4_4097",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 4,
+      "bacInstance": 4097,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_0_4110",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 0,
+      "bacInstance": 4110,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_2_4109",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 2,
+      "bacInstance": 4109,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_13_4104",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 13,
+      "bacInstance": 4104,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_14_4103",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 14,
+      "bacInstance": 4103,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_13_4108",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 13,
+      "bacInstance": 4108,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_14_4107",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 14,
+      "bacInstance": 4107,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_3_4111",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 3,
+      "bacInstance": 4111,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_0_4112",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 0,
+      "bacInstance": 4112,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_3_4101",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 3,
+      "bacInstance": 4101,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_3_4100",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 3,
+      "bacInstance": 4100,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_4_4099",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 4,
+      "bacInstance": 4099,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_0_4115",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 0,
+      "bacInstance": 4115,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_3_4354",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 3,
+      "bacInstance": 4354,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_4_4353",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 4,
+      "bacInstance": 4353,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_0_4366",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 0,
+      "bacInstance": 4366,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_2_4365",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 2,
+      "bacInstance": 4365,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_13_4360",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 13,
+      "bacInstance": 4360,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_14_4359",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 14,
+      "bacInstance": 4359,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_13_4364",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 13,
+      "bacInstance": 4364,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_14_4363",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 14,
+      "bacInstance": 4363,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_3_4367",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 3,
+      "bacInstance": 4367,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_0_4368",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 0,
+      "bacInstance": 4368,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_3_4357",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 3,
+      "bacInstance": 4357,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_3_4356",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 3,
+      "bacInstance": 4356,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_4_4355",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 4,
+      "bacInstance": 4355,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_0_4371",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 0,
+      "bacInstance": 4371,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_3_4610",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 3,
+      "bacInstance": 4610,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_4_4609",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 4,
+      "bacInstance": 4609,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_0_4622",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 0,
+      "bacInstance": 4622,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_2_4621",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 2,
+      "bacInstance": 4621,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_13_4616",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 13,
+      "bacInstance": 4616,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_14_4615",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 14,
+      "bacInstance": 4615,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_13_4620",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 13,
+      "bacInstance": 4620,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_14_4619",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 14,
+      "bacInstance": 4619,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_3_4623",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 3,
+      "bacInstance": 4623,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_0_4624",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 0,
+      "bacInstance": 4624,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_3_4613",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 3,
+      "bacInstance": 4613,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_3_4612",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 3,
+      "bacInstance": 4612,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_4_4611",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 4,
+      "bacInstance": 4611,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_9000_0_4627",
+      "type": "bacnet",
+      "bacDeviceId": 9000,
+      "bacType": 0,
+      "bacInstance": 4627,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    }
+  ],
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "Floor 1",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 12,
+          "w": 900,
+          "h": 36,
+          "text": "Floor 1  ·  LG Multi V via ACP BACnet  ·  device 9000",
+          "fontSize": 22,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "indoor",
+          "x": 20,
+          "y": 60,
+          "w": 405,
+          "h": 300,
+          "label": "Office 1  ·  unit 10",
+          "unit": "°C",
+          "decimals": 1,
+          "scale": 1,
+          "step": 0.5,
+          "min": 18,
+          "max": 35,
+          "modes": "1=Cool,2=Dry,3=Fan,4=Auto,5=Heat",
+          "fans": "1=Low,2=Middle,3=High,4=Auto",
+          "occs": "",
+          "onCmd": 1,
+          "offCmd": 0,
+          "items": [
+            {
+              "role": "onoff",
+              "name": "StartStopStatus",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_3_4098"
+            },
+            {
+              "role": "onoffCmd",
+              "name": "StartStopCommand",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_4_4097"
+            },
+            {
+              "role": "temp",
+              "name": "RoomTemp",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_0_4110"
+            },
+            {
+              "role": "sp",
+              "name": "SetRoomTemp",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_2_4109"
+            },
+            {
+              "role": "mode",
+              "name": "ModeStatus",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_13_4104"
+            },
+            {
+              "role": "modeCmd",
+              "name": "ModeCommand",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_14_4103"
+            },
+            {
+              "role": "fan",
+              "name": "FanSpeedStatus",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_13_4108"
+            },
+            {
+              "role": "fanCmd",
+              "name": "FanSpeedCommand",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_14_4107"
+            },
+            {
+              "role": "alarm",
+              "name": "Alarm",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_3_4111"
+            },
+            {
+              "role": "alarmCode",
+              "name": "MalfunctionCode",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_0_4112"
+            },
+            {
+              "role": "filter",
+              "name": "Filter Sign",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_3_4101"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "multistate",
+          "x": 20,
+          "y": 372,
+          "w": 195,
+          "h": 50,
+          "label": "LockStatus (BI 4100)",
+          "states": "0=Permit:#3fd28a,1=Prohibit:#f0c040",
+          "sourceType": "tag",
+          "tagName": "_bac_9000_3_4100"
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "enumwrite",
+          "x": 230,
+          "y": 372,
+          "w": 195,
+          "h": 64,
+          "label": "LockCommand (BO 4099)",
+          "options": "0=Permit,1=Prohibit",
+          "sourceType": "tag",
+          "tagName": "_bac_9000_4_4099"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "text",
+          "x": 20,
+          "y": 432,
+          "w": 195,
+          "h": 60,
+          "label": "MalfunctionCode",
+          "unit": "",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_9000_0_4112"
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "text",
+          "x": 230,
+          "y": 444,
+          "w": 195,
+          "h": 60,
+          "label": "SetTempStatus",
+          "unit": "°C",
+          "decimals": 1,
+          "fontSize": 18,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "_bac_9000_0_4115"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "indoor",
+          "x": 440,
+          "y": 60,
+          "w": 405,
+          "h": 300,
+          "label": "Office 2  ·  unit 11",
+          "unit": "°C",
+          "decimals": 1,
+          "scale": 1,
+          "step": 0.5,
+          "min": 18,
+          "max": 35,
+          "modes": "1=Cool,2=Dry,3=Fan,4=Auto,5=Heat",
+          "fans": "1=Low,2=Middle,3=High,4=Auto",
+          "occs": "",
+          "onCmd": 1,
+          "offCmd": 0,
+          "items": [
+            {
+              "role": "onoff",
+              "name": "StartStopStatus",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_3_4354"
+            },
+            {
+              "role": "onoffCmd",
+              "name": "StartStopCommand",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_4_4353"
+            },
+            {
+              "role": "temp",
+              "name": "RoomTemp",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_0_4366"
+            },
+            {
+              "role": "sp",
+              "name": "SetRoomTemp",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_2_4365"
+            },
+            {
+              "role": "mode",
+              "name": "ModeStatus",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_13_4360"
+            },
+            {
+              "role": "modeCmd",
+              "name": "ModeCommand",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_14_4359"
+            },
+            {
+              "role": "fan",
+              "name": "FanSpeedStatus",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_13_4364"
+            },
+            {
+              "role": "fanCmd",
+              "name": "FanSpeedCommand",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_14_4363"
+            },
+            {
+              "role": "alarm",
+              "name": "Alarm",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_3_4367"
+            },
+            {
+              "role": "alarmCode",
+              "name": "MalfunctionCode",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_0_4368"
+            },
+            {
+              "role": "filter",
+              "name": "Filter Sign",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_3_4357"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "multistate",
+          "x": 440,
+          "y": 372,
+          "w": 195,
+          "h": 50,
+          "label": "LockStatus (BI 4356)",
+          "states": "0=Permit:#3fd28a,1=Prohibit:#f0c040",
+          "sourceType": "tag",
+          "tagName": "_bac_9000_3_4356"
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "enumwrite",
+          "x": 650,
+          "y": 372,
+          "w": 195,
+          "h": 64,
+          "label": "LockCommand (BO 4355)",
+          "options": "0=Permit,1=Prohibit",
+          "sourceType": "tag",
+          "tagName": "_bac_9000_4_4355"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "text",
+          "x": 440,
+          "y": 432,
+          "w": 195,
+          "h": 60,
+          "label": "MalfunctionCode",
+          "unit": "",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_9000_0_4368"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "text",
+          "x": 650,
+          "y": 444,
+          "w": 195,
+          "h": 60,
+          "label": "SetTempStatus",
+          "unit": "°C",
+          "decimals": 1,
+          "fontSize": 18,
+          "color": "#a78bfa",
+          "sourceType": "tag",
+          "tagName": "_bac_9000_0_4371"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "indoor",
+          "x": 860,
+          "y": 60,
+          "w": 405,
+          "h": 300,
+          "label": "Meeting  ·  unit 12",
+          "unit": "°C",
+          "decimals": 1,
+          "scale": 1,
+          "step": 0.5,
+          "min": 18,
+          "max": 35,
+          "modes": "1=Cool,2=Dry,3=Fan,4=Auto,5=Heat",
+          "fans": "1=Low,2=Middle,3=High,4=Auto",
+          "occs": "",
+          "onCmd": 1,
+          "offCmd": 0,
+          "items": [
+            {
+              "role": "onoff",
+              "name": "StartStopStatus",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_3_4610"
+            },
+            {
+              "role": "onoffCmd",
+              "name": "StartStopCommand",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_4_4609"
+            },
+            {
+              "role": "temp",
+              "name": "RoomTemp",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_0_4622"
+            },
+            {
+              "role": "sp",
+              "name": "SetRoomTemp",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_2_4621"
+            },
+            {
+              "role": "mode",
+              "name": "ModeStatus",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_13_4616"
+            },
+            {
+              "role": "modeCmd",
+              "name": "ModeCommand",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_14_4615"
+            },
+            {
+              "role": "fan",
+              "name": "FanSpeedStatus",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_13_4620"
+            },
+            {
+              "role": "fanCmd",
+              "name": "FanSpeedCommand",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_14_4619"
+            },
+            {
+              "role": "alarm",
+              "name": "Alarm",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_3_4623"
+            },
+            {
+              "role": "alarmCode",
+              "name": "MalfunctionCode",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_0_4624"
+            },
+            {
+              "role": "filter",
+              "name": "Filter Sign",
+              "sourceType": "tag",
+              "tagName": "_bac_9000_3_4613"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "multistate",
+          "x": 860,
+          "y": 372,
+          "w": 195,
+          "h": 50,
+          "label": "LockStatus (BI 4612)",
+          "states": "0=Permit:#3fd28a,1=Prohibit:#f0c040",
+          "sourceType": "tag",
+          "tagName": "_bac_9000_3_4612"
+        },
+        {
+          "id": 14,
+          "value": 0,
+          "type": "enumwrite",
+          "x": 1070,
+          "y": 372,
+          "w": 195,
+          "h": 64,
+          "label": "LockCommand (BO 4611)",
+          "options": "0=Permit,1=Prohibit",
+          "sourceType": "tag",
+          "tagName": "_bac_9000_4_4611"
+        },
+        {
+          "id": 15,
+          "value": 0,
+          "type": "text",
+          "x": 860,
+          "y": 432,
+          "w": 195,
+          "h": 60,
+          "label": "MalfunctionCode",
+          "unit": "",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_9000_0_4624"
+        },
+        {
+          "id": 16,
+          "value": 0,
+          "type": "text",
+          "x": 1070,
+          "y": 444,
+          "w": 195,
+          "h": 60,
+          "label": "SetTempStatus",
+          "unit": "°C",
+          "decimals": 1,
+          "fontSize": 18,
+          "color": "#f0c040",
+          "sourceType": "tag",
+          "tagName": "_bac_9000_0_4627"
+        },
+        {
+          "id": 17,
+          "value": 0,
+          "type": "multitend",
+          "x": 20,
+          "y": 512,
+          "w": 1250,
+          "h": 238,
+          "label": "RoomTemp (°C)",
+          "maxPoints": 1200,
+          "decimals": 1,
+          "yMin": 18,
+          "yMax": 30,
+          "items": [
+            {
+              "name": "Office 1 (AI 4110)",
+              "color": "#00d4aa",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_9000_0_4110"
+            },
+            {
+              "name": "Office 2 (AI 4366)",
+              "color": "#a78bfa",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_9000_0_4366"
+            },
+            {
+              "name": "Meeting (AI 4622)",
+              "color": "#f0c040",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_9000_0_4622"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dashTheme": "modern",
+  "dashFx": true
+}

@@ -1,6 +1,6 @@
 {
  "about": "The device library ModbusManager and BACManager read (Device library, Open in app). One entry per ready workspace on this site.",
- "updated": "2026-11-14",
+ "updated": "2026-12-12",
  "devices": [
   {
    "id": "daikin-itm",
@@ -226,6 +226,51 @@
    "desc": "Drive (embedded BACnet MS/TP): run, frequency command, output, current, power, faults",
    "ws": "Yaskawa_HV600_Drive_BACnet.json",
    "page": "yaskawa-hv600-bacnet.html"
+  },
+  {
+   "id": "lg-multi-v",
+   "name": "LG Multi V (ACP BACnet)",
+   "cat": "hvac",
+   "proto": "BACnet",
+   "desc": "VRF indoor units: on/off, mode, fan, setpoint, room temp, lock, error code; instance = address x 256 + point",
+   "ws": "LG_Multi_V_ACP_BACnet.json",
+   "page": "lg-multi-v-bacnet.html"
+  },
+  {
+   "id": "viessmann-vitocrossal-200",
+   "name": "Viessmann Vitocrossal 200 (WAGO gateway)",
+   "cat": "hvac",
+   "proto": "BACnet",
+   "desc": "Boiler: supply, flue, modulation, O2, heating circuits, DHW; BMS demand MV-1 rewritten every 10 s",
+   "ws": "Viessmann_Vitocrossal_200_BACnet.json",
+   "page": "viessmann-vitocrossal-200-bacnet.html"
+  },
+  {
+   "id": "veris-e51",
+   "name": "Veris E51H2 / E51H5 meter",
+   "cat": "meters",
+   "proto": "BACnet",
+   "desc": "Power meter: kW, kWh, demand, per-phase V/A/kW/PF, CT size and system voltage, alarm bitmap",
+   "ws": "Veris_E51_BACnet.json",
+   "page": "veris-e51-bacnet.html"
+  },
+  {
+   "id": "schneider-se8000",
+   "name": "Schneider SE8300 room controller",
+   "cat": "hvac",
+   "proto": "BACnet",
+   "desc": "Fan coil: room temperature, setpoints via Relinquish_Default, modes, fan speeds, PI demand, alarms",
+   "ws": "Schneider_SE8300_Room_Controller_BACnet.json",
+   "page": "schneider-se8000-bacnet.html"
+  },
+  {
+   "id": "aerco-benchmark",
+   "name": "AERCO Benchmark boiler (Edge)",
+   "cat": "hvac",
+   "proto": "BACnet",
+   "desc": "Boiler: outlet, inlet, valve position, O2, flame, remote setpoint AV0 rewritten, failsafe, run hours",
+   "ws": "AERCO_Benchmark_Edge_BACnet.json",
+   "page": "aerco-benchmark-bacnet.html"
   }
  ]
 }

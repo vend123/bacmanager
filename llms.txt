@@ -48,8 +48,12 @@ BACManager is a native Windows desktop application from E-Netter OÜ (Estonia), 
 - [Systemair Access](https://bacmanager.com/systemair-access-bacnet.html): Geniox air handlers, BMS watchdog
 - [Swegon GOLD](https://bacmanager.com/swegon-gold-bacnet.html): IQlogic, device ID 0 from the factory
 - [KMC Conquest VAV](https://bacmanager.com/kmc-conquest-vav-bacnet.html): BAC-9001A, which setpoints to write
+- [Schneider SE8300](https://bacmanager.com/schneider-se8000-bacnet.html): room controller, write setpoints to Relinquish_Default
 - [Lochinvar Crest](https://bacmanager.com/lochinvar-crest-bacnet.html): boiler, MTR-01 board, BAS timer
+- [Viessmann Vitocrossal 200](https://bacmanager.com/viessmann-vitocrossal-200-bacnet.html): WAGO BACnet/IP gateway, fixed object list, MV-1 written every 10 s
+- [AERCO Benchmark](https://bacmanager.com/aerco-benchmark-bacnet.html): Edge controller, remote setpoint AV0 and the BAS timeout
 - [Daikin iTM](https://bacmanager.com/daikin-itm-bacnet.html) and [Mitsubishi AE-200](https://bacmanager.com/mitsubishi-ae200-bacnet.html): VRF BACnet gateways
+- [LG Multi V](https://bacmanager.com/lg-multi-v-bacnet.html): ACP BACnet gateway, instance = product x 65536 + address x 256 + point
 
 ## Device guides: drives, pumps, valves, meters and routers
 
@@ -62,6 +66,7 @@ BACManager is a native Windows desktop application from E-Netter OÜ (Estonia), 
 - [Wilo-Stratos MAXO with CIF](https://bacmanager.com/wilo-cif-bacnet.html): no ReadPropertyMultiple on MS/TP
 - [Belimo Energy Valve](https://bacmanager.com/belimo-energy-valve-bacnet.html): protocol None from the factory
 - [Accuenergy Acuvim II](https://bacmanager.com/acuvim-ii-bacnet.html): 71 analog inputs
+- [Veris E51H2 / E51H5](https://bacmanager.com/veris-e51-bacnet.html): native MS/TP power meter, AI1-AI83, no COV
 - [Contemporary Controls BASrouter](https://bacmanager.com/basrouter-bacnet-router.html): MS/TP to BACnet/IP, network numbers
 
 ## Optional

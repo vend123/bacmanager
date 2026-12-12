@@ -1,0 +1,756 @@
+{
+  "version": 2,
+  "activePoll": 0,
+  "polls": [],
+  "tags": [
+    {
+      "name": "_bac_1731204_2_2",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 2,
+      "bacInstance": 2,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_70",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 70,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_71",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 71,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_72",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 72,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_73",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 73,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_74",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 74,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_75",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 75,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_55",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 55,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_56",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 56,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_57",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 57,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_11",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 11,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_64",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 64,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_65",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 65,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_66",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 66,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_14",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 14,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_18",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 18,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_67",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 67,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_68",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 68,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_69",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 69,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_2",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 2,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_3",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 3,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_19",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 19,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_22",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 22,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_12",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 12,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_4",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 4,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_2_3",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 2,
+      "bacInstance": 3,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_2_6",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 2,
+      "bacInstance": 6,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_76",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 76,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_83",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 83,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_31",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 31,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_32",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 32,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_1731204_0_33",
+      "type": "bacnet",
+      "bacDeviceId": 1731204,
+      "bacType": 0,
+      "bacInstance": 33,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    }
+  ],
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "MP-2",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 12,
+          "w": 900,
+          "h": 36,
+          "text": "MP-2 mechanical panel  ·  Veris E51H2  ·  BACnet MS/TP, AI1–AI83",
+          "fontSize": 22,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "multistate",
+          "x": 1000,
+          "y": 12,
+          "w": 270,
+          "h": 44,
+          "label": "System_Type (AV2)",
+          "states": "10=1L+1n:#9fb3cc,11=2L:#9fb3cc,12=2L+1n:#9fb3cc,31=3L delta:#9fb3cc,40=3L+1n wye:#3fd28a",
+          "sourceType": "tag",
+          "tagName": "_bac_1731204_2_2"
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "meter3",
+          "x": 20,
+          "y": 64,
+          "w": 360,
+          "h": 300,
+          "label": "MP-2 · E51H2",
+          "nomV": 277,
+          "ratedA": 400,
+          "pUnit": "kW",
+          "vUnbal": 2,
+          "iUnbal": 10,
+          "lostPct": 50,
+          "showLL": true,
+          "showEnergy": true,
+          "view": "full",
+          "phaseColors": "iec",
+          "flagTag": "",
+          "pts": {
+            "v1": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_70"
+            },
+            "v2": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_71"
+            },
+            "v3": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_72"
+            },
+            "i1": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_73"
+            },
+            "i2": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_74"
+            },
+            "i3": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_75"
+            },
+            "p1": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_55"
+            },
+            "p2": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_56"
+            },
+            "p3": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_57"
+            },
+            "pt": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_11"
+            },
+            "pf1": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_64"
+            },
+            "pf2": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_65"
+            },
+            "pf3": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_66"
+            },
+            "pft": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_14"
+            },
+            "hz": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_18"
+            },
+            "v12": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_67"
+            },
+            "v23": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_68"
+            },
+            "v31": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_69"
+            },
+            "eimp": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_2"
+            },
+            "eexp": {
+              "src": "tag",
+              "tagName": "_bac_1731204_0_3"
+            }
+          }
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "kpi",
+          "x": 400,
+          "y": 64,
+          "w": 280,
+          "h": 104,
+          "label": "KW_Total (AI11)",
+          "unit": "kW",
+          "decimals": 1,
+          "periodMin": 15,
+          "color": "#3b82f6",
+          "sourceType": "tag",
+          "tagName": "_bac_1731204_0_11"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "text",
+          "x": 400,
+          "y": 182,
+          "w": 280,
+          "h": 74,
+          "label": "KW_Present_Demand (AI19)",
+          "unit": "kW",
+          "decimals": 1,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "_bac_1731204_0_19"
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "text",
+          "x": 400,
+          "y": 270,
+          "w": 280,
+          "h": 74,
+          "label": "KW_Max_Demand_Import (AI22)",
+          "unit": "kW",
+          "decimals": 1,
+          "fontSize": 24,
+          "color": "#f0c040",
+          "sourceType": "tag",
+          "tagName": "_bac_1731204_0_22"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "text",
+          "x": 700,
+          "y": 64,
+          "w": 270,
+          "h": 74,
+          "label": "KVAR_Total (AI12)",
+          "unit": "kvar",
+          "decimals": 1,
+          "fontSize": 24,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_1731204_0_12"
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "text",
+          "x": 700,
+          "y": 152,
+          "w": 270,
+          "h": 74,
+          "label": "KWh_Import (AI2)",
+          "unit": "kWh",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_1731204_0_2"
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "text",
+          "x": 700,
+          "y": 240,
+          "w": 270,
+          "h": 74,
+          "label": "KVARh_Q1 (AI4, unit says kWh)",
+          "unit": "kvarh",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_1731204_0_4"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "text",
+          "x": 990,
+          "y": 64,
+          "w": 280,
+          "h": 74,
+          "label": "CT_Ratio_Primary (AV3)",
+          "unit": "A",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_1731204_2_3"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "text",
+          "x": 990,
+          "y": 152,
+          "w": 280,
+          "h": 74,
+          "label": "System_Voltage (AV6)",
+          "unit": "V",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_1731204_2_6"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "text",
+          "x": 990,
+          "y": 240,
+          "w": 280,
+          "h": 74,
+          "label": "Max_Power (AI76)",
+          "unit": "kW",
+          "decimals": 2,
+          "fontSize": 24,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_1731204_0_76"
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "bitword",
+          "x": 20,
+          "y": 384,
+          "w": 360,
+          "h": 360,
+          "label": "Alarm_Bitmap (AI83) = BI1–BI14",
+          "sourceType": "tag",
+          "tagName": "_bac_1731204_0_83",
+          "wsize": 16,
+          "wordOrder": "hl",
+          "view": "all",
+          "bitCols": 1,
+          "showNums": true,
+          "emptyText": "",
+          "bits": [
+            {
+              "bit": 0,
+              "name": "BI1 Volts_Error_A",
+              "kind": "alarm"
+            },
+            {
+              "bit": 1,
+              "name": "BI2 Volts_Error_B",
+              "kind": "alarm"
+            },
+            {
+              "bit": 2,
+              "name": "BI3 Volts_Error_C",
+              "kind": "alarm"
+            },
+            {
+              "bit": 3,
+              "name": "BI4 Current_Error A",
+              "kind": "alarm"
+            },
+            {
+              "bit": 4,
+              "name": "BI5 Current_Error B",
+              "kind": "alarm"
+            },
+            {
+              "bit": 5,
+              "name": "BI6 Current_Error C",
+              "kind": "alarm"
+            },
+            {
+              "bit": 6,
+              "name": "BI7 Frequency_Error",
+              "kind": "alarm"
+            },
+            {
+              "bit": 8,
+              "name": "BI9 Phase_Loss_A",
+              "kind": "alarm"
+            },
+            {
+              "bit": 9,
+              "name": "BI10 Phase_Loss_B",
+              "kind": "alarm"
+            },
+            {
+              "bit": 10,
+              "name": "BI11 Phase_Loss_C",
+              "kind": "alarm"
+            },
+            {
+              "bit": 11,
+              "name": "BI12 Power_Factor_A < 0.5",
+              "kind": "warn"
+            },
+            {
+              "bit": 12,
+              "name": "BI13 Power_Factor_B < 0.5",
+              "kind": "warn"
+            },
+            {
+              "bit": 13,
+              "name": "BI14 Power_Factor_C < 0.5",
+              "kind": "warn"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "value": 0,
+          "type": "multitend",
+          "x": 400,
+          "y": 384,
+          "w": 870,
+          "h": 230,
+          "label": "KW_Total and KW_Present_Demand (kW)",
+          "maxPoints": 1200,
+          "decimals": 1,
+          "yMin": 0,
+          "yMax": 200,
+          "items": [
+            {
+              "name": "KW_Total",
+              "color": "#3b82f6",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_1731204_0_11"
+            },
+            {
+              "name": "KW_Present_Demand",
+              "color": "#00d4aa",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_1731204_0_19"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "value": 0,
+          "type": "valuetable",
+          "x": 400,
+          "y": 630,
+          "w": 870,
+          "h": 114,
+          "label": "Real energy import per phase (AI31–AI33)",
+          "decimals": 0,
+          "items": [
+            {
+              "name": "KWh_Import_A",
+              "unit": "kWh",
+              "sourceType": "tag",
+              "tagName": "_bac_1731204_0_31"
+            },
+            {
+              "name": "KWh_Import_B",
+              "unit": "kWh",
+              "sourceType": "tag",
+              "tagName": "_bac_1731204_0_32"
+            },
+            {
+              "name": "KWh_Import_C",
+              "unit": "kWh",
+              "sourceType": "tag",
+              "tagName": "_bac_1731204_0_33"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dashTheme": "modern",
+  "dashFx": true
+}
