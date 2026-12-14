@@ -1,0 +1,736 @@
+{
+  "version": 2,
+  "activePoll": 0,
+  "polls": [],
+  "tags": [
+    {
+      "name": "_bac_941732_5_9",
+      "type": "bacnet",
+      "bacDeviceId": 941732,
+      "bacType": 5,
+      "bacInstance": 9,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941732_0_1",
+      "type": "bacnet",
+      "bacDeviceId": 941732,
+      "bacType": 0,
+      "bacInstance": 1,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941732_2_2",
+      "type": "bacnet",
+      "bacDeviceId": 941732,
+      "bacType": 2,
+      "bacInstance": 2,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941732_19_14",
+      "type": "bacnet",
+      "bacDeviceId": 941732,
+      "bacType": 19,
+      "bacInstance": 14,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941732_19_15",
+      "type": "bacnet",
+      "bacDeviceId": 941732,
+      "bacType": 19,
+      "bacInstance": 15,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941732_0_19",
+      "type": "bacnet",
+      "bacDeviceId": 941732,
+      "bacType": 0,
+      "bacInstance": 19,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941732_3_12",
+      "type": "bacnet",
+      "bacDeviceId": 941732,
+      "bacType": 3,
+      "bacInstance": 12,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941732_19_18",
+      "type": "bacnet",
+      "bacDeviceId": 941732,
+      "bacType": 19,
+      "bacInstance": 18,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941732_19_17",
+      "type": "bacnet",
+      "bacDeviceId": 941732,
+      "bacType": 19,
+      "bacInstance": 17,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941732_0_5",
+      "type": "bacnet",
+      "bacDeviceId": 941732,
+      "bacType": 0,
+      "bacInstance": 5,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941733_5_9",
+      "type": "bacnet",
+      "bacDeviceId": 941733,
+      "bacType": 5,
+      "bacInstance": 9,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941733_0_1",
+      "type": "bacnet",
+      "bacDeviceId": 941733,
+      "bacType": 0,
+      "bacInstance": 1,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941733_2_2",
+      "type": "bacnet",
+      "bacDeviceId": 941733,
+      "bacType": 2,
+      "bacInstance": 2,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941733_19_14",
+      "type": "bacnet",
+      "bacDeviceId": 941733,
+      "bacType": 19,
+      "bacInstance": 14,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941733_19_15",
+      "type": "bacnet",
+      "bacDeviceId": 941733,
+      "bacType": 19,
+      "bacInstance": 15,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941733_0_19",
+      "type": "bacnet",
+      "bacDeviceId": 941733,
+      "bacType": 0,
+      "bacInstance": 19,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941733_3_12",
+      "type": "bacnet",
+      "bacDeviceId": 941733,
+      "bacType": 3,
+      "bacInstance": 12,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941733_19_18",
+      "type": "bacnet",
+      "bacDeviceId": 941733,
+      "bacType": 19,
+      "bacInstance": 18,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941733_19_17",
+      "type": "bacnet",
+      "bacDeviceId": 941733,
+      "bacType": 19,
+      "bacInstance": 17,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941733_0_5",
+      "type": "bacnet",
+      "bacDeviceId": 941733,
+      "bacType": 0,
+      "bacInstance": 5,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941734_5_9",
+      "type": "bacnet",
+      "bacDeviceId": 941734,
+      "bacType": 5,
+      "bacInstance": 9,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941734_0_1",
+      "type": "bacnet",
+      "bacDeviceId": 941734,
+      "bacType": 0,
+      "bacInstance": 1,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941734_2_2",
+      "type": "bacnet",
+      "bacDeviceId": 941734,
+      "bacType": 2,
+      "bacInstance": 2,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941734_19_14",
+      "type": "bacnet",
+      "bacDeviceId": 941734,
+      "bacType": 19,
+      "bacInstance": 14,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941734_19_15",
+      "type": "bacnet",
+      "bacDeviceId": 941734,
+      "bacType": 19,
+      "bacInstance": 15,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941734_0_19",
+      "type": "bacnet",
+      "bacDeviceId": 941734,
+      "bacType": 0,
+      "bacInstance": 19,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941734_3_12",
+      "type": "bacnet",
+      "bacDeviceId": 941734,
+      "bacType": 3,
+      "bacInstance": 12,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941734_19_18",
+      "type": "bacnet",
+      "bacDeviceId": 941734,
+      "bacType": 19,
+      "bacInstance": 18,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941734_19_17",
+      "type": "bacnet",
+      "bacDeviceId": 941734,
+      "bacType": 19,
+      "bacInstance": 17,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_941734_0_5",
+      "type": "bacnet",
+      "bacDeviceId": 941734,
+      "bacType": 0,
+      "bacInstance": 5,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    }
+  ],
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "Floor 2",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 12,
+          "w": 1000,
+          "h": 36,
+          "text": "Floor 2  ·  Samsung DVM S via DMS 2.5 BACnet Gateway  ·  network 9",
+          "fontSize": 22,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "indoor",
+          "x": 20,
+          "y": 60,
+          "w": 405,
+          "h": 300,
+          "label": "Office 2.01  ·  01.01.32  ·  941732",
+          "unit": "°C",
+          "decimals": 1,
+          "scale": 1,
+          "step": 0.5,
+          "min": 16,
+          "max": 30,
+          "modes": "1=Auto,2=Cool,3=Heat,4=Fan,5=Dry",
+          "fans": "1=Auto,2=Low,3=Mid,4=High,5=Turbo",
+          "occs": "",
+          "onCmd": 1,
+          "offCmd": 0,
+          "items": [
+            {
+              "role": "onoff",
+              "name": "AC_Power",
+              "sourceType": "tag",
+              "tagName": "_bac_941732_5_9"
+            },
+            {
+              "role": "temp",
+              "name": "AC_RoomTemp",
+              "sourceType": "tag",
+              "tagName": "_bac_941732_0_1"
+            },
+            {
+              "role": "sp",
+              "name": "AC_Temp_Set",
+              "sourceType": "tag",
+              "tagName": "_bac_941732_2_2"
+            },
+            {
+              "role": "mode",
+              "name": "AC_Operation_Mode",
+              "sourceType": "tag",
+              "tagName": "_bac_941732_19_14"
+            },
+            {
+              "role": "fan",
+              "name": "AC_FanSpeed",
+              "sourceType": "tag",
+              "tagName": "_bac_941732_19_15"
+            },
+            {
+              "role": "alarmCode",
+              "name": "AC_Error_Code",
+              "sourceType": "tag",
+              "tagName": "_bac_941732_0_19"
+            },
+            {
+              "role": "filter",
+              "name": "AC_FilterSign",
+              "sourceType": "tag",
+              "tagName": "_bac_941732_3_12"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "enumwrite",
+          "x": 20,
+          "y": 372,
+          "w": 195,
+          "h": 64,
+          "label": "Remote controller (MV 18)",
+          "options": "1=Enable RC,2=Disable RC,3=Conditional RC",
+          "sourceType": "tag",
+          "tagName": "_bac_941732_19_18"
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "enumwrite",
+          "x": 230,
+          "y": 372,
+          "w": 195,
+          "h": 64,
+          "label": "Mode limit (MV 17)",
+          "options": "1=No Limit,2=Cool Only,3=Heat Only",
+          "sourceType": "tag",
+          "tagName": "_bac_941732_19_17"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "text",
+          "x": 20,
+          "y": 446,
+          "w": 195,
+          "h": 56,
+          "label": "Error code (AI 19)",
+          "unit": "",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_941732_0_19"
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "text",
+          "x": 230,
+          "y": 446,
+          "w": 195,
+          "h": 56,
+          "label": "Energy (AI 5)",
+          "unit": "kWh",
+          "decimals": 1,
+          "fontSize": 18,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "_bac_941732_0_5"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "indoor",
+          "x": 440,
+          "y": 60,
+          "w": 405,
+          "h": 300,
+          "label": "Office 2.02  ·  01.01.33  ·  941733",
+          "unit": "°C",
+          "decimals": 1,
+          "scale": 1,
+          "step": 0.5,
+          "min": 16,
+          "max": 30,
+          "modes": "1=Auto,2=Cool,3=Heat,4=Fan,5=Dry",
+          "fans": "1=Auto,2=Low,3=Mid,4=High,5=Turbo",
+          "occs": "",
+          "onCmd": 1,
+          "offCmd": 0,
+          "items": [
+            {
+              "role": "onoff",
+              "name": "AC_Power",
+              "sourceType": "tag",
+              "tagName": "_bac_941733_5_9"
+            },
+            {
+              "role": "temp",
+              "name": "AC_RoomTemp",
+              "sourceType": "tag",
+              "tagName": "_bac_941733_0_1"
+            },
+            {
+              "role": "sp",
+              "name": "AC_Temp_Set",
+              "sourceType": "tag",
+              "tagName": "_bac_941733_2_2"
+            },
+            {
+              "role": "mode",
+              "name": "AC_Operation_Mode",
+              "sourceType": "tag",
+              "tagName": "_bac_941733_19_14"
+            },
+            {
+              "role": "fan",
+              "name": "AC_FanSpeed",
+              "sourceType": "tag",
+              "tagName": "_bac_941733_19_15"
+            },
+            {
+              "role": "alarmCode",
+              "name": "AC_Error_Code",
+              "sourceType": "tag",
+              "tagName": "_bac_941733_0_19"
+            },
+            {
+              "role": "filter",
+              "name": "AC_FilterSign",
+              "sourceType": "tag",
+              "tagName": "_bac_941733_3_12"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "enumwrite",
+          "x": 440,
+          "y": 372,
+          "w": 195,
+          "h": 64,
+          "label": "Remote controller (MV 18)",
+          "options": "1=Enable RC,2=Disable RC,3=Conditional RC",
+          "sourceType": "tag",
+          "tagName": "_bac_941733_19_18"
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "enumwrite",
+          "x": 650,
+          "y": 372,
+          "w": 195,
+          "h": 64,
+          "label": "Mode limit (MV 17)",
+          "options": "1=No Limit,2=Cool Only,3=Heat Only",
+          "sourceType": "tag",
+          "tagName": "_bac_941733_19_17"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "text",
+          "x": 440,
+          "y": 446,
+          "w": 195,
+          "h": 56,
+          "label": "Error code (AI 19)",
+          "unit": "",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_941733_0_19"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "text",
+          "x": 650,
+          "y": 446,
+          "w": 195,
+          "h": 56,
+          "label": "Energy (AI 5)",
+          "unit": "kWh",
+          "decimals": 1,
+          "fontSize": 18,
+          "color": "#a78bfa",
+          "sourceType": "tag",
+          "tagName": "_bac_941733_0_5"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "indoor",
+          "x": 860,
+          "y": 60,
+          "w": 405,
+          "h": 300,
+          "label": "Meeting 2.03  ·  01.01.34  ·  941734",
+          "unit": "°C",
+          "decimals": 1,
+          "scale": 1,
+          "step": 0.5,
+          "min": 16,
+          "max": 30,
+          "modes": "1=Auto,2=Cool,3=Heat,4=Fan,5=Dry",
+          "fans": "1=Auto,2=Low,3=Mid,4=High,5=Turbo",
+          "occs": "",
+          "onCmd": 1,
+          "offCmd": 0,
+          "items": [
+            {
+              "role": "onoff",
+              "name": "AC_Power",
+              "sourceType": "tag",
+              "tagName": "_bac_941734_5_9"
+            },
+            {
+              "role": "temp",
+              "name": "AC_RoomTemp",
+              "sourceType": "tag",
+              "tagName": "_bac_941734_0_1"
+            },
+            {
+              "role": "sp",
+              "name": "AC_Temp_Set",
+              "sourceType": "tag",
+              "tagName": "_bac_941734_2_2"
+            },
+            {
+              "role": "mode",
+              "name": "AC_Operation_Mode",
+              "sourceType": "tag",
+              "tagName": "_bac_941734_19_14"
+            },
+            {
+              "role": "fan",
+              "name": "AC_FanSpeed",
+              "sourceType": "tag",
+              "tagName": "_bac_941734_19_15"
+            },
+            {
+              "role": "alarmCode",
+              "name": "AC_Error_Code",
+              "sourceType": "tag",
+              "tagName": "_bac_941734_0_19"
+            },
+            {
+              "role": "filter",
+              "name": "AC_FilterSign",
+              "sourceType": "tag",
+              "tagName": "_bac_941734_3_12"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "enumwrite",
+          "x": 860,
+          "y": 372,
+          "w": 195,
+          "h": 64,
+          "label": "Remote controller (MV 18)",
+          "options": "1=Enable RC,2=Disable RC,3=Conditional RC",
+          "sourceType": "tag",
+          "tagName": "_bac_941734_19_18"
+        },
+        {
+          "id": 14,
+          "value": 0,
+          "type": "enumwrite",
+          "x": 1070,
+          "y": 372,
+          "w": 195,
+          "h": 64,
+          "label": "Mode limit (MV 17)",
+          "options": "1=No Limit,2=Cool Only,3=Heat Only",
+          "sourceType": "tag",
+          "tagName": "_bac_941734_19_17"
+        },
+        {
+          "id": 15,
+          "value": 0,
+          "type": "text",
+          "x": 860,
+          "y": 446,
+          "w": 195,
+          "h": 56,
+          "label": "Error code (AI 19)",
+          "unit": "",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_941734_0_19"
+        },
+        {
+          "id": 16,
+          "value": 0,
+          "type": "text",
+          "x": 1070,
+          "y": 446,
+          "w": 195,
+          "h": 56,
+          "label": "Energy (AI 5)",
+          "unit": "kWh",
+          "decimals": 1,
+          "fontSize": 18,
+          "color": "#f0c040",
+          "sourceType": "tag",
+          "tagName": "_bac_941734_0_5"
+        },
+        {
+          "id": 17,
+          "value": 0,
+          "type": "multitend",
+          "x": 20,
+          "y": 514,
+          "w": 1250,
+          "h": 236,
+          "label": "AC_RoomTemp (°C)",
+          "maxPoints": 1200,
+          "decimals": 1,
+          "yMin": 18,
+          "yMax": 30,
+          "items": [
+            {
+              "name": "Office 2.01 (941732 AI 1)",
+              "color": "#00d4aa",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_941732_0_1"
+            },
+            {
+              "name": "Office 2.02 (941733 AI 1)",
+              "color": "#a78bfa",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_941733_0_1"
+            },
+            {
+              "name": "Meeting 2.03 (941734 AI 1)",
+              "color": "#f0c040",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_941734_0_1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dashTheme": "modern",
+  "dashFx": true
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BACnet Device Guides: Points Lists &amp; Setup for 28 Devices</title>
+<title>BACnet Device Guides: Points Lists &amp; Setup for 29 Devices</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -13,7 +13,7 @@
 <meta name="author" content="BACManager">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bacmanager.com/bacnet-devices.html">
-<meta property="og:title" content="BACnet Device Guides: Points Lists &amp; Setup for 28 Devices">
+<meta property="og:title" content="BACnet Device Guides: Points Lists &amp; Setup for 29 Devices">
 <meta property="og:site_name" content="BACManager">
 <meta property="og:description" content="Guides to bringing real equipment onto a BMS over BACnet: Daikin, Trane, AAON, Lennox, Lochinvar, Mitsubishi, ABB, Schneider, Grundfos, Wilo, Belimo and a BACnet router. Factory settings, points lists, the rule that bites and a free BACManager workspace for each.">
 <meta property="og:url" content="https://bacmanager.com/bacnet-devices.html">
@@ -22,7 +22,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BACnet Device Guides: Points Lists &amp; Setup for 28 Devices">
+<meta name="twitter:title" content="BACnet Device Guides: Points Lists &amp; Setup for 29 Devices">
 <meta name="twitter:description" content="Guides to bringing real equipment onto a BMS over BACnet: Daikin, Trane, AAON, Lennox, Lochinvar, Mitsubishi, ABB, Schneider, Grundfos, Wilo, Belimo and a BACnet router. Factory settings, points lists, the rule that bites and a free BACManager workspace for each.">
 <meta name="twitter:image" content="https://bacmanager.com/og-bacnet-devices.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -38,8 +38,8 @@
     "description": "Guides to bringing real equipment onto a BMS over BACnet: Daikin, Trane, AAON, Lennox, Lochinvar, Mitsubishi, ABB, Schneider, Grundfos, Wilo, Belimo and a BACnet router. Factory settings, points lists, the rule that bites and a free BACManager workspace for each.",
     "url": "https://bacmanager.com/bacnet-devices.html",
     "image": "https://bacmanager.com/og-bacnet-devices.png",
-    "datePublished": "2026-12-12",
-    "dateModified": "2026-12-12",
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
     "author": {
       "@type": "Organization",
       "name": "BACManager",
@@ -335,6 +335,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <a href="/daikin-itm-bacnet.html">Daikin iTM (VRV)</a>
             <a href="/mitsubishi-ae200-bacnet.html">Mitsubishi AE-200</a>
             <a href="/lg-multi-v-bacnet.html">LG Multi V (ACP BACnet)</a>
+            <a href="/samsung-dms-bacnet.html">Samsung DVM S (DMS 2.5 BACnet)</a>
             <div class="nd-head">Drives</div>
             <a href="/abb-ach580-bacnet.html">ABB ACH580</a>
             <a href="/schneider-atv600-bacnet.html">Schneider ATV600</a>
@@ -408,7 +409,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.15/BACManager.Setup.1.4.15.exe" class="btn-primary" onclick="trackDownload()">Download free trial</a>
     <a href="#devices" class="btn-ghost">Pick a device</a>
   </div>
-  <p class="hero-note">28 devices &middot; made from the makers' own manuals, PICS and EDE lists</p>
+  <p class="hero-note">29 devices &middot; made from the makers' own manuals, PICS and EDE lists</p>
 </section>
 
 <div class="divider-line"></div>
@@ -479,6 +480,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <div class="feat"><h3><a href="/daikin-itm-bacnet.html" style="color:inherit">Daikin iTM (VRV)</a></h3><p>Daikin iTM BACnet Server Gateway: activation, the CSV, device instances 53PGGG, network 100, Occupancy Mode as on/off, EEPROM limits. Free workspace.</p><p style="margin-top:0.6rem"><a href="/daikin-itm-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
     <div class="feat"><h3><a href="/mitsubishi-ae200-bacnet.html" style="color:inherit">Mitsubishi AE-200</a></h3><p>Mitsubishi AE-200 / EW-50 on BACnet/IP: licence, Setting Tool, LAN2, Device No. 3, instance numbers per group, 200 ms per property. Free workspace.</p><p style="margin-top:0.6rem"><a href="/mitsubishi-ae200-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
     <div class="feat"><h3><a href="/lg-multi-v-bacnet.html" style="color:inherit">LG Multi V (ACP BACnet)</a></h3><p>LG ACP BACnet gateway PQNFB17C1 for Multi V: Device ID 9000, hex unit addresses, instance = address x 256 + point, mode values. Free workspace.</p><p style="margin-top:0.6rem"><a href="/lg-multi-v-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
+    <div class="feat"><h3><a href="/samsung-dms-bacnet.html" style="color:inherit">Samsung DVM S (DMS 2.5 BACnet)</a></h3><p>Samsung DMS 2.5 BACnet Gateway MIM-B17BN for DVM S: one device per indoor unit, Device ID 941732 rule, network 9, Basic vs Advanced points. Free workspace.</p><p style="margin-top:0.6rem"><a href="/samsung-dms-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
   </div>
 </section>
 

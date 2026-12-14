@@ -1,6 +1,6 @@
 {
  "about": "The device library ModbusManager and BACManager read (Device library, Open in app). One entry per ready workspace on this site.",
- "updated": "2026-12-12",
+ "updated": "2026-12-14",
  "devices": [
   {
    "id": "daikin-itm",
@@ -271,6 +271,15 @@
    "desc": "Boiler: outlet, inlet, valve position, O2, flame, remote setpoint AV0 rewritten, failsafe, run hours",
    "ws": "AERCO_Benchmark_Edge_BACnet.json",
    "page": "aerco-benchmark-bacnet.html"
+  },
+  {
+   "id": "samsung-dms",
+   "name": "Samsung DVM S (DMS 2.5 BACnet)",
+   "cat": "hvac",
+   "proto": "BACnet",
+   "desc": "VRF indoor units, one device each on network 9: on/off, mode, fan, set temperature, room temp, limits, error code, filter; instance = point number",
+   "ws": "Samsung_DMS_2_5_BACnet.json",
+   "page": "samsung-dms-bacnet.html"
   }
  ]
 }
