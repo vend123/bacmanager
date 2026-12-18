@@ -8,14 +8,14 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<meta name="description" content="BACManager 1.4.15 manual: BACnet/IP and MS/TP discovery, property browser, priority writes, COV, schedules, EDE, simulator, Modbus, dashboards, gateway and MQTT.">
+<meta name="description" content="BACManager 1.4.16 manual: BACnet/IP and MS/TP discovery, property browser, priority writes, COV, schedules, EDE, simulator, Modbus, dashboards, gateway and MQTT.">
 <meta name="keywords" content="BACManager manual, BACnet explorer documentation, BACnet MS/TP how to, BACnet priority array write, BACnet schedule editor, BACnet EDE export, BACnet Modbus gateway setup, BACnet simulator">
 <meta name="author" content="BACManager">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bacmanager.com/manual.html">
 <meta property="og:title" content="BACManager User Manual &amp; Documentation">
 <meta property="og:site_name" content="BACManager">
-<meta property="og:description" content="The complete BACManager 1.4.15 manual: BACnet/IP and MS/TP, discovery and BBMD, property browser and priorities, COV, schedules, EDE, simulator, Modbus, dashboards, Historian, alarms, gateway with MQTT and Home Assistant, and Runtime.">
+<meta property="og:description" content="The complete BACManager 1.4.16 manual: BACnet/IP and MS/TP, discovery and BBMD, property browser and priorities, COV, schedules, EDE, simulator, Modbus, dashboards, Historian, alarms, gateway with MQTT and Home Assistant, and Runtime.">
 <meta property="og:url" content="https://bacmanager.com/manual.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://bacmanager.com/og-bacmanager.png">
@@ -29,7 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 [
-{"@context":"https://schema.org","@type":"TechArticle","headline":"BACManager User Manual","description":"User manual for BACManager 1.4.15: BACnet/IP and MS/TP discovery, BBMD, property browser, priority-array writes, COV, schedule and calendar editor, EDE export, BACnet simulator, Modbus tools, dashboards with PID faceplate, Historian, alarms, BACnet-Modbus gateway with MQTT and Home Assistant discovery, and Runtime.","url":"https://bacmanager.com/manual.html","datePublished":"2026-10-18","dateModified":"2026-11-17","author":{"@type":"Organization","name":"BACManager","url":"https://bacmanager.com"},"publisher":{"@type":"Organization","name":"BACManager","url":"https://bacmanager.com"},"about":{"@type":"SoftwareApplication","name":"BACManager","operatingSystem":"Windows 10, Windows 11","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"149","priceCurrency":"USD"},"downloadUrl":"https://bacmanager.com/#pricing"}},
+{"@context":"https://schema.org","@type":"TechArticle","headline":"BACManager User Manual","description":"User manual for BACManager 1.4.16: BACnet/IP and MS/TP discovery, BBMD, property browser, priority-array writes, COV, schedule and calendar editor, EDE export, BACnet simulator, Modbus tools, dashboards with PID faceplate, Historian, alarms, BACnet-Modbus gateway with MQTT and Home Assistant discovery, and Runtime.","url":"https://bacmanager.com/manual.html","datePublished":"2026-10-18","dateModified":"2026-11-17","author":{"@type":"Organization","name":"BACManager","url":"https://bacmanager.com"},"publisher":{"@type":"Organization","name":"BACManager","url":"https://bacmanager.com"},"about":{"@type":"SoftwareApplication","name":"BACManager","operatingSystem":"Windows 10, Windows 11","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"149","priceCurrency":"USD"},"downloadUrl":"https://bacmanager.com/#pricing"}},
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Does BACManager work on MS/TP or only BACnet/IP?","acceptedAnswer":{"@type":"Answer","text":"Both. With a USB-RS485 adapter it joins an MS/TP trunk as a master node and does everything it does on BACnet/IP: discover, browse, write with priority, COV, schedules and EDE export."}},
 {"@type":"Question","name":"Which priority does BACManager write with?","acceptedAnswer":{"@type":"Answer","text":"The one you choose in Write priority. Tags, dashboard elements and gateway rows default to 8, Manual Operator. An empty value relinquishes the slot."}},
@@ -427,12 +427,12 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 <!-- crumbs (site-crumbs.js) --><style>.sc-crumbs{max-width:1140px;margin:0 auto;padding:.75rem 3rem 0;font-family:'IBM Plex Mono',monospace;font-size:.72rem;line-height:1.5;color:var(--muted,#5F5E5A)}.sc-crumbs a{color:var(--muted,#5F5E5A);text-decoration:none;border-bottom:1px dotted currentColor}.sc-crumbs a:hover{color:var(--ink,#16181A)}.sc-crumbs .sep{margin:0 .45rem;opacity:.7}.sc-crumbs [aria-current]{color:var(--ink,#16181A)}@media(max-width:768px){.sc-crumbs{padding:.6rem 1.2rem 0}}</style><div class="sc-crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">BACManager</a><span class="sep">&rsaquo;</span><span aria-current="page">User Manual</span></div><!-- /crumbs -->
 
 <header class="hero">
-  <div class="eyebrow">Documentation &mdash; BACManager v1.4.15 &middot; updated 3 December 2026</div>
+  <div class="eyebrow">Documentation &mdash; BACManager v1.4.16 &middot; updated 18 December 2026</div>
   <h1>BACManager <span class="accent">User Manual</span></h1>
   <p class="hero-desc">How to discover, browse, write and schedule BACnet/IP and MS/TP devices, read Modbus devices in the same window, and build dashboards, logs, alarms and a BACnet&ndash;Modbus gateway with BACManager on Windows. Jump to a topic, or download the manual as a PDF.</p>
   <div class="hero-ctas">
     <a href="/BACManager_UserManual.pdf" class="btn-primary">Download PDF manual</a>
-    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.15/BACManager.Setup.1.4.15.exe" class="btn-ghost" onclick="trackDownload()">Download free trial</a>
+    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.16/BACManager.Setup.1.4.16.exe" class="btn-ghost" onclick="trackDownload()">Download free trial</a>
   </div>
   <p class="hero-note">Free 14-day trial &bull; BACManager &#36;149 one-time &bull; Runtime &#36;39 per machine &bull; Windows 10 / 11</p>
 </header>
@@ -556,7 +556,9 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 </tbody></table>
 <p>A mistyped address or range (<code>192.168.1.300</code>, <code>10.0.0.0/23</code>) is refused with a message before anything is sent. A new Discover stops a sweep that is still running.</p>
 <p>Each I-Am adds the device to <b>Devices</b>: name (read after discovery), &ldquo;ID &hellip; &middot; address &middot; vendor &hellip;&rdquo;, sorted by device instance. The activity log shows every &ldquo;iAm &larr; device &hellip;&rdquo;.</p>
-<p><b>Devices behind a router.</b> A device that answers through a BACnet router &mdash; MS/TP controllers behind an IP-to-MS/TP router, or the indoor units a VRF controller such as a Daikin iTM presents on its own network &mdash; shows &ldquo;net N&rdquo; in its line. BACManager keeps the network and address the I-Am came from and sends every request for that device through the router, so it is browsed, polled and written like any other. More on finding devices: <a class="inline-link" href="/bacnet-scanner.html">BACnet scanner</a>.</p>
+<p><b>Devices behind a router.</b> A device that answers through a BACnet router &mdash; MS/TP controllers behind an IP-to-MS/TP router, or the indoor units a VRF controller such as a Daikin iTM presents on its own network &mdash; shows &ldquo;net N&rdquo; in its line. BACManager keeps the network and address the I-Am came from and sends every request for that device through the router, so it is browsed, polled and written like any other.</p>
+<p><b>Routers</b> sends Who-Is-Router-To-Network (empty network box: every router answers; a number: only the routers that reach that network) and lists the routers under the devices with the networks behind each. A network&rsquo;s button sends <b>Who-Is to that network only</b>; the devices that answer are added to the list.</p>
+<p><b>Communication&hellip;</b> (DeviceCommunicationControl) and <b>Restart&hellip;</b> (ReinitializeDevice: warm start, cold start, activate changes) act on the selected device, with a password only if the device asks for one. <b>Disable</b> (the device answers nothing) and <b>Disable initiation</b> (it answers, but sends no I-Am, COV or alarm of its own) last the minutes you set (0 = until enabled again); disabling and restarting ask first. A device with communication disabled is marked on its row, and closing BACManager while one is still disabled asks first &mdash; closing does not enable it again. More on finding devices: <a class="inline-link" href="/bacnet-scanner.html">BACnet scanner</a>.</p>
 </section>
 
 <section id="objects" class="doc-section">
@@ -611,7 +613,8 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 <li>Each day lists time/value pairs: edit them in place, &times; removes one, <b>+ add</b> adds one, of the schedule&rsquo;s own type. Times are <code>HH:MM</code>; each day is written and shown in time order. A binary or multistate schedule offers the point&rsquo;s own texts (On / Off, the state texts) instead of numbers. <b>Copy Monday to Tue&ndash;Fri</b> copies the Monday row to the working days.</li>
 <li><b>Write schedule</b> writes the weekly schedule to the device; <b>Reload</b> reads it again; <b>Raw properties</b> switches to the property browser.</li>
 <li>An impossible entry &mdash; a time like 25:61, an empty or non-numeric value &mdash; is marked and nothing is written until it is fixed; the device keeps its schedule.</li>
-<li><b>Writes to</b> (the object properties the schedule commands) and <b>Exceptions</b> (dates, week-n-day entries and calendar references with their priority, a calendar by name: &ldquo;Holidays (CAL:0)&rdquo;) are shown read-only.</li>
+<li><b>Exceptions</b> are edited below the week: a <b>Date</b> (or a range), a <b>Week-n-day</b> entry or a <b>Calendar</b> reference (a calendar by name: &ldquo;Holidays (CAL:0)&rdquo;), with its times and values and a <b>priority</b> (1 = highest; on a day two exceptions cover, the higher priority wins). <b>Write exceptions</b> writes them on their own; a wrong time, value, day or priority is named and nothing is written.</li>
+<li><b>Writes to</b> (the object properties the schedule commands) is shown read-only.</li>
 </ul>
 <p>A <b>calendar</b> object opens as a list of entries: specific dates (<code>yyyy-mm-dd</code>, an empty part means &ldquo;any&rdquo;), <b>date ranges</b> (from &hellip; to, e.g. a summer shutdown, or 1&ndash;15 August of every year with the year left empty) and week-n-day patterns (month, week, weekday). <b>+ date</b>, <b>+ range</b> and <b>+ weekday</b> add entries, &times; removes one, <b>Write calendar</b> writes the list. A month 15, a day 35 or a year outside 1900&ndash;2154 is refused before writing.</p>
 <p>More: <a class="inline-link" href="/bacnet-schedule-editor.html">BACnet schedule &amp; calendar editor</a>.</p>
@@ -673,7 +676,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 <section id="tags" class="doc-section">
 <h2>Tags &amp; Structured Text</h2>
 <figure class="shot"><img src="/manual-mm-tags-crop.jpg" width="1300" height="280" loading="lazy" alt="Tags list with register and internal tags and a Structured Text script"><figcaption>Tags and a Structured Text loop (shown with Modbus register tags).</figcaption></figure>
-<p>Tags name values so dashboards, alarms, the Historian, the gateway and scripts can use them. Types: <b>Register</b> (Modbus, with data type, word order, Scale &times; and Offset +), <b>Internal</b>, <b>Siemens S7</b> and <b>BACnet</b>:</p>
+<p>Tags name values so dashboards, alarms, the Historian, the gateway and scripts can use them. Types: <b>Register</b> (Modbus, with data type &mdash; also the 4-register Int64, UInt64 and Float64 &mdash; word order, Scale &times; and Offset +), <b>Internal</b>, <b>Siemens S7</b> and <b>BACnet</b>:</p>
 <ul class="body-list">
 <li><b>BACnet</b> tag: Device ID, Object (AI, AO, AV, BI, BO, BV, MSI, MSO, MSV or Loop), Instance, <b>Property</b> (85 = present value; for a Loop 21, 108, 93, 49, 26) and the write <b>Priority</b> (8 by default). The list shows it as <code>BAC [1234 analog-value:0]</code>.</li>
 <li>&#127991; <b>Add as tag</b> in the object list creates a present-value tag in one click.</li>
@@ -696,8 +699,10 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 <li><b>Device Table</b> columns can be <b>BACnet</b>: an object type and instance, with a <b>device step</b> or an instance step from row to row, so one column reads the same object of every device.</li>
 <li><b>Indoor Unit</b> faceplate <b>Bind</b>: Daikin iTM (the device is the unit) and Mitsubishi AE-200 (device and group) bind every point in one click.</li>
 <li><b>Motor / Drive</b> faceplate presets <b>ABB ACH580</b> and <b>Schneider ATV600</b>: the drive&rsquo;s BACnet objects of one device; Start writes the run command after a confirmation. <b>Write the command again every (ms)</b> keeps a drive running whose fieldbus watchdog counts only writes: while it runs, BACManager writes the run command and the reference again at that interval, and stops on Stop, Reset, a fault or a lost link.</li>
-<li>A <b>Trend</b> or <b>Multi Trend</b> can take a <b>History</b> series as its source (also a device&rsquo;s Trend Log kept in History): it draws what History holds and follows as new samples are stored. A trend line breaks only where the data really stopped (5 s, or three samples, whichever is longer).</li>
-<li>An element bound to a register takes a <b>Data type</b> (UInt16, Int16, UInt32, Int32, Float32) and <b>Word order</b>; a <b>Value</b> element also takes <b>String (ASCII)</b> for text kept in registers (a timestamp, a serial number): <b>Registers</b> 1&ndash;64, two characters each, and <b>Byte order</b>; the text ends at the first NUL character; several selected elements copy and paste together, also to another page; a single <b>Trend</b> has <b>Y Min</b> / <b>Y Max</b> (blank = automatic). A write sends only a number the target can hold &mdash; a text such as &ldquo;On&rdquo; is refused, never written as 0.</li>
+<li>A <b>Trend</b> or <b>Multi Trend</b> can take a <b>History</b> series as its source (also a device&rsquo;s Trend Log kept in History): it draws what History holds and follows as new samples are stored. A trend line breaks only where the data really stopped (5 s, or three samples, whichever is longer). A Multi Trend channel with no value leaves a gap and shows &mdash; in the legend, never a false 0.</li>
+<li><b>Text input</b> (Input/Data) writes a text to holding registers in Runtime: it asks first, writes them with one FC16 and refuses a text that is too long or not Latin-1.</li>
+<li><b>Many devices on one dashboard</b>: every read sends only the values that changed, and alarms are checked at most once a second for what was not read, so a dashboard with a hundred devices stays current.</li>
+<li>An element bound to a register takes a <b>Data type</b> (UInt16, Int16, UInt32, Int32, Float32, Int64, UInt64, Float64) and <b>Word order</b>; a <b>Value</b> element also takes <b>String (ASCII)</b> for text kept in registers (a timestamp, a serial number): <b>Registers</b> 1&ndash;64, two characters each, and <b>Byte order</b>; the text ends at the first NUL character; several selected elements copy and paste together, also to another page; a single <b>Trend</b> has <b>Y Min</b> / <b>Y Max</b> (blank = automatic). A write sends only a number the target can hold &mdash; a text such as &ldquo;On&rdquo; is refused, never written as 0.</li>
 <li><b>Status Bits</b>, <b>Annunciator</b> tiles and the <b>Group Frame</b>&rsquo;s alarm point read BACnet objects as well; an Annunciator tile can also follow a BACManager alarm and acknowledge it.</li>
 <li>The <b>AHU</b>, <b>Chiller</b>, <b>Rooftop Unit</b> and <b>VRF Indoor Unit</b> have a <b>With values</b> view: every bound value in its own labelled box at the place where it is measured (<a class="inline-link" href="https://modbusmanager.com/manual.html#equipment-values">details</a>). Their points are registers or tags, so a BACnet object is bound through a tag.</li>
 <li>So have the pump, valve, tank, pipe, motor, fan, damper, coils, filter, humidifier, heat exchanger, boiler and compressor, each with a <b>fault</b> point that turns the symbol red with FAULT; Value, Icon + Value and KPI Card have <b>Limits</b> with hysteresis; both can go to the alarm list. The 3-phase meter, PV energy flow, the electrical single-line elements, energy accounting, refrigeration, weather and water elements, and the Button, Setpoint and Lamp options are described in the <a class="inline-link" href="https://modbusmanager.com/manual.html#with-values">ModbusManager manual</a>.</li>
@@ -724,9 +729,9 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 <ul class="body-list">
 <li><b>Sources</b> (endpoints): <b>+ TCP</b> and <b>+ RTU</b> Modbus devices, <b>+ BACnet</b> (a device already discovered in the BACnet tab; the row sets object type, instance, property and the write priority, 8 by default), <b>+ Siemens S7</b> and <b>+ Tags</b>.</li>
 <li><b>Destinations</b>: the <b>Modbus map</b> &mdash; a Modbus TCP slave (PLC side, port 502) any PLC or SCADA polls; a <b>BACnet obj</b> on the gateway&rsquo;s own BACnet/IP device; an <b>S7 DB</b> a Siemens PLC reads with GET; or <b>MQTT</b> (below).</li>
-<li><b>BMS side</b>: tick <b>Expose mapping rows as a BACnet device</b>, set the Device ID (default 1001), name and BACnet/IP port (47808). It runs as a separate process, so it can use 47808 while the BACnet tab&rsquo;s client uses another port. Rows with Dest &ldquo;BACnet obj&rdquo; become AI, AO, AV, BI, BO, BV, MSV or Loop objects with an instance and optional units. A BMS discovers it with Who-Is and can read, subscribe to COV and &mdash; for rows in write mode on commandable types &mdash; write with priority; the write goes on to the source device.</li>
+<li><b>BMS side</b>: tick <b>Expose mapping rows as a BACnet device</b>, set the Device ID (default 1001), name and BACnet/IP port (47808). It runs as a separate process, so it can use 47808 while the BACnet tab&rsquo;s client uses another port. If another program on this PC (a BMS, for example) already holds the port, the server is not started and the gateway says so. Rows with Dest &ldquo;BACnet obj&rdquo; become AI, AO, AV, BI, BO, BV, MSV or Loop objects with an instance and optional units. A BMS discovers it with Who-Is and can read, subscribe to COV and &mdash; for rows in write mode on commandable types &mdash; write with priority; the write goes on to the source device.</li>
 <li><b>Allowed BMS addresses (write)</b> on the BMS side limits which BACnet devices may write to the gateway&rsquo;s objects (empty = all); a refused write is answered write-access-denied and logged; reads are not limited. The Modbus PLC side has <b>Allowed PLC addresses</b> the same way.</li>
-<li>The <b>Value</b> column shows what each row read; a row whose source stopped answering shows &#9888;, its last value, its age and the error. One silent Modbus device on an RS-485 line no longer disturbs the others: it is asked again every 10 seconds. <b>When a source does not answer</b> (PLC side): keep the last value, or answer the PLC with exception 11 (0x0B). The S7, BACnet server and MQTT settings are below the mapping, folded until switched on.</li>
+<li>The <b>Value</b> column shows what each row read; a row whose source stopped answering shows &#9888;, its last value, its age and the error. One silent Modbus device on an RS-485 line no longer disturbs the others: it is asked again every 10 seconds. An RTU source without a COM port (a workspace from another computer) has a red frame and lists this computer&rsquo;s serial ports. A PLC write into a read row or a status register is refused with exception 02. <b>When a source does not answer</b> (PLC side): keep the last value, or answer the PLC with exception 11 (0x0B). The S7, BACnet server and MQTT settings are below the mapping, folded until switched on.</li>
 <li><b>Mode</b> read (source &rarr; destination) or write (destination &rarr; source); data type, scale and offset per row. Every row has an <b>On</b> switch; a value that does not fit its destination is a row error, never wrapped; two rows writing the same place, or two MQTT rows with the same topic, are named in the log at start.</li>
 </ul>
 <p><b>Start gateway</b>; <b>Start gateway automatically</b> plus the tray options keep it running unattended. Rows and endpoints import from and export to CSV (an imported row with a bad address is skipped and named), and the configuration is saved with the workspace. The S7 server needs its <b>Allowed PLC addresses</b> list &mdash; empty means no PLC can connect. More: <a class="inline-link" href="/bacnet-modbus-gateway.html">BACnet &harr; Modbus gateway</a>.</p>
@@ -776,11 +781,10 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 
 <section id="limits" class="doc-section">
 <h2>Not supported yet</h2>
-<p>So you know before you need it, BACManager 1.4.15 does <b>not</b>:</p>
+<p>So you know before you need it, BACManager 1.4.16 does <b>not</b>:</p>
 <ul class="body-list">
-<li>send DeviceCommunicationControl, ReinitializeDevice or TimeSynchronization;</li>
-<li>discover routers (Who-Is-Router-To-Network) or set Who-Is instance limits;</li>
-<li>edit exception schedules (they are shown).</li>
+<li>send TimeSynchronization;</li>
+<li>set Who-Is instance limits.</li>
 </ul>
 </section>
 
@@ -791,6 +795,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 <tr><td>Devices behind a router</td><td>Register with the BBMD, or use Target IP with the device&rsquo;s address or a range. MS/TP devices behind an IP router answer for themselves and show &ldquo;net N&rdquo;.</td></tr>
 <tr><td>A device skips answers or reports it is busy</td><td>Set a <b>Gap</b> for it in the BACnet tab (the maker&rsquo;s minimum time between requests, per property).</td></tr>
 <tr><td>MS/TP: no devices</td><td>Baud matches the trunk, the MAC is unique and within the masters&rsquo; Max Master, A/B polarity and termination, the adapter&rsquo;s COM port.</td></tr>
+<tr><td>A device that is off or disabled</td><td>A device whose communication was disabled (Communication&hellip;) answers nothing and is marked on its row; <b>Communication&hellip; &rarr; Enable</b>, the time running out or a restart brings it back. A Reject &ldquo;unrecognized service&rdquo; is an answer, not an error: a device that does not have a service is not counted as failing.</td></tr>
 <tr><td>Every value shows &ldquo;error&rdquo; while polling</td><td>The device may not support ReadPropertyMultiple; read single values by clicking the rows.</td></tr>
 <tr><td>A write is refused</td><td>The object is not commandable, the value type is wrong (set the type in the property browser), or a higher priority holds the point &mdash; read property 87.</td></tr>
 <tr><td>A dashboard value stays empty</td><td>The BACnet client is open and the device has answered Who-Is; bind the element to a BACnet tag (read on its own) or poll the device on the BACnet tab. A workspace from another site may name other device numbers &mdash; open it again after Discover. Dashboards write only in Runtime.</td></tr>
@@ -816,7 +821,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <h2>Try it on your building</h2>
   <p>Download the 14-day trial, open the BACnet client and discover your devices &mdash; or start the simulator and follow this manual.</p>
   <div class="ctas">
-    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.15/BACManager.Setup.1.4.15.exe" class="btn-cta-yellow" onclick="trackDownload()">Download free trial</a>
+    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.16/BACManager.Setup.1.4.16.exe" class="btn-cta-yellow" onclick="trackDownload()">Download free trial</a>
     <a href="/BACManager_UserManual.pdf" class="btn-cta-outline">Download PDF manual</a>
   </div>
   <p style="margin-top:1rem;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--steel)">Windows 10/11 &middot; $149 one-time</p>
