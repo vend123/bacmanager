@@ -55,6 +55,7 @@ BACManager is a native Windows desktop application from E-Netter OÜ (Estonia), 
 - [Daikin iTM](https://bacmanager.com/daikin-itm-bacnet.html) and [Mitsubishi AE-200](https://bacmanager.com/mitsubishi-ae200-bacnet.html): VRF BACnet gateways
 - [LG Multi V](https://bacmanager.com/lg-multi-v-bacnet.html): ACP BACnet gateway, instance = product x 65536 + address x 256 + point
 - [Samsung DVM S](https://bacmanager.com/samsung-dms-bacnet.html): DMS 2.5 BACnet Gateway MIM-B17BN, one device per indoor unit on network 9, Device ID 941732 rule, Basic vs Advanced points
+- [Komfovent C6 / C6M](https://bacmanager.com/komfovent-c6-bacnet.html): air handling unit controller on BACnet/IP, factory device ID 60, flows as Positive Integer Values, writable modes 2-5, alarm reset 39366, no COV
 
 ## Device guides: drives, pumps, valves, meters and routers
 

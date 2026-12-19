@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Komfovent C6 BACnet Points List &amp; Setup (C6M, BACnet/IP)</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<meta name="description" content="Komfovent C6 / C6M BACnet/IP: factory device ID 60, flows as Positive Integer Values, writable modes 2-5, alarm reset 39366, no COV. Free workspace.">
+<meta name="keywords" content="Komfovent BACnet, Komfovent C6 BACnet, Komfovent C6M BACnet, Komfovent BACnet points list, Komfovent C6 BACnet object list, Komfovent AHU BMS integration, Komfovent Verso BACnet, Komfovent Domekt BACnet, C6 controller BACnet IP">
+<meta name="author" content="BACManager">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://bacmanager.com/komfovent-c6-bacnet.html">
+<meta property="og:title" content="Komfovent C6 BACnet Points List &amp; Setup (C6M, BACnet/IP)">
+<meta property="og:site_name" content="BACManager">
+<meta property="og:description" content="Bring a Komfovent air handling unit with the C6 or C6M controller onto a BMS over BACnet/IP: every unit ships as BACnet ID 60, flows, pressures and the alarm count are Positive Integer Values, only modes 2-5 are writable, 39366 resets the alarms and there is no COV. Points list and a free BACManager workspace.">
+<meta property="og:url" content="https://bacmanager.com/komfovent-c6-bacnet.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://bacmanager.com/og-komfovent-c6.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Komfovent C6 BACnet Points List &amp; Setup (C6M, BACnet/IP)">
+<meta name="twitter:description" content="Bring a Komfovent air handling unit with the C6 or C6M controller onto a BMS over BACnet/IP: every unit ships as BACnet ID 60, flows, pressures and the alarm count are Positive Integer Values, only modes 2-5 are writable, 39366 resets the alarms and there is no COV. Points list and a free BACManager workspace.">
+<meta name="twitter:image" content="https://bacmanager.com/og-komfovent-c6.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Komfovent C6 / C6M BACnet Points List and Setup",
+    "description": "Bring a Komfovent air handling unit with the C6 or C6M controller onto a BMS over BACnet/IP: every unit ships as BACnet ID 60, flows, pressures and the alarm count are Positive Integer Values, only modes 2-5 are writable, 39366 resets the alarms and there is no COV. Points list and a free BACManager workspace.",
+    "url": "https://bacmanager.com/komfovent-c6-bacnet.html",
+    "image": "https://bacmanager.com/og-komfovent-c6.png",
+    "datePublished": "2026-12-19",
+    "dateModified": "2026-12-19",
+    "author": {
+      "@type": "Organization",
+      "name": "BACManager",
+      "url": "https://bacmanager.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "BACManager",
+      "url": "https://bacmanager.com"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where is the Komfovent C6 BACnet points list?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In Komfovent's &ldquo;BACnet connection C6 / C6M&rdquo; installation and service manual: object name, instance, range and access for every Analog, Binary, Date, Multi-state, Positive Integer and Time Value. The table on this page lists the points a BMS uses most."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the default BACnet device ID of a C6 controller?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "60, with the IP address 192.168.0.60. Both are the same on every unit, so change them before a second unit joins the network."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the C6 support BACnet MS/TP?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Komfovent lists BACnet/IP as the only data link. The RS-485 terminals are for Modbus RTU; for an MS/TP network use a BACnet router."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I change the mode of a Komfovent unit from the BMS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Write Multi-state Value 1, CONTROL: current mode: 2 away, 3 normal, 4 intensive or 5 boost. The other states are read only. To start and stop the unit, write Binary Value 0."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I reset alarms on a C6 over BACnet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Write 39366 to Positive Integer Value 28, ALARMS: active alarms count."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the C6 support COV?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not according to Komfovent's BIBB list (no DS-COV-B). Poll the objects, at least 1 second apart."
+        }
+      }
+    ]
+  }
+]
+</script>
+<style>
+:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
+.mono{font-family:'IBM Plex Mono',monospace}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--enclosure2);z-index:100}
+.logo{font-family:'Saira Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--amber-ink)}
+.nav-links{display:flex;gap:1.1rem;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.04em;color:var(--muted);flex-wrap:wrap;align-items:center}
+.nav-links a{color:inherit;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--safety);padding:0.5rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.nav-cta:hover{color:#fff}
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--safety) 0 14px,var(--ink) 14px 28px)}
+.hero{padding:4rem 3rem 3.5rem;max-width:1140px;margin:0 auto}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.9rem}
+.hero h1{font-family:'Saira Condensed',sans-serif;font-size:3rem;font-weight:700;line-height:1;color:var(--ink);margin-bottom:1rem;letter-spacing:0.01em;text-transform:uppercase;max-width:760px}
+.hero h1 .accent{color:var(--amber-ink)}
+.hero-desc{font-size:1rem;color:var(--body);line-height:1.7;margin-bottom:1.8rem;max-width:660px}
+.hero-ctas{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn-primary{background:var(--run);color:#fff;padding:0.75rem 1.8rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer}
+.btn-primary:hover{background:#186040}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.btn-ghost:hover{background:var(--ink);color:var(--safety)}
+.hero-note{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--muted);margin-top:0.7rem}
+.section{padding:3.5rem 3rem;max-width:1140px;margin:0 auto}
+.sec-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem}
+.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;margin-bottom:0.6rem}
+.sec-sub{font-size:0.95rem;color:var(--body);line-height:1.7;margin-bottom:2rem;max-width:680px}
+.divider-line{border:none;border-top:2px solid var(--ink)}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.feat{background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.4rem 1.6rem}
+.feat-icon{font-size:1.6rem;margin-bottom:0.7rem}
+.feat h3{font-family:'Saira Condensed',sans-serif;font-size:1.08rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.5rem}
+.feat p{font-size:0.85rem;color:var(--body);line-height:1.65}
+.way{border-left:3px solid var(--safety);padding:4px 0 4px 18px;margin-bottom:26px}
+.way h3{margin:0 0 6px;font-size:1.15rem;color:var(--ink);font-family:'Saira Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.02em}
+.way p{margin:0;color:var(--body);line-height:1.65;font-size:0.95rem}
+figure.shot{margin:1.1rem 0 0;max-width:900px;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);padding:0.6rem 0.9rem;border-top:1px solid var(--steel)}
+.pa-table{width:100%;border-collapse:collapse;font-size:0.86rem;max-width:640px;margin:0 auto}
+.pa-table th{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.05em;text-transform:uppercase;padding:0.55rem 0.9rem;border-bottom:2px solid var(--ink);text-align:left;background:var(--enclosure2)}
+.pa-table td{padding:0.5rem 0.9rem;border-bottom:1px solid var(--steel);font-family:'IBM Plex Mono',monospace;font-size:0.82rem}
+.pa-table tr.hl td{background:rgba(242,169,0,0.12);font-weight:600}
+.pa-table tr:last-child td{border-bottom:none}
+.compare-table{width:100%;border-collapse:collapse;font-size:0.88rem}
+.compare-table th{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase;padding:0.7rem 1rem;border-bottom:2px solid var(--ink);text-align:left;background:var(--enclosure2)}
+.compare-table td{padding:0.65rem 1rem;border-bottom:1px solid var(--steel)}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table .hl{background:rgba(30,122,79,0.06)}
+.yes{color:var(--run);font-weight:600}
+.no{color:var(--bad)}
+.faq-list{display:flex;flex-direction:column;gap:0}
+.faq-item{border-top:1px solid var(--steel)}
+.faq-item:last-child{border-bottom:1px solid var(--steel)}
+.faq-q{font-family:'Saira Condensed',sans-serif;font-size:1.05rem;font-weight:600;letter-spacing:0.02em;padding:1.1rem 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q:hover{color:var(--amber-ink)}
+.faq-q .icon{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;flex-shrink:0;transition:transform 0.2s}
+.faq-a{font-size:0.9rem;color:var(--body);line-height:1.75;padding:0 0 1.1rem;display:none}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .icon{transform:rotate(45deg)}
+.cta-strip{background:var(--ink);color:var(--safety);padding:3.5rem 3rem;text-align:center}
+.cta-strip h2{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.6rem}
+.cta-strip p{font-size:0.95rem;color:var(--enclosure);margin-bottom:1.8rem;max-width:540px;margin-left:auto;margin-right:auto}
+.cta-strip .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-cta-yellow{background:var(--safety);color:var(--ink);padding:0.8rem 2rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer}
+.btn-cta-yellow:hover{background:#e09800}
+.btn-cta-outline{background:transparent;color:var(--safety);border:2px solid var(--safety);padding:0.7rem 1.8rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+footer{background:var(--ink);color:var(--steel);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:0.75rem}
+.footer-logo{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:0.05em;text-transform:uppercase}
+footer a{color:var(--steel);text-decoration:none}
+footer a:hover{color:#fff}
+.nav-burger{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink);cursor:pointer;padding:0 0.3rem;line-height:1}
+@media(max-width:768px){
+  nav{padding:0.75rem 1.2rem;flex-wrap:wrap;gap:0.5rem}
+  .nav-burger{display:block;margin-left:auto}
+  nav .nav-links{display:none}
+  nav .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2);border-bottom:2px solid var(--ink);padding:0.8rem 1.2rem;gap:0.7rem;z-index:150}
+  .hero{padding:2.5rem 1.2rem 2rem}
+  .hero h1{font-size:2.2rem}
+  .section{padding:2.5rem 1.2rem}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .cta-strip{padding:2.5rem 1.2rem}
+  footer{padding:1.5rem 1.2rem;flex-direction:column;align-items:flex-start;gap:0.75rem}
+}
+@media(max-width:520px){.feat-grid{grid-template-columns:1fr}}
+@media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;max-width:100%}}
+
+/* family slogan band, slim (2026-10-22) */
+.slogan-band.slim{background:var(--safety,#F2A900);border-bottom:2px solid var(--ink,#16181A);padding:0.5rem 1rem;text-align:center;color:var(--ink,#16181A);display:flex;gap:0.3rem 1rem;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.slogan-band.slim .sb-main{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim .sb-sub{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim a{color:var(--ink,#16181A);font-weight:700}
+@media(max-width:768px){.slogan-band.slim .sb-main{font-size:1.05rem}.slogan-band.slim .sb-sub{display:none}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HGQC0VZ6MK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {'ad_storage': 'denied','ad_user_data': 'denied','ad_personalization': 'denied','analytics_storage': 'denied'});
+  try { if (localStorage.getItem('bac_consent') === 'granted') { gtag('consent', 'update', {'analytics_storage': 'granted'}); } } catch(e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-HGQC0VZ6MK');
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org","@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"name": "BACManager","item": "https://bacmanager.com/"},{"@type": "ListItem","position": 2,"name": "Device guides","item": "https://bacmanager.com/bacnet-devices.html"},{"@type": "ListItem","position": 3,"name": "Komfovent C6 BACnet","item": "https://bacmanager.com/komfovent-c6-bacnet.html"}]}
+</script>
+<style id="site-nav">
+/* site menu (tools/web-research/site-nav.js) */
+.nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
+.nav-drop-label{cursor:pointer;text-transform:uppercase;white-space:nowrap;color:inherit;display:inline-block}
+.nav-drop.nd-has>.nav-drop-label{color:var(--ink,#16181A);font-weight:600}
+.nav-drop-menu{position:absolute;top:100%;left:0;padding-top:0.6rem;display:none;z-index:200}
+.nav-drop:hover>.nav-drop-menu,.nav-drop:focus-within>.nav-drop-menu{display:block}
+.nd-box{display:flex;flex-direction:column;background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,0.18);padding:0.35rem 0;min-width:210px}
+.nav-drop-menu a,.nd-glabel{display:flex;align-items:center;gap:0.55rem;padding:0.45rem 1rem;white-space:nowrap;text-transform:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.02em;color:var(--ink,#16181A);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.nav-drop-menu a:hover,.nd-glabel:hover,.nd-group:hover>.nd-glabel,.nd-group.open>.nd-glabel{background:var(--safety,#F2A900);color:var(--ink,#16181A)}
+.nav-drop-menu .ni{display:inline-block;width:1.25rem;text-align:center;flex:none;font-size:0.9rem;line-height:1}
+.nav-drop-menu a.nd-sub{padding-left:2.1rem;font-size:0.75rem}
+.nav-drop-menu .nd-hot{color:#9A6700;font-weight:600}
+.nav-drop-menu a[aria-current="page"]{font-weight:700;box-shadow:inset 3px 0 0 var(--safety,#F2A900)}
+.nd-group.nd-has>.nd-glabel{font-weight:700}
+.nd-arrow{margin-left:auto;padding-left:1rem;font-size:0.7rem;color:var(--muted,#5F5E5A);display:inline-block;transform-origin:calc(50% + 0.5rem) 50%}
+.nd-group{position:relative}
+.nd-flyout{display:none;position:absolute;left:100%;top:-0.4rem;padding-left:0.25rem;z-index:210}
+.nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
+/* long fly-outs (bm Device guides: 29 devices, 2026-12-14): the group's onmouseenter sets 1-3 columns from the room to the right and a max-height to the window bottom */
+.nd-flyout{max-height:calc(100vh - 7rem);overflow-y:auto;overscroll-behavior:contain}
+.nd-flyout .nd-box>*,.nd-sec{break-inside:avoid}
+.nd-flyout .nd-head{break-after:avoid}
+.nd-flyout .nd-box[style*="column-count"]{column-gap:0}
+.nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
+.nd-box>.nd-head:first-child{border-top:none;margin-top:0}
+/* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
+   wrapped to two or three lines and the download button ran off the screen (2026-11-10).
+   769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
+   901-1100px keeps the row, tighter. The small text download link repeats the button,
+   so it goes in this range, as it already does on phones. */
+@media(min-width:769px) and (max-width:1100px){
+nav{gap:1rem!important;padding-left:1.2rem!important;padding-right:1.2rem!important}
+nav .nav-links{gap:1.1rem!important;letter-spacing:0.02em!important;white-space:nowrap}
+nav>div>a:not(.nav-cta){display:none!important}
+nav .nav-cta{white-space:nowrap;padding:0.45rem 0.9rem!important}
+}
+@media(min-width:769px) and (max-width:900px){
+nav .nav-burger{display:block!important;margin-left:auto}
+nav .nav-links{display:none!important}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15);white-space:normal;margin:0!important}
+}
+@media(max-width:900px){
+nav .nav-links.open{align-items:stretch;text-align:left}
+nav .nav-links.open .nav-drop{padding-bottom:0;margin-bottom:0}
+nav .nav-links.open .nav-drop-label{font-weight:700;color:var(--ink,#16181A)}
+nav .nav-links.open .nav-drop-menu{position:static;display:block;padding:0;margin:0.3rem 0 0.2rem}
+nav .nav-links.open .nd-box{border:none;box-shadow:none;background:none;padding:0;min-width:0}
+nav .nav-links.open .nav-drop-menu a,nav .nav-links.open .nd-glabel{padding:0.4rem 0;font-size:0.82rem;white-space:normal}
+nav .nav-links.open .nav-drop-menu a.nd-sub{padding-left:1.8rem}
+nav .nav-links.open .nd-flyout a[aria-current="page"]{padding-left:0.6rem}
+nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none;max-height:none!important;overflow:visible}
+nav .nav-links.open .nd-flyout .nd-box{column-count:auto!important;display:flex!important}
+nav .nav-links.open .nd-group:hover>.nd-flyout,nav .nav-links.open .nd-group:focus-within>.nd-flyout{display:none}
+nav .nav-links.open .nd-group.open>.nd-flyout{display:block}
+nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hover>.nd-glabel{background:none}
+nav .nav-links.open .nd-group.open .nd-arrow{transform:rotate(90deg)}
+nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
+}
+.nav-search{position:relative}
+.nav-search .ns-link{text-decoration:none;display:inline-flex;align-items:center;line-height:1}
+.nav-search .ns-i{display:block}
+.nav-search .ns-link:hover .ns-i,.nav-search .ns-link[aria-current="page"] .ns-i{color:var(--amber-ink,#9A6700)}
+.nav-search .ns-l{display:none}
+nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-size:0.82rem}
+.nav-search .ns-form{display:none;position:relative;margin:0}
+.nav-search .ns-form .ns-i{position:absolute;left:0.55rem;top:50%;transform:translateY(-50%);color:var(--muted,#5F5E5A);pointer-events:none}
+.nav-search .ns-in{width:180px;box-sizing:border-box;font:500 0.76rem 'IBM Plex Mono',monospace;letter-spacing:0.02em;text-transform:none;padding:0.45rem 0.6rem 0.45rem 1.95rem;border:1.5px solid var(--ink,#16181A);border-radius:3px;background:var(--plate,#fff);color:var(--ink,#16181A)}
+.nav-search .ns-in:focus{outline:2px solid var(--safety,#F2A900);outline-offset:1px}
+.nav-search .ns-drop{position:absolute;right:0;top:calc(100% + 0.4rem);width:340px}
+.ns-drop{background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,0.2);z-index:300;padding:0.3rem 0;text-transform:none;letter-spacing:normal;white-space:normal;text-align:left}
+.ns-drop[hidden]{display:none}
+.nav-search .ns-drop a,.nav-search .ns-drop .nd-t,.nav-search .ns-drop .nd-u,.nav-search .ns-drop .nd-none{text-transform:none!important;letter-spacing:normal!important;white-space:normal!important;overflow-wrap:anywhere}
+.ns-drop a{display:block;padding:0.45rem 0.9rem;text-decoration:none;color:var(--ink,#16181A)}
+.ns-drop a.on,.ns-drop a:hover{background:var(--safety,#F2A900)}
+.ns-drop .nd-t{display:block;font:600 0.86rem 'Archivo',sans-serif;line-height:1.3}
+.ns-drop .nd-u{display:block;font:0.66rem 'IBM Plex Mono',monospace;color:var(--muted,#5F5E5A);margin-top:0.1rem}
+.ns-drop .nd-none{padding:0.55rem 0.9rem;font-size:0.82rem;line-height:1.45;color:var(--body,#3d3d3a)}
+.ns-drop .nd-all{border-top:1px solid var(--steel,#B9BDB6);margin-top:0.2rem;font:600 0.7rem 'IBM Plex Mono',monospace;text-transform:uppercase!important;letter-spacing:0.04em!important}
+@media(min-width:1240px){.nav-search .ns-form{display:block}.nav-search .ns-link{display:none}}
+</style>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<div class="hazard"></div>
+
+<nav>
+  <a href="/" class="logo">BAC<span>MANAGER</span></a>
+  <button class="nav-burger" aria-label="Menu" onclick="document.getElementById('navLinks').classList.toggle('open')">&#9776;</button>
+  <ul class="nav-links" id="navLinks">
+    <li class="nav-drop">
+      <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/bacnet-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>BACnet Scanner</a>
+        <a href="/bacnet-schedule-editor.html"><span class="ni">&#128197;&#65039;</span>Schedule &amp; Calendar Editor</a>
+        <a href="/bacnet-modbus-gateway.html"><span class="ni">&#128256;&#65039;</span>BACnet &harr; Modbus Gateway</a>
+        <a href="/bacnet-to-mqtt-home-assistant.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>BACnet to MQTT</a>
+        <a href="/bacnet-trend-log.html"><span class="ni">&#128200;&#65039;</span>Trend Log Reader</a>
+        <a href="/bacnet-alarms.html"><span class="ni">&#128276;&#65039;</span>Device Alarms</a>
+        <a href="/bacnet-traffic-analyzer.html"><span class="ni">&#128246;&#65039;</span>Traffic Analyzer</a>
+        <a href="/bacnet-sc-secure-connect.html"><span class="ni">&#128272;&#65039;</span>BACnet/SC Secure Connect</a>
+        <a href="/bacnet-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>BACnet HMI Dashboard</a>
+        <a href="/bacnet-hmi-runtime.html"><span class="ni">&#128421;&#65039;</span>BACnet HMI Runtime (OEM)</a>
+        <a href="/#features"><span class="ni">&#128203;&#65039;</span>All features</a>
+      </div></div>
+    </li>
+    <li class="nav-drop nd-has">
+      <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <div class="nd-group nd-has" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel nd-hot" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128295;&#65039;</span>Device guides<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/bacnet-devices.html">All device guides &rarr;</a>
+            <div class="nd-sec"><div class="nd-head">Chillers and rooftop units</div>
+              <a href="/daikin-microtech-iii-bacnet.html">Daikin MicroTech III chiller</a>
+              <a href="/trane-symbio-700-bacnet.html">Trane Symbio 700</a>
+              <a href="/carrier-30rc-bacnet.html">Carrier AquaSnap 30RC</a>
+              <a href="/york-ylaa-bacnet.html">York YLAA chiller</a>
+              <a href="/aaon-vccx2-bacnet.html">AAON VCCX2</a>
+              <a href="/lennox-core-bacnet.html">Lennox CORE</a>
+            </div>
+            <div class="nd-sec"><div class="nd-head">Air handling units</div>
+              <a href="/swegon-gold-bacnet.html">Swegon GOLD</a>
+              <a href="/systemair-access-bacnet.html">Systemair Access (Geniox, Topvex)</a>
+              <a href="/komfovent-c6-bacnet.html" aria-current="page">Komfovent C6 / C6M AHU</a>
+            </div>
+            <div class="nd-sec"><div class="nd-head">VAV and room controllers</div>
+              <a href="/kmc-conquest-vav-bacnet.html">KMC Conquest VAV</a>
+              <a href="/schneider-se8000-bacnet.html">Schneider SE8300 room controller</a>
+            </div>
+            <div class="nd-sec"><div class="nd-head">Data centre cooling</div>
+              <a href="/liebert-icom-bacnet.html">Vertiv Liebert iCOM</a>
+            </div>
+            <div class="nd-sec"><div class="nd-head">Boilers</div>
+              <a href="/lochinvar-crest-bacnet.html">Lochinvar Crest boiler</a>
+              <a href="/viessmann-vitocrossal-200-bacnet.html">Viessmann Vitocrossal 200 (WAGO)</a>
+              <a href="/aerco-benchmark-bacnet.html">AERCO Benchmark boiler</a>
+            </div>
+            <div class="nd-sec"><div class="nd-head">VRF and split systems</div>
+              <a href="/daikin-itm-bacnet.html">Daikin iTM (VRV)</a>
+              <a href="/mitsubishi-ae200-bacnet.html">Mitsubishi AE-200</a>
+              <a href="/lg-multi-v-bacnet.html">LG Multi V (ACP BACnet)</a>
+              <a href="/samsung-dms-bacnet.html">Samsung DVM S (DMS 2.5 BACnet)</a>
+            </div>
+            <div class="nd-sec"><div class="nd-head">Drives</div>
+              <a href="/abb-ach580-bacnet.html">ABB ACH580</a>
+              <a href="/schneider-atv600-bacnet.html">Schneider ATV600</a>
+              <a href="/siemens-g120p-bacnet.html">Siemens SINAMICS G120P</a>
+              <a href="/danfoss-fc102-bacnet.html">Danfoss VLT FC 102</a>
+              <a href="/yaskawa-hv600-bacnet.html">Yaskawa HV600</a>
+            </div>
+            <div class="nd-sec"><div class="nd-head">Pumps and valves</div>
+              <a href="/grundfos-cim-bacnet.html">Grundfos MAGNA3 (CIM)</a>
+              <a href="/wilo-cif-bacnet.html">Wilo Stratos MAXO (CIF)</a>
+              <a href="/belimo-energy-valve-bacnet.html">Belimo Energy Valve</a>
+            </div>
+            <div class="nd-sec"><div class="nd-head">Energy meters</div>
+              <a href="/acuvim-ii-bacnet.html">Accuenergy Acuvim II</a>
+              <a href="/veris-e51-bacnet.html">Veris E51H2 / E51H5</a>
+            </div>
+            <div class="nd-sec"><div class="nd-head">Routers</div>
+              <a href="/basrouter-bacnet-router.html">BASrouter (MS/TP to IP)</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128216;&#65039;</span>BACnet basics<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/bacnet-mstp-rs485.html">MS/TP &amp; RS-485</a>
+            <a href="/bacnet-priority-array.html">Priority Array Explained</a>
+            <a href="/bacnet-bbmd-foreign-device.html">BBMD &amp; Foreign Device</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9878;&#65039;</span>Comparisons<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/bacnet-explorer-alternative.html">Alternative to YABE</a>
+            <a href="/cas-bacnet-explorer-alternative.html">Alternative to CAS</a>
+          </div></div>
+        </div>
+        <a href="/workspace.html"><span class="ni">&#128190;&#65039;</span>Workspaces: open &amp; use</a>
+        <a href="/manual.html"><span class="ni">&#128214;&#65039;</span>User Manual</a>
+      </div></div>
+    </li>
+    <li><a href="/#compare">Why one tool</a></li>
+    <li><a href="/#faq">FAQ</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="https://modbusmanager.com">ModbusManager &#8599;</a></li>
+    <li class="nav-search"><form class="ns-form" role="search" action="/search.html" method="get"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><input class="ns-in" type="search" name="q" placeholder="Search devices…" autocomplete="off" spellcheck="false" aria-label="Search this site"><div class="ns-drop" role="listbox" hidden></div></form><a class="ns-link" href="/search.html" title="Search this site" aria-label="Search this site"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="ns-l">Search</span></a><script src="/search.js" defer></script></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="openBuyModal();return false">Get BACManager</a>
+</nav>
+<div class="slogan-band slim">
+  <span class="sb-main">Every device. One tool. Pay once.</span>
+  <span class="sb-sub">Modbus &middot; BACnet &middot; Siemens S7 &middot; one-time licence &middot; also from us: <a href="https://modbusmanager.com">ModbusManager&nbsp;&#8599;</a></span>
+</div>
+<!-- crumbs (site-crumbs.js) --><style>.sc-crumbs{max-width:1140px;margin:0 auto;padding:.75rem 3rem 0;font-family:'IBM Plex Mono',monospace;font-size:.72rem;line-height:1.5;color:var(--muted,#5F5E5A)}.sc-crumbs a{color:var(--muted,#5F5E5A);text-decoration:none;border-bottom:1px dotted currentColor}.sc-crumbs a:hover{color:var(--ink,#16181A)}.sc-crumbs .sep{margin:0 .45rem;opacity:.7}.sc-crumbs [aria-current]{color:var(--ink,#16181A)}@media(max-width:768px){.sc-crumbs{padding:.6rem 1.2rem 0}}</style><div class="sc-crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">BACManager</a><span class="sep">&rsaquo;</span><a href="/bacnet-devices.html">Device guides</a><span class="sep">&rsaquo;</span><span aria-current="page">Komfovent C6 BACnet</span></div><!-- /crumbs -->
+
+<section class="hero">
+  <div class="eyebrow">// komfovent &middot; air handling unit &middot; c6 / c6m controller</div>
+  <h1>Komfovent C6 / C6M<br><span class="accent">BACnet Points List &amp; Setup</span></h1>
+  <p class="hero-desc">How to put a Komfovent air handling unit with the C6 or C6M controller on a BMS over BACnet/IP: the factory BACnet ID every unit ships with, the Positive Integer Value objects that carry its flows, the four modes a BMS may write, the number that resets its alarms &mdash; and why you have to poll it. With a free BACManager workspace.</p>
+  <div class="hero-ctas">
+    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.16/BACManager.Setup.1.4.16.exe" class="btn-primary" onclick="trackDownload()">Download free trial</a>
+    <a href="#workspace" class="btn-ghost">Free C6 workspace</a>
+  </div>
+  <p class="hero-note">Source: Komfovent <em>BACnet connection C6 / C6M &mdash; Installation and service manual</em>, BACnet-C6_26-08</p>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// before you start</div>
+  <h2 class="sec-title">BACnet/IP is in the controller</h2>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-icon">&#128268;</div><h3>No gateway</h3><p>The C6 and C6M boards speak BACnet/IP on their RJ-45 Ethernet port (10 Mbit), next to Modbus TCP and Modbus RTU. There is no BACnet MS/TP: on an MS/TP trunk the unit needs a BACnet router.</p></div>
+    <div class="feat"><div class="feat-icon">&#128203;</div><h3>What the controller serves</h3><p>Read Property, Read Property Multiple, Write Property, Device Communication Control, dynamic device and object binding, time synchronisation. Object types: Analog, Binary, Multi-state, <strong>Positive Integer</strong>, Date and Time Value.</p></div>
+    <div class="feat"><div class="feat-icon">&#8987;</div><h3>No COV: poll</h3><p>Change of value is not in Komfovent's list of BIBBs, so a BMS cannot subscribe: it has to read. Komfovent asks for a polling time of <strong>at least 1 second</strong> for a stable connection.</p></div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// setup</div>
+  <h2 class="sec-title">Connectivity settings</h2>
+  <p class="sec-sub">In the controller's web server, or on the C6.1 panel: Main menu &rarr; hold <em>Settings</em> for 5 seconds &rarr; Advanced settings &rarr; Connectivity.</p>
+  <table class="compare-table">
+    <thead><tr><th>Setting</th><th>Factory value</th><th class="hl">What to know</th></tr></thead>
+    <tbody>
+      <tr><td>DHCP</td><td>Off</td><td class="hl">A fixed address is the usual choice for a BMS</td></tr>
+      <tr><td>IP address / mask</td><td class="mono">192.168.0.60 / 255.255.255.0</td><td class="hl">Gateway 192.168.0.1. Every unit ships with the same address</td></tr>
+      <tr><td>BACnet ID</td><td class="mono">60</td><td class="hl"><strong>The device instance &mdash; also the same on every unit.</strong> It is a field of its own: changing the IP address does not change it</td></tr>
+      <tr><td>Modbus ID / RS-485</td><td class="mono">254 / 19200 8E1</td><td class="hl">For Modbus RTU; not used by BACnet</td></tr>
+      <tr><td>UDP port</td><td>not stated</td><td class="hl">Komfovent does not list it; BACnet/IP's own 47808 is the one to try</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// the rules that bite</div>
+  <h2 class="sec-title">Four things the C6 does its own way</h2>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-icon">60</div><h3>Every unit is device 60</h3><p>Two C6 units on one network with factory settings are one BACnet device twice: discovery shows one, reads and writes go to whichever answers. Give each unit its own BACnet ID (and IP) before it joins the BMS network.</p></div>
+    <div class="feat"><div class="feat-icon">48</div><h3>Flows are Positive Integer Values</h3><p>Current and set flows, pressures and the alarm count are <strong>Positive Integer Value</strong> objects (type 48), not Analog Values. A front end that predates these value objects shows them as unknown or not at all, and a write must be an Unsigned number: a Real is the wrong datatype.</p></div>
+    <div class="feat"><div class="feat-icon">2&ndash;5</div><h3>Mode: four of eleven</h3><p>MV&nbsp;1 <em>CONTROL: current mode</em> reads 11 states, 1 stand by to 11 off, but a BMS may write only <strong>2 away, 3 normal, 4 intensive, 5 boost</strong>. Kitchen, fireplace, override and holiday are read only. On Modbus the same list starts at 0, on BACnet at 1.</p></div>
+    <div class="feat"><div class="feat-icon">&#8635;</div><h3>Alarm reset is 39366</h3><p>Alarms are Binary Values to poll (BV 16&ndash;41) plus a count, PIV&nbsp;28 <em>ALARMS: active alarms count</em>. To reset the alarms, write <strong>39366</strong> to that count &mdash; not 0, and not to the alarm objects, which are read only.</p></div>
+  </div>
+  <p style="max-width:820px;margin:1.6rem auto 0;color:var(--body);line-height:1.75">One more: the setpoints are <strong>per mode</strong>. AV 0&ndash;7 are the temperature of away, normal, intensive, boost, kitchen, fireplace, override and holidays; PIV 6&ndash;19 their supply and extract flows. Writing NORMAL's setpoint while the unit runs in AWAY changes nothing you can see until the mode changes. What the temperature setpoint controls &mdash; supply, extract, room or balance &mdash; is MV&nbsp;5, and the flows read in the unit chosen in MV&nbsp;12 (m&sup3;/h or l/s).</p>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section" id="points">
+  <div class="sec-label">// points list</div>
+  <h2 class="sec-title">The C6 points a BMS uses</h2>
+  <p class="sec-sub">From Komfovent's object tables (BACnet-C6_26-08). W = writable, R = read only. AV = Analog Value, BV = Binary Value, MV = Multi-state Value, PIV = Positive Integer Value.</p>
+  <figure style="margin:1.4rem auto 1.6rem;max-width:1130px;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
+    <img src="komfovent-c6-bacnet-objects.png" width="1130" height="700" alt="BACManager BACnet tab: device C6 AHU, instance 60, with the controller's objects listed by name and polled: setpoints per mode, supply, extract and outdoor temperature, fan intensity, the control and alarm binary values, current mode and the Positive Integer Value flows" loading="lazy" style="display:block;width:100%;height:auto">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);padding:0.6rem 0.9rem;border-top:1px solid var(--steel)">The unit's objects by name in BACManager (simulated C6 controller built from Komfovent's object tables)</figcaption>
+  </figure>
+  <table class="compare-table">
+    <thead><tr><th>Object</th><th>Object name</th><th>Access</th><th class="hl">What it is</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">BV0</td><td class="mono">CONTROL: ON/OFF status</td><td>W</td><td class="hl">0 off, 1 on &mdash; start and stop the unit</td></tr>
+      <tr><td class="mono">BV1 / BV2</td><td class="mono">CONTROL: ECO mode / AUTO mode</td><td>W</td><td class="hl">0 off, 1 on</td></tr>
+      <tr><td class="mono">MV1</td><td class="mono">CONTROL: current mode</td><td>W (2&ndash;5)</td><td class="hl">1 stand by, 2 away, 3 normal, 4 intensive, 5 boost, 6 kitchen, 7 fireplace, 8 override, 9 holiday, 10 auto, 11 off</td></tr>
+      <tr><td class="mono">MV0</td><td class="mono">CONTROL: auto mode control</td><td>R</td><td class="hl">1 scheduling, 2 air quality</td></tr>
+      <tr><td class="mono">MV5 / MV6</td><td class="mono">CONTROL: temperature control / flow control</td><td>W</td><td class="hl">1 supply, 2 extract, 3 room, 4 balance / 1 CAV, 2 VAV, 3 DCV</td></tr>
+      <tr><td class="mono">AV0&ndash;AV7</td><td class="mono">AWAY &hellip; HOLIDAYS: setpoint</td><td>W</td><td class="hl">Temperature per mode, 5.0&ndash;40.0 &deg;C (AV1 = NORMAL)</td></tr>
+      <tr><td class="mono">AV8 / AV9</td><td class="mono">ECO: minimum / maximum supply air temperature</td><td>W</td><td class="hl">5.0&ndash;40.0 &deg;C</td></tr>
+      <tr><td class="mono">AV11&ndash;AV14</td><td class="mono">INFO: supply / extract / outdoor / water temperature</td><td>R</td><td class="hl">&deg;C</td></tr>
+      <tr><td class="mono">AV17 / AV18</td><td class="mono">INFO: current supply / extract fan intensivity</td><td>R</td><td class="hl">%</td></tr>
+      <tr><td class="mono">AV19&ndash;AV23</td><td class="mono">INFO: heat exchanger, electric heater, water heater, water cooler, DX unit</td><td>R</td><td class="hl">Output, %</td></tr>
+      <tr><td class="mono">PIV6&ndash;PIV19</td><td class="mono">AWAY &hellip; OVERRIDE: supply flow / extract flow</td><td>W</td><td class="hl">Flow per mode, 0.2 &times; max to max (PIV8 / PIV9 = NORMAL)</td></tr>
+      <tr><td class="mono">PIV0 / PIV1</td><td class="mono">CONTROL: maximum supply / extract flow</td><td>R</td><td class="hl">The unit's maximum, m&sup3;/h or l/s</td></tr>
+      <tr><td class="mono">PIV30 / PIV31</td><td class="mono">INFO: current supply / extract flow</td><td>R</td><td class="hl">m&sup3;/h or l/s (MV12)</td></tr>
+      <tr><td class="mono">PIV32 / PIV34 / PIV35</td><td class="mono">INFO: filters impurity / supply pressure / extract pressure</td><td>R</td><td class="hl">% / Pa / Pa</td></tr>
+      <tr><td class="mono">PIV42&ndash;PIV46</td><td class="mono">EFFICIENCY/STATUS: power consumption, heater power, heat exchanger recovery, heat exchanger efficiency, energy saving</td><td>R</td><td class="hl">W, W, W, %, %</td></tr>
+      <tr><td class="mono">PIV28</td><td class="mono">ALARMS: active alarms count</td><td>W</td><td class="hl">0&ndash;10; write 39366 to reset the alarms</td></tr>
+      <tr><td class="mono">BV16&ndash;BV31, BV38&ndash;BV41</td><td class="mono">ALARMS: &hellip;</td><td>R</td><td class="hl">0 no, 1 yes: low supply / extract flow, low supply temperature, heater overheat, heat exchanger failure or icing, fire alarms, clogged filters, fan failures &hellip;</td></tr>
+      <tr><td class="mono">BV32&ndash;BV34</td><td class="mono">INFO: alarm / heating / cooling</td><td>R</td><td class="hl">0 off, 1 on</td></tr>
+      <tr><td class="mono">BV35</td><td class="mono">CLEAN FILTERS CALIBRATION</td><td>W</td><td class="hl">After a filter change</td></tr>
+    </tbody>
+  </table>
+  <p style="max-width:820px;margin:1.6rem auto 0;color:var(--body);line-height:1.75">The full list adds the kitchen, fireplace and override timers, the air quality settings, the thermostats, scheduler program and next mode, the holiday dates (Date Value 0/1), the consumption counters and the panel sensors &mdash; all in the eight pages of Komfovent's manual.</p>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section" id="workspace">
+  <div class="sec-label">// free download</div>
+  <h2 class="sec-title">The Komfovent C6 workspace</h2>
+  <p class="sec-sub">One dashboard page for a C6 unit on BACnet/IP: the unit with its supply temperature, flow and heater, both fans, extract air, recovery efficiency, filters, power and pressures, a trend of the air temperatures &mdash; and on/off, the mode (the four a BMS may write), NORMAL's temperature and supply flow, and an alarm reset that writes 39366.</p>
+  <figure style="margin:1.6rem auto 0;max-width:1100px;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
+    <img src="komfovent-c6-dashboard.png" width="1300" height="770" alt="BACManager dashboard for a Komfovent air handling unit with the C6 controller: mode Normal, no alarm, the unit drawing with outdoor and supply temperature, supply flow and electric heater, supply and extract fans with flow and intensity, extract air, recovery efficiency, filters, power, pressures, the BMS commands and a trend of supply, setpoint, extract and outdoor temperature" loading="lazy" style="display:block;width:100%;height:auto">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);padding:0.6rem 0.9rem;border-top:1px solid var(--steel)">NORMAL mode at 1500 m&sup3;/h, the rotor and the electric heater holding the supply air at 21 &deg;C (simulated C6 controller)</figcaption>
+  </figure>
+  <div class="feat-grid" style="margin-top:1.8rem">
+    <div class="feat"><div class="feat-icon">1</div><h3>Discover the unit</h3><p>On the BACnet tab open BACnet/IP on the network card in the unit's LAN and press Discover. A unit with factory settings answers as device 60.</p></div>
+    <div class="feat"><div class="feat-icon">2</div><h3>Open the workspace</h3><p>Workspace &rarr; Open. The file reads device 60; if yours has another BACnet ID, BACManager asks which discovered device takes its place and moves every point over.</p></div>
+    <div class="feat"><div class="feat-icon">3</div><h3>Run</h3><p>On the Dashboard press Run. Mode, setpoint and flow write when you change them; the alarm reset asks first.</p></div>
+  </div>
+  <div style="text-align:center;margin-top:1.6rem">
+    <a href="/Komfovent_C6_AHU_BACnet.json" download class="btn-primary">Download workspace</a>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// when it does not work</div>
+  <h2 class="sec-title">Typical problems</h2>
+  <table class="compare-table">
+    <thead><tr><th>What you see</th><th>Why</th><th class="hl">What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Two units, one device</td><td>Both ship as BACnet ID 60</td><td class="hl">Give each its own BACnet ID in Connectivity</td></tr>
+      <tr><td>Flows missing or shown as unknown</td><td>The BMS does not know Positive Integer Value objects</td><td class="hl">Check the front end's supported object types; update it, or read the flows over Modbus</td></tr>
+      <tr><td>Flow write refused (invalid data type)</td><td>Sent as a Real</td><td class="hl">Write an Unsigned whole number</td></tr>
+      <tr><td>Mode write refused</td><td>Only 2&ndash;5 are writable</td><td class="hl">Away, normal, intensive or boost; kitchen, fireplace and override come from inputs or the panel</td></tr>
+      <tr><td>Alarms stay after writing 0</td><td>The reset value is 39366</td><td class="hl">Write 39366 to PIV 28</td></tr>
+      <tr><td>Setpoint written, nothing happens</td><td>It belongs to another mode</td><td class="hl">Read MV 1 and write that mode's setpoint (AV 0&ndash;7 / PIV 6&ndash;19)</td></tr>
+      <tr><td>Values change only now and then</td><td>No COV: the BMS waits for subscriptions</td><td class="hl">Poll, every 1 s or slower</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section" id="faq">
+  <div class="sec-label">// questions</div>
+  <h2 class="sec-title">Komfovent C6 BACnet &mdash; FAQ</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Where is the Komfovent C6 BACnet points list?<span class="icon">+</span></div>
+      <div class="faq-a">In Komfovent's &ldquo;BACnet connection C6 / C6M&rdquo; installation and service manual: object name, instance, range and access for every Analog, Binary, Date, Multi-state, Positive Integer and Time Value. The table on this page lists the points a BMS uses most.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What is the default BACnet device ID of a C6 controller?<span class="icon">+</span></div>
+      <div class="faq-a">60, with the IP address 192.168.0.60. Both are the same on every unit, so change them before a second unit joins the network.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Does the C6 support BACnet MS/TP?<span class="icon">+</span></div>
+      <div class="faq-a">No. Komfovent lists BACnet/IP as the only data link. The RS-485 terminals are for Modbus RTU; for an MS/TP network use a BACnet router.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I change the mode of a Komfovent unit from the BMS?<span class="icon">+</span></div>
+      <div class="faq-a">Write Multi-state Value 1, CONTROL: current mode: 2 away, 3 normal, 4 intensive or 5 boost. The other states are read only. To start and stop the unit, write Binary Value 0.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I reset alarms on a C6 over BACnet?<span class="icon">+</span></div>
+      <div class="faq-a">Write 39366 to Positive Integer Value 28, ALARMS: active alarms count.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Does the C6 support COV?<span class="icon">+</span></div>
+      <div class="faq-a">Not according to Komfovent's BIBB list (no DS-COV-B). Poll the objects, at least 1 second apart.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// sources</div>
+  <h2 class="sec-title">Sources</h2>
+  <p style="max-width:820px;margin:0 auto;color:var(--body);line-height:1.75">UAB Komfovent: <em>BACnet connection C6 / C6M &mdash; Installation and service manual</em>, BACnet-C6_26-08, and <em>Description of C6 / C6M controller Modbus</em>, M-C6 / C6M_26-07, both on <a href="https://www.komfovent.com/" rel="nofollow noopener" style="color:var(--amber-ink)">komfovent.com</a>. Check them against your controller's firmware. The UDP port and the error a refused write returns are not in the manual; the simulator's choices are ours. Komfovent is a trademark of UAB Komfovent. BACManager is not affiliated with Komfovent. The pictures on this page are from BACManager connected to a simulated controller built from the published object tables.</p>
+</section>
+
+<div class="divider-line"></div>
+
+<section class="section">
+  <div class="sec-label">// more device guides</div>
+  <h2 class="sec-title">Other BACnet devices</h2>
+  <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem 2rem">
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Chillers and rooftop units</div>
+      <div style="margin:0.25rem 0"><a href="/daikin-microtech-iii-bacnet.html" style="color:var(--amber-ink)">Daikin MicroTech III chiller</a></div>
+      <div style="margin:0.25rem 0"><a href="/trane-symbio-700-bacnet.html" style="color:var(--amber-ink)">Trane Symbio 700</a></div>
+      <div style="margin:0.25rem 0"><a href="/carrier-30rc-bacnet.html" style="color:var(--amber-ink)">Carrier AquaSnap 30RC</a></div>
+      <div style="margin:0.25rem 0"><a href="/york-ylaa-bacnet.html" style="color:var(--amber-ink)">York YLAA chiller</a></div>
+      <div style="margin:0.25rem 0"><a href="/aaon-vccx2-bacnet.html" style="color:var(--amber-ink)">AAON VCCX2</a></div>
+      <div style="margin:0.25rem 0"><a href="/lennox-core-bacnet.html" style="color:var(--amber-ink)">Lennox CORE</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Air handling units</div>
+      <div style="margin:0.25rem 0"><a href="/swegon-gold-bacnet.html" style="color:var(--amber-ink)">Swegon GOLD</a></div>
+      <div style="margin:0.25rem 0"><a href="/systemair-access-bacnet.html" style="color:var(--amber-ink)">Systemair Access (Geniox, Topvex)</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">VAV and room controllers</div>
+      <div style="margin:0.25rem 0"><a href="/kmc-conquest-vav-bacnet.html" style="color:var(--amber-ink)">KMC Conquest VAV</a></div>
+      <div style="margin:0.25rem 0"><a href="/schneider-se8000-bacnet.html" style="color:var(--amber-ink)">Schneider SE8300 room controller</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Data centre cooling</div>
+      <div style="margin:0.25rem 0"><a href="/liebert-icom-bacnet.html" style="color:var(--amber-ink)">Vertiv Liebert iCOM</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Boilers</div>
+      <div style="margin:0.25rem 0"><a href="/lochinvar-crest-bacnet.html" style="color:var(--amber-ink)">Lochinvar Crest boiler</a></div>
+      <div style="margin:0.25rem 0"><a href="/viessmann-vitocrossal-200-bacnet.html" style="color:var(--amber-ink)">Viessmann Vitocrossal 200 (WAGO)</a></div>
+      <div style="margin:0.25rem 0"><a href="/aerco-benchmark-bacnet.html" style="color:var(--amber-ink)">AERCO Benchmark boiler</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">VRF and split systems</div>
+      <div style="margin:0.25rem 0"><a href="/daikin-itm-bacnet.html" style="color:var(--amber-ink)">Daikin iTM (VRV)</a></div>
+      <div style="margin:0.25rem 0"><a href="/mitsubishi-ae200-bacnet.html" style="color:var(--amber-ink)">Mitsubishi AE-200</a></div>
+      <div style="margin:0.25rem 0"><a href="/lg-multi-v-bacnet.html" style="color:var(--amber-ink)">LG Multi V (ACP BACnet)</a></div>
+      <div style="margin:0.25rem 0"><a href="/samsung-dms-bacnet.html" style="color:var(--amber-ink)">Samsung DVM S (DMS 2.5 BACnet)</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Drives</div>
+      <div style="margin:0.25rem 0"><a href="/abb-ach580-bacnet.html" style="color:var(--amber-ink)">ABB ACH580</a></div>
+      <div style="margin:0.25rem 0"><a href="/schneider-atv600-bacnet.html" style="color:var(--amber-ink)">Schneider ATV600</a></div>
+      <div style="margin:0.25rem 0"><a href="/siemens-g120p-bacnet.html" style="color:var(--amber-ink)">Siemens SINAMICS G120P</a></div>
+      <div style="margin:0.25rem 0"><a href="/danfoss-fc102-bacnet.html" style="color:var(--amber-ink)">Danfoss VLT FC 102</a></div>
+      <div style="margin:0.25rem 0"><a href="/yaskawa-hv600-bacnet.html" style="color:var(--amber-ink)">Yaskawa HV600</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Pumps and valves</div>
+      <div style="margin:0.25rem 0"><a href="/grundfos-cim-bacnet.html" style="color:var(--amber-ink)">Grundfos MAGNA3 (CIM)</a></div>
+      <div style="margin:0.25rem 0"><a href="/wilo-cif-bacnet.html" style="color:var(--amber-ink)">Wilo Stratos MAXO (CIF)</a></div>
+      <div style="margin:0.25rem 0"><a href="/belimo-energy-valve-bacnet.html" style="color:var(--amber-ink)">Belimo Energy Valve</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Energy meters</div>
+      <div style="margin:0.25rem 0"><a href="/acuvim-ii-bacnet.html" style="color:var(--amber-ink)">Accuenergy Acuvim II</a></div>
+      <div style="margin:0.25rem 0"><a href="/veris-e51-bacnet.html" style="color:var(--amber-ink)">Veris E51H2 / E51H5</a></div>
+    </div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Routers</div>
+      <div style="margin:0.25rem 0"><a href="/basrouter-bacnet-router.html" style="color:var(--amber-ink)">BASrouter (MS/TP to IP)</a></div>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:1.4rem"><a href="/bacnet-devices.html" style="color:var(--amber-ink)">All BACnet device guides &rarr;</a></p>
+</section>
+
+<div class="cta-strip">
+  <h2>Commission the Komfovent unit from your laptop</h2>
+  <p>Download the free trial, discover the C6 as device 60 and open the AHU workspace &mdash; flows, temperatures and alarms by name, mode and setpoints to write, an alarm reset that asks first. No credit card.</p>
+  <div class="ctas">
+    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.16/BACManager.Setup.1.4.16.exe" class="btn-cta-yellow" onclick="trackDownload()">Download free trial</a>
+    <a href="/#pricing" class="btn-cta-outline">See pricing</a>
+  </div>
+  <p style="margin-top:1rem;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--steel)">Windows 10/11 &middot; $149 one-time</p>
+</div>
+
+<footer class="sf" id="support">
+  <div class="sf-cols">
+    <div class="sf-col"><div class="sf-h">Features</div>
+      <a href="/bacnet-scanner.html">Scanner</a>
+      <a href="/bacnet-schedule-editor.html">Schedule editor</a>
+      <a href="/bacnet-priority-array.html">Priority array</a>
+      <a href="/bacnet-mstp-rs485.html">MS/TP over RS-485</a>
+      <a href="/bacnet-bbmd-foreign-device.html">BBMD &amp; Foreign Device</a>
+      <a href="/bacnet-modbus-gateway.html">Gateway</a>
+      <a href="/bacnet-to-mqtt-home-assistant.html">BACnet to MQTT</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Guides</div>
+      <a href="/bacnet-devices.html">Device guides</a>
+      <a href="/bacnet-explorer-alternative.html">Alternative to YABE</a>
+      <a href="/cas-bacnet-explorer-alternative.html">Alternative to CAS</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Help</div>
+      <a href="/manual.html">User manual</a>
+      <a href="mailto:support@bacmanager.com">Support</a>
+      <a href="/license-terms.html#refund">Refund policy</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Company</div>
+      <a href="/">Home</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/license-terms.html">License terms</a>
+      <a href="https://modbusmanager.com">ModbusManager (Modbus) &#8599;</a>
+    </div>
+  </div>
+  <div class="sf-bot"><span class="sf-logo">BACManager</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;</span><a href="mailto:support@bacmanager.com">support@bacmanager.com</a></div>
+<script id="sf-js">(function(){
+  function box(t){for(var e=t,i=0;e&&i<3;e=e.parentElement,i++){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return e}return null}
+  function check(b){var h=b.previousElementSibling,wide=b.scrollWidth>b.clientWidth+4;
+    if(!h||!h.classList.contains('sf-swipe')){if(!wide)return;h=document.createElement('div');h.className='sf-swipe';h.textContent='Table continues \u2014 swipe sideways \u2192';b.parentNode.insertBefore(h,b);
+      b.addEventListener('scroll',function(){if(b.scrollLeft>20)h.hidden=true},{passive:true})}
+    if(!wide)h.hidden=true;else if(b.scrollLeft<=20)h.hidden=false}
+  function run(){var seen=[];document.querySelectorAll('table').forEach(function(t){var b=box(t);if(b&&seen.indexOf(b)<0){seen.push(b);check(b);if(window.ResizeObserver)new ResizeObserver(function(){check(b)}).observe(b)}})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</footer>
+
+<script>
+function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+function trackDownload(){ if (typeof gtag === 'function') { gtag('event', 'download', { 'event_category': 'Download', 'event_label': 'BACManager-Trial' }); } return true; }
+function openBuyModal(){
+  window.location.href = '/#pricing';
+}
+</script>
+
+<style>
+#bac-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink,#16181A);color:#E6E8E3;border-top:3px solid var(--safety,#F2A900);padding:1rem 1.4rem;display:none;font-family:'Archivo',sans-serif;font-size:0.88rem;line-height:1.5}
+#bac-consent.show{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;justify-content:center}
+#bac-consent p{margin:0;max-width:720px}
+#bac-consent a{color:var(--safety,#F2A900);text-decoration:underline}
+#bac-consent .bac-btns{display:flex;gap:.6rem;flex-shrink:0}
+#bac-consent button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.1rem;border:2px solid var(--safety,#F2A900);border-radius:3px;cursor:pointer}
+#bac-consent .bac-accept{background:var(--safety,#F2A900);color:var(--ink,#16181A);font-weight:600}
+#bac-consent .bac-decline{background:transparent;color:var(--safety,#F2A900)}
+</style>
+<div id="bac-consent" role="dialog" aria-label="Cookie consent">
+  <p>We use Google Analytics cookies to see how the site is used. You can accept or decline &mdash; declining keeps analytics off.</p>
+  <div class="bac-btns">
+    <button class="bac-decline" type="button" onclick="bacConsent(false)">Decline</button>
+    <button class="bac-accept" type="button" onclick="bacConsent(true)">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  function apply(g){ if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage': g?'granted':'denied'}); } }
+  window.bacConsent=function(ok){
+    try{ localStorage.setItem('bac_consent', ok?'granted':'denied'); }catch(e){}
+    apply(ok);
+    var b=document.getElementById('bac-consent'); if(b){ b.classList.remove('show'); }
+  };
+  function init(){
+    var c=null; try{ c=localStorage.getItem('bac_consent'); }catch(e){}
+    if(c==='granted'){ apply(true); }
+    else if(c==='denied'){ apply(false); }
+    else { var b=document.getElementById('bac-consent'); if(b){ b.classList.add('show'); } }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+
+
+<script>
+/* Download buttons (2026-10-26): the installer is fetched on a click, not
+   through the link's href, so crawlers that follow every link no longer count
+   as downloads on GitHub. data-dl is the address without https://.
+   Each click is also counted in our own Google Sheet (Apps Script), cookie
+   consent or not: site, product, version, page, referrer, language, time
+   zone. No cookies, no IP address. The download never waits for it.
+   A workspace (.json or .zip on this site) is counted as product "Workspace" with
+   the file name as its version, a manual (.pdf) as product "Manual"; both
+   download as before. */
+function dlCount(product, version) {
+  try {
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec', JSON.stringify({
+      site: location.hostname, product: product, version: version,
+      source: /[?&]utm_medium=update_notice(&|$)/.test(location.search) ? 'app-update' : '',
+      page: location.pathname, referrer: document.referrer, lang: navigator.language,
+      tz: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''
+    }));
+  } catch (err) {}
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  var w = e.target.closest('a[href$=".json"], a[href$=".zip"]');
+  if (w) { dlCount('Workspace', (w.getAttribute('href').match(/([^\/]+)\.(?:json|zip)$/) || [])[1] || ''); return; }
+  var m = e.target.closest('a[href$=".pdf"]');
+  if (m) { dlCount('Manual', (m.getAttribute('href').match(/([^\/]+)\.pdf$/) || [])[1] || ''); return; }
+  var a = e.target.closest('a[data-dl]');
+  if (!a || e.defaultPrevented) return;
+  e.preventDefault();
+  var dl = a.getAttribute('data-dl');
+  dlCount(/bacmanager/i.test(dl) ? 'BACManager' : (/Pro\.Setup|pro-v/i.test(dl) ? 'ModbusManager Pro' : 'ModbusManager Standard'),
+    (dl.match(/(\d+(?:\.\d+)+)\.exe$/) || [])[1] || '');
+  window.location.href = 'https://' + dl;
+});
+</script>
+<script src="/email-capture.js" defer></script>
+<script src="/count.js" defer></script>
+<script src="/open-in-app.js" defer></script>
+</body>
+</html>

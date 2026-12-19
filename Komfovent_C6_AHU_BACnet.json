@@ -1,0 +1,622 @@
+{
+  "version": 2,
+  "activePoll": 0,
+  "polls": [],
+  "tags": [
+    {
+      "name": "_bac_60_19_1",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 19,
+      "bacInstance": 1,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_5_32",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 5,
+      "bacInstance": 32,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_2_13",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 2,
+      "bacInstance": 13,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_2_11",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 2,
+      "bacInstance": 11,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_48_30",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 48,
+      "bacInstance": 30,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_2_20",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 2,
+      "bacInstance": 20,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_5_0",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 5,
+      "bacInstance": 0,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_2_17",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 2,
+      "bacInstance": 17,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_48_31",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 48,
+      "bacInstance": 31,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_2_18",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 2,
+      "bacInstance": 18,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_2_12",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 2,
+      "bacInstance": 12,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_48_45",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 48,
+      "bacInstance": 45,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_48_32",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 48,
+      "bacInstance": 32,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_48_42",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 48,
+      "bacInstance": 42,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_48_34",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 48,
+      "bacInstance": 34,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_48_44",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 48,
+      "bacInstance": 44,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_48_43",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 48,
+      "bacInstance": 43,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_2_1",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 2,
+      "bacInstance": 1,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_48_8",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 48,
+      "bacInstance": 8,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_60_48_28",
+      "type": "bacnet",
+      "bacDeviceId": 60,
+      "bacType": 48,
+      "bacInstance": 28,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    }
+  ],
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "AHU-1",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 12,
+          "w": 660,
+          "h": 36,
+          "text": "AHU-1  ·  Komfovent C6 controller, BACnet/IP device 60",
+          "fontSize": 22,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "multistate",
+          "x": 700,
+          "y": 12,
+          "w": 300,
+          "h": 44,
+          "label": "Current mode (MV 1)",
+          "states": "1=Stand by:#8892a4,2=Away:#5aa9ff,3=Normal:#3fd28a,4=Intensive:#f0c040,5=Boost:#f0883e,6=Kitchen:#f0c040,7=Fireplace:#f0c040,8=Override:#f0c040,9=Holiday:#5aa9ff,10=Auto:#3fd28a,11=Off:#8892a4",
+          "sourceType": "tag",
+          "tagName": "_bac_60_19_1"
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "multistate",
+          "x": 1020,
+          "y": 12,
+          "w": 250,
+          "h": 44,
+          "label": "Alarm (BV 32)",
+          "states": "0=No alarm:#3fd28a,1=ALARM:#f85149",
+          "sourceType": "tag",
+          "tagName": "_bac_60_5_32"
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "ahu",
+          "view": "values",
+          "x": 20,
+          "y": 70,
+          "w": 640,
+          "h": 300,
+          "label": "AHU-1",
+          "threshold": 1,
+          "colorOn": "#00d4aa",
+          "colorOff": "#5b6470",
+          "tUnit": "°C",
+          "airUnit": "m³/h",
+          "decimals": 1,
+          "c1Type": "reheat",
+          "faultText": "Alarm",
+          "items": [
+            {
+              "role": "fault",
+              "name": "INFO: alarm",
+              "sourceType": "tag",
+              "tagName": "_bac_60_5_32"
+            },
+            {
+              "role": "inT",
+              "name": "INFO: outdoor temperature",
+              "sourceType": "tag",
+              "tagName": "_bac_60_2_13"
+            },
+            {
+              "role": "supT",
+              "name": "INFO: supply temperature",
+              "sourceType": "tag",
+              "tagName": "_bac_60_2_11"
+            },
+            {
+              "role": "air",
+              "name": "INFO: current supply flow",
+              "sourceType": "tag",
+              "tagName": "_bac_60_48_30"
+            },
+            {
+              "role": "c1v",
+              "name": "INFO: electric heater",
+              "sourceType": "tag",
+              "tagName": "_bac_60_2_20"
+            }
+          ],
+          "sourceType": "tag",
+          "tagName": "_bac_60_5_0"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "fan",
+          "view": "values",
+          "x": 20,
+          "y": 386,
+          "w": 310,
+          "h": 192,
+          "label": "Supply air fan",
+          "threshold": 1,
+          "colorOn": "#00d4aa",
+          "colorOff": "#5b6470",
+          "pts": {
+            "airflow": {
+              "src": "tag",
+              "tagName": "_bac_60_48_30",
+              "unit": "m³/h",
+              "dec": 0
+            },
+            "speed": {
+              "src": "tag",
+              "tagName": "_bac_60_2_17",
+              "unit": "%",
+              "dec": 0
+            }
+          },
+          "sourceType": "tag",
+          "tagName": "_bac_60_5_0"
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "fan",
+          "view": "values",
+          "x": 350,
+          "y": 386,
+          "w": 310,
+          "h": 192,
+          "label": "Extract air fan",
+          "threshold": 1,
+          "colorOn": "#00d4aa",
+          "colorOff": "#5b6470",
+          "pts": {
+            "airflow": {
+              "src": "tag",
+              "tagName": "_bac_60_48_31",
+              "unit": "m³/h",
+              "dec": 0
+            },
+            "speed": {
+              "src": "tag",
+              "tagName": "_bac_60_2_18",
+              "unit": "%",
+              "dec": 0
+            }
+          },
+          "sourceType": "tag",
+          "tagName": "_bac_60_5_0"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "text",
+          "x": 20,
+          "y": 594,
+          "w": 150,
+          "h": 74,
+          "label": "Extract air",
+          "unit": "°C",
+          "decimals": 1,
+          "fontSize": 24,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_60_2_12"
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "text",
+          "x": 180,
+          "y": 594,
+          "w": 150,
+          "h": 74,
+          "label": "Recovery eff.",
+          "unit": "%",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#f0883e",
+          "sourceType": "tag",
+          "tagName": "_bac_60_48_45"
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "text",
+          "x": 340,
+          "y": 594,
+          "w": 150,
+          "h": 74,
+          "label": "Filters",
+          "unit": "%",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#f0c040",
+          "sourceType": "tag",
+          "tagName": "_bac_60_48_32"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "text",
+          "x": 500,
+          "y": 594,
+          "w": 160,
+          "h": 74,
+          "label": "Power",
+          "unit": "W",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_60_48_42"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "text",
+          "x": 20,
+          "y": 676,
+          "w": 200,
+          "h": 74,
+          "label": "Supply pressure",
+          "unit": "Pa",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_60_48_34"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "text",
+          "x": 240,
+          "y": 676,
+          "w": 200,
+          "h": 74,
+          "label": "Heat recovered",
+          "unit": "W",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#f0883e",
+          "sourceType": "tag",
+          "tagName": "_bac_60_48_44"
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "text",
+          "x": 460,
+          "y": 676,
+          "w": 200,
+          "h": 74,
+          "label": "Heater power",
+          "unit": "W",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#f0883e",
+          "sourceType": "tag",
+          "tagName": "_bac_60_48_43"
+        },
+        {
+          "id": 14,
+          "value": 0,
+          "type": "statictext",
+          "x": 700,
+          "y": 76,
+          "w": 570,
+          "h": 28,
+          "text": "BMS commands (poll 1 s or slower: no COV)",
+          "fontSize": 15,
+          "bold": true,
+          "color": "#9fb3cc"
+        },
+        {
+          "id": 15,
+          "value": 0,
+          "type": "toggle",
+          "x": 700,
+          "y": 112,
+          "w": 250,
+          "h": 64,
+          "label": "Unit ON/OFF (BV 0)",
+          "colorOn": "#3fd28a",
+          "colorOff": "#1e2530",
+          "sourceType": "tag",
+          "tagName": "_bac_60_5_0"
+        },
+        {
+          "id": 16,
+          "value": 0,
+          "type": "enumwrite",
+          "x": 970,
+          "y": 112,
+          "w": 300,
+          "h": 64,
+          "label": "Mode, 2-5 only (MV 1)",
+          "options": "2=Away,3=Normal,4=Intensive,5=Boost",
+          "sourceType": "tag",
+          "tagName": "_bac_60_19_1"
+        },
+        {
+          "id": 17,
+          "value": 0,
+          "type": "setpoint",
+          "x": 700,
+          "y": 190,
+          "w": 280,
+          "h": 70,
+          "label": "NORMAL setpoint (AV 1)",
+          "unit": "°C",
+          "spMin": 5,
+          "spMax": 40,
+          "spStep": 0.5,
+          "sourceType": "tag",
+          "tagName": "_bac_60_2_1"
+        },
+        {
+          "id": 18,
+          "value": 0,
+          "type": "setpoint",
+          "x": 990,
+          "y": 190,
+          "w": 280,
+          "h": 70,
+          "label": "NORMAL supply flow (PIV 8)",
+          "unit": "m³/h",
+          "spMin": 600,
+          "spMax": 3000,
+          "spStep": 50,
+          "sourceType": "tag",
+          "tagName": "_bac_60_48_8"
+        },
+        {
+          "id": 19,
+          "value": 0,
+          "type": "button",
+          "x": 700,
+          "y": 276,
+          "w": 280,
+          "h": 56,
+          "label": "Reset alarms (39366)",
+          "btnMode": "fixed",
+          "writeVal": 39366,
+          "btnAsk": true,
+          "color": "#f85149",
+          "colorOn": "#f85149",
+          "colorOff": "#3a4a5c",
+          "sourceType": "tag",
+          "tagName": "_bac_60_48_28"
+        },
+        {
+          "id": 20,
+          "value": 0,
+          "type": "text",
+          "x": 990,
+          "y": 272,
+          "w": 280,
+          "h": 74,
+          "label": "Active alarms (PIV 28)",
+          "unit": "",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#f85149",
+          "sourceType": "tag",
+          "tagName": "_bac_60_48_28"
+        },
+        {
+          "id": 21,
+          "value": 0,
+          "type": "multitend",
+          "x": 700,
+          "y": 360,
+          "w": 570,
+          "h": 390,
+          "label": "Supply and extract air (°C)",
+          "maxPoints": 1200,
+          "decimals": 1,
+          "items": [
+            {
+              "name": "Supply",
+              "color": "#f0883e",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_60_2_11"
+            },
+            {
+              "name": "NORMAL setpoint",
+              "color": "#9fb3cc",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_60_2_1"
+            },
+            {
+              "name": "Extract",
+              "color": "#3fd28a",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_60_2_12"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dashTheme": "modern",
+  "dashFx": true
+}

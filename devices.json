@@ -1,6 +1,6 @@
 {
  "about": "The device library ModbusManager and BACManager read (Device library, Open in app). One entry per ready workspace on this site.",
- "updated": "2026-12-14",
+ "updated": "2026-12-19",
  "devices": [
   {
    "id": "daikin-itm",
@@ -280,6 +280,15 @@
    "desc": "VRF indoor units, one device each on network 9: on/off, mode, fan, set temperature, room temp, limits, error code, filter; instance = point number",
    "ws": "Samsung_DMS_2_5_BACnet.json",
    "page": "samsung-dms-bacnet.html"
+  },
+  {
+   "id": "komfovent-c6",
+   "name": "Komfovent C6 / C6M air handling unit",
+   "cat": "hvac",
+   "proto": "BACnet",
+   "desc": "AHU: supply/extract flow (Positive Integer Values), temperatures, fans, heater, mode 2-5, NORMAL setpoint and flow, alarm reset 39366",
+   "ws": "Komfovent_C6_AHU_BACnet.json",
+   "page": "komfovent-c6-bacnet.html"
   }
  ]
 }
