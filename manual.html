@@ -434,7 +434,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <a href="/BACManager_UserManual.pdf" class="btn-primary">Download PDF manual</a>
     <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.16/BACManager.Setup.1.4.16.exe" class="btn-ghost" onclick="trackDownload()">Download free trial</a>
   </div>
-  <p class="hero-note">Free 14-day trial &bull; BACManager &#36;149 one-time &bull; Runtime &#36;39 per machine &bull; Windows 10 / 11</p>
+  <p class="hero-note">Free 14-day trial &bull; BACManager &#36;149 one-time &bull; Runtime &#36;59 per machine &bull; Windows 10 / 11</p>
 </header>
 
 <div class="doc-wrap">
@@ -475,7 +475,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 <p>BACManager is a Windows tool for buildings where BACnet and Modbus meet. It discovers BACnet/IP and MS/TP devices, browses and writes their objects with the priority array, edits Schedule and Calendar objects, subscribes to COV and exports EDE &mdash; and in the same window reads Modbus RTU and TCP meters and drives. Dashboards, a Historian, alarms, tags with Structured Text and a BACnet&ndash;Modbus gateway are included. Everything runs locally.</p>
 <table class="doc-table"><thead><tr><th style="width:170px">Licence</th><th>What it includes</th></tr></thead><tbody>
 <tr><td><b>BACManager</b> &mdash; &#36;149</td><td>Everything in this manual: BACnet explorer and editors, BACnet simulator, Modbus tools, dashboard editor, Historian, alarms, gateway, Siemens S7, Runtime package export.</td></tr>
-<tr><td><b>Runtime</b> &mdash; &#36;39 / machine</td><td>Runs a dashboard package full screen on a panel PC with live BACnet and Modbus, alarms and trends; no editor, scanner, schedule editor, gateway or simulator. See <a class="inline-link" href="#runtime">Runtime edition</a>.</td></tr>
+<tr><td><b>Runtime</b> &mdash; &#36;59 / machine</td><td>Runs a dashboard package full screen on a panel PC with live BACnet and Modbus, alarms and trends; no editor, scanner, schedule editor, gateway or simulator. See <a class="inline-link" href="#runtime">Runtime edition</a>.</td></tr>
 </tbody></table>
 <!-- system-requirements (add-system-requirements.js) -->
 <h3 id="system-requirements">System requirements</h3>
@@ -754,7 +754,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 <li>The kiosk opens BACnet with this PC&rsquo;s saved settings, sends Who-Is every 30 s until each device its tags use has answered, and polls them; Modbus and S7 connect too.</li>
 <li><b>Service</b>: <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">F12</span> or hold the top-right corner 5 s, then the PIN (five wrong PINs lock for a minute). The menu sets the <b>BACnet network</b> (BACnet/IP interface, port, Who-Is target, or MS/TP port, baud, MAC), the Modbus connection, S7 PLCs, installs another package, the licence, <i>Open the editor</i> (BACManager licence or trial only), <i>Make this an ordinary PC</i> and <i>Close the application</i>.</li>
 </ol>
-<p>A <b>Runtime key</b> (<code>BACR-</code>, &#36;39 per machine) runs packages without limit; ordered by e-mail to license@bacmanager.com with the Machine IDs. Without a key the PC runs on the 14-day trial, then 2 hours at a time before polling stops. Details: <a class="inline-link" href="/bacnet-hmi-runtime.html">BACnet HMI Runtime</a>.</p>
+<p>A <b>Runtime key</b> (<code>BACR-</code>, &#36;59 per machine) runs packages without limit; ordered by e-mail to license@bacmanager.com with the Machine IDs. Without a key the PC runs on the 14-day trial, then 2 hours at a time before polling stops. Details: <a class="inline-link" href="/bacnet-hmi-runtime.html">BACnet HMI Runtime</a>.</p>
 </section>
 
 <section id="workspaces" class="doc-section">
@@ -810,7 +810,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Which priority does BACManager write with?<span class="icon">+</span></div><div class="faq-a">The one you choose in Write priority. Tags, dashboard elements and gateway rows default to 8, Manual Operator. An empty value relinquishes the slot.</div></div>
 <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can a BMS read Modbus devices through BACManager?<span class="icon">+</span></div><div class="faq-a">Yes. The gateway exposes mapping rows as objects of its own BACnet/IP device, which a BMS discovers with Who-Is, reads, subscribes to and writes.</div></div>
 <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can I try it without a controller?<span class="icon">+</span></div><div class="faq-a">Yes. The built-in simulator runs a BACnet device with analog, binary, multi-state and Loop objects, plus demo Schedule and Calendar objects, on the same PC.</div></div>
-<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is it a subscription?<span class="icon">+</span></div><div class="faq-a">No. BACManager is $149 one-time per machine, with a 14-day free trial. Runtime is $39 per machine.</div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is it a subscription?<span class="icon">+</span></div><div class="faq-a">No. BACManager is $149 one-time per machine, with a 14-day free trial. Runtime is $59 per machine.</div></div>
 </div>
 </section>
 </main>
