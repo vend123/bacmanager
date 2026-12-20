@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BACnet Device Guides: Points Lists &amp; Setup for 30 Devices</title>
+<title>BACnet Device Guides: Points Lists &amp; Setup for 31 Devices</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -13,7 +13,7 @@
 <meta name="author" content="BACManager">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bacmanager.com/bacnet-devices.html">
-<meta property="og:title" content="BACnet Device Guides: Points Lists &amp; Setup for 30 Devices">
+<meta property="og:title" content="BACnet Device Guides: Points Lists &amp; Setup for 31 Devices">
 <meta property="og:site_name" content="BACManager">
 <meta property="og:description" content="Guides to bringing real equipment onto a BMS over BACnet: Daikin, Trane, AAON, Lennox, Lochinvar, Mitsubishi, ABB, Schneider, Grundfos, Wilo, Belimo and a BACnet router. Factory settings, points lists, the rule that bites and a free BACManager workspace for each.">
 <meta property="og:url" content="https://bacmanager.com/bacnet-devices.html">
@@ -22,7 +22,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BACnet Device Guides: Points Lists &amp; Setup for 30 Devices">
+<meta name="twitter:title" content="BACnet Device Guides: Points Lists &amp; Setup for 31 Devices">
 <meta name="twitter:description" content="Guides to bringing real equipment onto a BMS over BACnet: Daikin, Trane, AAON, Lennox, Lochinvar, Mitsubishi, ABB, Schneider, Grundfos, Wilo, Belimo and a BACnet router. Factory settings, points lists, the rule that bites and a free BACManager workspace for each.">
 <meta name="twitter:image" content="https://bacmanager.com/og-bacnet-devices.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -38,8 +38,8 @@
     "description": "Guides to bringing real equipment onto a BMS over BACnet: Daikin, Trane, AAON, Lennox, Lochinvar, Mitsubishi, ABB, Schneider, Grundfos, Wilo, Belimo and a BACnet router. Factory settings, points lists, the rule that bites and a free BACManager workspace for each.",
     "url": "https://bacmanager.com/bacnet-devices.html",
     "image": "https://bacmanager.com/og-bacnet-devices.png",
-    "datePublished": "2026-12-19",
-    "dateModified": "2026-12-19",
+    "datePublished": "2026-12-20",
+    "dateModified": "2026-12-20",
     "author": {
       "@type": "Organization",
       "name": "BACManager",
@@ -334,6 +334,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <div class="nd-sec"><div class="nd-head">VAV and room controllers</div>
               <a href="/kmc-conquest-vav-bacnet.html">KMC Conquest VAV</a>
               <a href="/schneider-se8000-bacnet.html">Schneider SE8300 room controller</a>
+              <a href="/honeywell-tb3026b-bacnet.html">Honeywell TB3026B thermostat</a>
             </div>
             <div class="nd-sec"><div class="nd-head">Data centre cooling</div>
               <a href="/liebert-icom-bacnet.html">Vertiv Liebert iCOM</a>
@@ -426,7 +427,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.16/BACManager.Setup.1.4.16.exe" class="btn-primary" onclick="trackDownload()">Download free trial</a>
     <a href="#devices" class="btn-ghost">Pick a device</a>
   </div>
-  <p class="hero-note">30 devices &middot; made from the makers' own manuals, PICS and EDE lists</p>
+  <p class="hero-note">31 devices &middot; made from the makers' own manuals, PICS and EDE lists</p>
 </section>
 
 <div class="divider-line"></div>
@@ -464,6 +465,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <div class="feat-grid">
     <div class="feat"><h3><a href="/kmc-conquest-vav-bacnet.html" style="color:inherit">KMC Conquest VAV</a></h3><p>KMC Conquest BAC-9001A VAV on BACnet: NetSensor COMM menu, default IP, °F/cfm object list, why to write AV5/AV6 not AV3/AV4. Free workspace.</p><p style="margin-top:0.6rem"><a href="/kmc-conquest-vav-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
     <div class="feat"><h3><a href="/schneider-se8000-bacnet.html" style="color:inherit">Schneider SE8300 room controller</a></h3><p>SE8300 room controller on BACnet MS/TP: COM address 254 = off, instance 83000 + MAC, auto-baud, write Relinquish_Default not PV. Free workspace.</p><p style="margin-top:0.6rem"><a href="/schneider-se8000-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
+    <div class="feat"><h3><a href="/honeywell-tb3026b-bacnet.html" style="color:inherit">Honeywell TB3026B thermostat</a></h3><p>Honeywell TB3026B BACnet thermostat (MS/TP): factory MAC 0 / device 9999, Object_List entry by entry, outputs off until BV-2, BV-40 at priority 12-16.</p><p style="margin-top:0.6rem"><a href="/honeywell-tb3026b-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
   </div>
 </section>
 

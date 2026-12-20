@@ -1,6 +1,6 @@
 {
  "about": "The device library ModbusManager and BACManager read (Device library, Open in app). One entry per ready workspace on this site.",
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "devices": [
   {
    "id": "daikin-itm",
@@ -289,6 +289,15 @@
    "desc": "AHU: supply/extract flow (Positive Integer Values), temperatures, fans, heater, mode 2-5, NORMAL setpoint and flow, alarm reset 39366",
    "ws": "Komfovent_C6_AHU_BACnet.json",
    "page": "komfovent-c6-bacnet.html"
+  },
+  {
+   "id": "honeywell-tb3026b",
+   "name": "Honeywell TB3026B BACnet FF thermostats (3, MS/TP)",
+   "cat": "hvac",
+   "proto": "BACnet",
+   "desc": "4-pipe fan coil (application 6): room temperature, setpoint AV-90, occupancy BV-40 at priority 12, signals, current setpoints, supply air; a factory unit (MAC 0, device 9999) with outputs off",
+   "ws": "Honeywell_TB3026B_BACnet.json",
+   "page": "honeywell-tb3026b-bacnet.html"
   }
  ]
 }
