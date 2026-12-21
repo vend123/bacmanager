@@ -32,6 +32,7 @@ BACManager is a native Windows desktop application from E-Netter OÜ (Estonia), 
 - [Alarms](https://bacmanager.com/bacnet-alarms.html): event notifications, GetEventInformation, AcknowledgeAlarm
 - [Traffic analyzer](https://bacmanager.com/bacnet-traffic-analyzer.html): decoded requests, answer times, Error / Reject / Abort, MS/TP frames, .pcap
 - [COV subscriptions](https://bacmanager.com/bacnet-cov-subscription.html): SubscribeCOV per object, auto-renew, restored after a restart, COV vs polling, COV_Increment
+- [EDE export](https://bacmanager.com/bacnet-ede-export.html): a device's object list as an EDE 2.3 file (B.I.G.-EU layout) in one click, columns filled, EDE vs CSV, tips for large and MS/TP devices
 - [BACnet / Modbus / MQTT gateway](https://bacmanager.com/bacnet-modbus-gateway.html): Modbus meters as a BACnet device, BACnet points as a Modbus map
 - [BACnet to MQTT and Home Assistant](https://bacmanager.com/bacnet-to-mqtt-home-assistant.html): one retained topic per point, discovery, writes at a set priority
 - [BACnet HMI dashboard](https://bacmanager.com/bacnet-hmi-dashboard.html): build HMI pages on live BACnet and Modbus data - AHU, chiller, VRF, 3-phase meter, PID, annunciator, device table
