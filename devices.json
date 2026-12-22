@@ -1,6 +1,6 @@
 {
  "about": "The device library ModbusManager and BACManager read (Device library, Open in app). One entry per ready workspace on this site.",
- "updated": "2026-12-20",
+ "updated": "2026-12-22",
  "devices": [
   {
    "id": "daikin-itm",
@@ -298,6 +298,15 @@
    "desc": "4-pipe fan coil (application 6): room temperature, setpoint AV-90, occupancy BV-40 at priority 12, signals, current setpoints, supply air; a factory unit (MAC 0, device 9999) with outputs off",
    "ws": "Honeywell_TB3026B_BACnet.json",
    "page": "honeywell-tb3026b-bacnet.html"
+  },
+  {
+   "id": "onicon-system-10",
+   "name": "ONICON System-10 BTU meter",
+   "cat": "meters",
+   "proto": "BACnet",
+   "desc": "BTU meter (MS/TP or IP): energy rate, flow, supply/return temperature, energy and volume totals with resets BV 11/12 at priority 8, operating mode",
+   "ws": "ONICON_System-10_BTU_Meter_BACnet.json",
+   "page": "onicon-system-10-bacnet.html"
   }
  ]
 }

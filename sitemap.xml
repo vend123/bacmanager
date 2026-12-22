@@ -116,9 +116,15 @@
   </url>
   <url>
     <loc>https://bacmanager.com/bacnet-devices.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bacmanager.com/onicon-system-10-bacnet.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bacmanager.com/honeywell-tb3026b-bacnet.html</loc>
