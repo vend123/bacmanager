@@ -314,7 +314,9 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
         <a href="/bacnet-traffic-analyzer.html"><span class="ni">&#128246;&#65039;</span>Traffic Analyzer</a>
         <a href="/bacnet-cov-subscription.html"><span class="ni">&#128225;&#65039;</span>COV Subscriptions</a>
         <a href="/bacnet-ede-export.html"><span class="ni">&#128196;&#65039;</span>EDE Export</a>
+        <a href="/bacnet-property-browser.html"><span class="ni">&#128270;&#65039;</span>Property Browser</a>
         <a href="/bacnet-sc-secure-connect.html"><span class="ni">&#128272;&#65039;</span>BACnet/SC Secure Connect</a>
+        <a href="/bacnet-simulator.html"><span class="ni">&#129514;&#65039;</span>BACnet Simulator</a>
         <a href="/bacnet-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>BACnet HMI Dashboard</a>
         <a href="/bacnet-hmi-runtime.html"><span class="ni">&#128421;&#65039;</span>BACnet HMI Runtime (OEM)</a>
         <a href="/#features"><span class="ni">&#128203;&#65039;</span>All features</a>
@@ -539,7 +541,7 @@ document.addEventListener('keydown', function(e){
     <div class="feat">
       <div class="feat-icon">&#128193;</div>
       <h3>Property browser</h3>
-      <p>Browse the full object list of any device. Read and write any property, see the raw decoded values, and inspect priority arrays &mdash; not just present-value.</p>
+      <p>Every property of an object in one click, in words: priority array, reliability, status flags, COV increment, limits, a Loop&rsquo;s P-I-D and what the device supports. Write with the right data type and see what the device kept. <a href="/bacnet-property-browser.html" style="color:var(--amber-ink)">Property guide &rarr;</a></p>
     </div>
     <div class="feat">
       <div class="feat-icon">&#128197;</div>
@@ -549,12 +551,12 @@ document.addEventListener('keydown', function(e){
     <div class="feat">
       <div class="feat-icon">&#128228;</div>
       <h3>EDE &amp; CSV export</h3>
-      <p>Export a device object list as BACnet EDE 2.3 &mdash; importable by other BACnet tools and BMS engineering software &mdash; or as plain CSV for documentation.</p>
+      <p>A controller&rsquo;s object list as an EDE 2.3 file in one click: names, types, instances, descriptions, units, limits and state texts read from the live device &mdash; for the integrator, the handover or a before-and-after comparison. <a href="/bacnet-ede-export.html" style="color:var(--amber-ink)">EDE guide &rarr;</a></p>
     </div>
     <div class="feat">
       <div class="feat-icon">&#9889;</div>
       <h3>COV subscriptions</h3>
-      <p>Subscribe to Change-of-Value notifications and watch values update live, without polling &mdash; exactly as a real BMS would receive them.</p>
+      <p>One click on an object and the controller sends its value when it changes &mdash; no polling. Subscriptions renew themselves and come back after a restart; tags, History, alarms and the dashboard follow at once. <a href="/bacnet-cov-subscription.html" style="color:var(--amber-ink)">COV guide &rarr;</a></p>
     </div>
     <div class="feat">
       <div class="feat-icon">&#128290;</div>
@@ -587,14 +589,9 @@ document.addEventListener('keydown', function(e){
       <p>Every request and answer decoded, with its time; Error, Reject and Abort reasons by name; slow devices; every frame and token pass on an MS/TP bus. CSV or .pcap for Wireshark. <a href="/bacnet-traffic-analyzer.html" style="color:var(--amber-ink)">Traffic guide &rarr;</a></p>
     </div>
     <div class="feat">
-      <div class="feat-icon">&#128225;</div>
-      <h3>COV subscriptions</h3>
-      <p>One click on an object and the controller sends its value when it changes &mdash; no polling. Subscriptions renew themselves and come back after a restart; tags, History, alarms and the dashboard follow at once. <a href="/bacnet-cov-subscription.html" style="color:var(--amber-ink)">COV guide &rarr;</a></p>
-    </div>
-    <div class="feat">
-      <div class="feat-icon">&#128196;</div>
-      <h3>EDE export</h3>
-      <p>A controller&rsquo;s object list as an EDE 2.3 file in one click: names, types, instances, descriptions, units and limits read from the live device &mdash; for the integrator, the handover or a before-and-after comparison. <a href="/bacnet-ede-export.html" style="color:var(--amber-ink)">EDE guide &rarr;</a></p>
+      <div class="feat-icon">&#129514;</div>
+      <h3>BACnet simulator</h3>
+      <p>A BACnet/IP device on this PC or your local network: your own objects or a controller&rsquo;s EDE file, moving values, a real priority array, COV, a Schedule, Calendar and Trend Log &mdash; test the BMS before the controller arrives. <a href="/bacnet-simulator.html" style="color:var(--amber-ink)">Simulator guide &rarr;</a></p>
     </div>
     <div class="feat">
       <div class="feat-icon">&#128218;</div>
@@ -714,16 +711,40 @@ document.addEventListener('keydown', function(e){
   <h3 style="font-family:'Saira Condensed',sans-serif;font-size:1.35rem;margin:1.8rem 0 0;color:var(--ink)">BACManager features</h3>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.3rem;margin-top:1.6rem">
 
-    <a href="https://youtu.be/GjtKhG4yYSI" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
+    <a href="https://youtu.be/sJ1Y9znn5Ts" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
       <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/GjtKhG4yYSI/hqdefault.jpg" alt="BACnet EDE export in BACManager: the simulated air handler AHU-1 is discovered, the EDE button exports its 16 objects, the real AHU-1_EDE.csv is shown with its header block, the five mandatory columns, settable and unit codes, then the plain CSV export and the Gap setting for a slow device" style="width:100%;height:100%;object-fit:cover;display:block">
+        <img src="https://i.ytimg.com/vi/sJ1Y9znn5Ts/hqdefault.jpg" alt="BACnet simulator in BACManager: the demo device 1234 started on this PC and discovered, an air handler imported from an EDE file, its heating valve on a sine wave, the device moved to the local network, and a write at priority 8 that wins over the wave" style="width:100%;height:100%;object-fit:cover;display:block">
         <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
           <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
             <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
           </div>
         </div>
       </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACnet EDE export: a device&#39;s object list to an EDE 2.3 file in one click</div>
+      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACnet simulator for Windows: a BACnet/IP device from an EDE file, on this PC or your network</div>
+    </a>
+
+    <a href="https://youtu.be/5ClMw4Q4ovk" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
+      <div style="position:relative;aspect-ratio:16/9;background:#000">
+        <img src="https://i.ytimg.com/vi/5ClMw4Q4ovk/hqdefault.jpg" alt="BACnet property browser in BACManager: the heating valve of AHU-1 held at priority 8 and released, the CO2 sensor COV increment changed from 200 to 25, the device object with its supported services by name, and a Loop with its P-I-D constants" style="width:100%;height:100%;object-fit:cover;display:block">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
+            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACnet property browser: read and write any property, priority array, COV increment, device services</div>
+    </a>
+
+    <a href="https://youtu.be/mRrqw2WocBI" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
+      <div style="position:relative;aspect-ratio:16/9;background:#000">
+        <img src="https://i.ytimg.com/vi/mRrqw2WocBI/hqdefault.jpg" alt="BACnet EDE export in BACManager: the simulated air handler AHU-1 is discovered, the EDE button exports its 16 objects, the real AHU-1_2101_EDE.csv is shown with its header block, mandatory columns, settable, unit codes and state text references, then the state-text file, the plain CSV and the Gap setting for a slow device" style="width:100%;height:100%;object-fit:cover;display:block">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
+            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACnet EDE export: a device&#39;s object list and state texts to EDE 2.3 files in one click</div>
     </a>
 
     <a href="https://youtu.be/HErlgmnD0es" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">

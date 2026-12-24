@@ -39,7 +39,7 @@
     "url": "https://bacmanager.com/bacnet-cov-subscription.html",
     "image": "https://bacmanager.com/og-bacnet-cov-subscription.png",
     "datePublished": "2026-12-21",
-    "dateModified": "2026-12-21",
+    "dateModified": "2026-12-24",
     "author": {
       "@type": "Organization",
       "name": "BACManager",
@@ -84,7 +84,7 @@
         "name": "What lifetime does BACManager use?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "300 seconds, renewed automatically at 75&nbsp;% (every 225 seconds). Subscriptions are saved: when BACManager is opened again and the device answers Discover, they are restored. After a controller restart, the next renewal subscribes again."
+          "text": "300 seconds, renewed automatically at 75&nbsp;% (every 225 seconds). Subscriptions are saved: when BACManager is opened again and the device answers Discover, they are restored. After a controller restart, BACManager subscribes again when the controller announces itself with I-Am, or at the next renewal."
         }
       },
       {
@@ -339,7 +339,9 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
         <a href="/bacnet-traffic-analyzer.html"><span class="ni">&#128246;&#65039;</span>Traffic Analyzer</a>
         <a href="/bacnet-cov-subscription.html" aria-current="page"><span class="ni">&#128225;&#65039;</span>COV Subscriptions</a>
         <a href="/bacnet-ede-export.html"><span class="ni">&#128196;&#65039;</span>EDE Export</a>
+        <a href="/bacnet-property-browser.html"><span class="ni">&#128270;&#65039;</span>Property Browser</a>
         <a href="/bacnet-sc-secure-connect.html"><span class="ni">&#128272;&#65039;</span>BACnet/SC Secure Connect</a>
+        <a href="/bacnet-simulator.html"><span class="ni">&#129514;&#65039;</span>BACnet Simulator</a>
         <a href="/bacnet-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>BACnet HMI Dashboard</a>
         <a href="/bacnet-hmi-runtime.html"><span class="ni">&#128421;&#65039;</span>BACnet HMI Runtime (OEM)</a>
         <a href="/#features"><span class="ni">&#128203;&#65039;</span>All features</a>
@@ -514,7 +516,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <div class="feat-grid">
     <div class="feat"><div class="feat-icon">&#128207;</div><h3>COV_Increment is too large</h3><p>An analog object sends a notification only when its value has moved by COV_Increment (property 22) since the last one. A room temperature with an increment of 1.0 &deg;C looks frozen. Open the object&rsquo;s properties in BACManager, read <strong>cov-increment</strong>, and write a smaller REAL value if the device allows it. Binary and multi-state objects notify on every change of state.</p></div>
     <div class="feat"><div class="feat-icon">&#9203;</div><h3>The lifetime ran out</h3><p>A subscription with a lifetime ends when the time is up, and the device stops sending. Clients that never renew lose their values after a few minutes. BACManager renews at 75&nbsp;% of the 300 s lifetime, so you do not have to.</p></div>
-    <div class="feat"><div class="feat-icon">&#128260;</div><h3>The controller restarted</h3><p>Most controllers keep subscriptions in RAM: after a power cycle or a firmware download the list is empty. BACManager&rsquo;s next renewal &mdash; at most 225 seconds later &mdash; subscribes again, and the values come back. Until then the rows keep the last value; poll a point that must never wait that long.</p></div>
+    <div class="feat"><div class="feat-icon">&#128260;</div><h3>The controller restarted</h3><p>Most controllers keep subscriptions in RAM: after a power cycle or a firmware download the list is empty. Most send an I-Am when they start, and BACManager subscribes again as soon as it hears that. If a controller stays silent, the next renewal, at most 225 seconds later, does the same. Until then the rows keep the last value.</p></div>
     <div class="feat"><div class="feat-icon">&#128679;</div><h3>NAT, firewall or the wrong port</h3><p>The device sends the notification to the address and UDP port the subscription came from. Behind NAT, through a VPN that changes addresses, or with a firewall that blocks incoming UDP, the subscription is accepted but nothing arrives. Polling works in the same place, because every reply comes back to a request the firewall already saw.</p></div>
     <div class="feat"><div class="feat-icon">&#128203;</div><h3>Too many subscriptions</h3><p>Controllers keep a small table of subscriptions, often a few dozen. When it is full the next SubscribeCOV is rejected, or an older one from another client is dropped. Subscribe the points that need speed, and poll the rest.</p></div>
     <div class="feat"><div class="feat-icon">&#128225;</div><h3>A lost notification</h3><p>BACManager asks for unconfirmed notifications: the device sends each change once, without waiting for a reply. On a busy or lossy network one can be lost, and the value stays wrong until the next change. For a value that must never be wrong, poll it as well, slowly.</p></div>
@@ -554,7 +556,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <h2 class="sec-title">BACManager as the device a BMS subscribes to</h2>
   <div class="feat-grid">
     <div class="feat"><div class="feat-icon">&#128256;</div><h3>Gateway BACnet server</h3><p>When the gateway publishes Modbus, S7 or tag values as BACnet objects, a BMS can subscribe to them. BACManager accepts SubscribeCOV and sends a notification on every change of the value, including a change from a BMS write.</p></div>
-    <div class="feat"><div class="feat-icon">&#129514;</div><h3>Simulator</h3><p>The BACnet device on the <strong>Slave sim</strong> tab answers SubscribeCOV too, with a notification on every change of the present value. You can test a BMS&rsquo;s COV handling, and its renewal after a restart, before the real controller is on site.</p></div>
+    <div class="feat"><div class="feat-icon">&#129514;</div><h3>Simulator</h3><p>The <a href="/bacnet-simulator.html">BACnet simulator</a> on the <strong>Slave sim</strong> tab answers SubscribeCOV too, with a notification on every change of the present value. You can test a BMS&rsquo;s COV handling, and its renewal after a restart, before the real controller is on site.</p></div>
   </div>
 </section>
 
@@ -578,7 +580,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">What lifetime does BACManager use?<span class="icon">+</span></div>
-      <div class="faq-a">300 seconds, renewed automatically at 75&nbsp;% (every 225 seconds). Subscriptions are saved: when BACManager is opened again and the device answers Discover, they are restored. After a controller restart, the next renewal subscribes again.</div>
+      <div class="faq-a">300 seconds, renewed automatically at 75&nbsp;% (every 225 seconds). Subscriptions are saved: when BACManager is opened again and the device answers Discover, they are restored. After a controller restart, BACManager subscribes again when the controller announces itself with I-Am, or at the next renewal.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">Confirmed or unconfirmed notifications?<span class="icon">+</span></div>
