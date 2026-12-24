@@ -93,7 +93,7 @@
         "name": "What happens without a licence?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For the first 14 days the PC runs on the trial. After that the package runs for 2 hours at a time, then stops polling — BACnet and Modbus — and shows the Machine ID with an Activate button; a restart gives another 2 hours."
+          "text": "For the first 14 days the PC runs on the trial. After that the package runs for 2 hours a day, then stops polling — BACnet and Modbus — and shows the Machine ID with an Activate button; it runs again the next day."
         }
       },
       {
@@ -460,7 +460,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <p class="hero-desc">Design the operator dashboard once in BACManager, export it as a runtime package and install it on the panel PC of each air handler, chiller or plant room you deliver. It starts straight into the dashboard &mdash; full screen, no editor, no menus &mdash; opens BACnet by itself and finds its own devices. <strong>$59 per machine</strong>, one-time.</p>
   <div class="hero-ctas">
     <a href="#order" class="btn-primary" onclick="gtag('event', 'runtime_order_click', {'event_category': 'Runtime', 'event_label': 'BAC-Runtime-Hero'})">Order Runtime licences</a>
-    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.16/BACManager.Setup.1.4.16.exe" class="btn-ghost" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'BACManager-Runtime-Hero', 'value': 1})">Build a package &mdash; free trial</a>
+    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.17/BACManager.Setup.1.4.17.exe" class="btn-ghost" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'BACManager-Runtime-Hero', 'value': 1})">Build a package &mdash; free trial</a>
   </div>
   <p class="hero-note">Windows 10/11 &middot; same installer as BACManager &middot; BACnet/IP and MS/TP, and Modbus too</p>
 </section>
@@ -488,7 +488,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
       <tr><td>1 &middot; Design</td><td class="hl">Build the dashboard against the real controller or BACManager&rsquo;s own BACnet simulator. A BACManager licence or the free trial will do.</td></tr>
       <tr><td>2 &middot; Export</td><td class="hl">On the dashboard toolbar press 📦, name the unit, set a 4&ndash;8 digit service PIN, choose whether it starts with Windows, whether it fits the screen and whether it runs full screen or in an ordinary window. You get one <code>.mmrt</code> file.</td></tr>
       <tr><td>3 &middot; Install</td><td class="hl">Install BACManager on the panel PC, open 📦 and choose the package. The PC restarts into the kiosk, opens BACnet and starts polling.</td></tr>
-      <tr><td>4 &middot; Activate</td><td class="hl">Each PC shows its Machine ID. Send us the IDs, and every unit gets its own Runtime key. Until then it runs on the 14-day trial, and after that in 2-hour demo sessions.</td></tr>
+      <tr><td>4 &middot; Activate</td><td class="hl">Each PC shows its Machine ID. Send us the IDs, and every unit gets its own Runtime key. Until then it runs on the 14-day trial, and after that as a demo, 2 hours a day.</td></tr>
     </tbody>
   </table>
   <style>#bac-rt-steps td,#bac-rt-run td,#bac-rt-svc td,#bac-rt-cmp td,#bac-rt-cmp th{white-space:normal}#bac-rt-steps td:first-child,#bac-rt-run td:first-child,#bac-rt-svc td:first-child{min-width:8rem}</style>
@@ -606,7 +606,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">What happens without a licence?<span class="icon">+</span></div>
-      <div class="faq-a">For the first 14 days the PC runs on the trial. After that the package runs for 2 hours at a time, then stops polling &mdash; BACnet and Modbus &mdash; and shows the Machine ID with an Activate button; a restart gives another 2 hours.</div>
+      <div class="faq-a">For the first 14 days the PC runs on the trial. After that the package runs for 2 hours a day, then stops polling &mdash; BACnet and Modbus &mdash; and shows the Machine ID with an Activate button; it runs again the next day.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">How do I get out of the kiosk?<span class="icon">+</span></div>
@@ -635,7 +635,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <h2>Build your unit&rsquo;s panel, then ship it</h2>
   <p>Design and test with the free 14-day BACManager trial and its BACnet simulator. Order Runtime keys when your units are ready.</p>
   <div class="ctas">
-    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.16/BACManager.Setup.1.4.16.exe" class="btn-cta-yellow" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'BACManager-Runtime-CTA', 'value': 1})">Download the trial</a>
+    <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.17/BACManager.Setup.1.4.17.exe" class="btn-cta-yellow" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'BACManager-Runtime-CTA', 'value': 1})">Download the trial</a>
     <a href="#order" class="btn-cta-outline">Order Runtime</a>
   </div>
 </div>
