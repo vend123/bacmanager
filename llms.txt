@@ -7,7 +7,7 @@ BACManager is a native Windows desktop application from E-Netter OÜ (Estonia), 
 ## Licence and editions
 
 - BACManager, $149 one-time: perpetual, one machine, 12 months of free updates. Everything below is included.
-- Runtime, $59 per machine: a dashboard designed in BACManager, run full screen on OEM equipment (kiosk mode, opens BACnet by itself).
+- Runtime, $59 per machine (Runtime+, $79: also history, alarm list, CSV report and remote view at the machine): a dashboard designed in BACManager, run full screen on OEM equipment (kiosk mode, opens BACnet by itself).
 - Trial: 14 days, every feature, no account.
 - Languages: English, German, Spanish, French, Portuguese, Ukrainian, Chinese, Polish, Estonian.
 - Platform: Windows 10/11, 64-bit.

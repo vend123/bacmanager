@@ -133,7 +133,7 @@
         "name": "How is Runtime licensed and bought?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "$59 one-time per machine, bound to that PC’s Machine ID. Order by e-mail at license@bacmanager.com with the Machine IDs; you pay an invoice and receive one key per machine."
+          "text": "Runtime is $59 and Runtime+ $79, one-time per machine, bound to that PC’s Machine ID. Order by e-mail at license@bacmanager.com with the Machine IDs; you pay an invoice and receive one key per machine."
         }
       }
     ]
@@ -556,18 +556,22 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 <section class="section">
   <div class="sec-label">// bacmanager vs runtime</div>
   <h2 class="sec-title">Which licence goes where?</h2>
+  <style>#bac-rt-cmp td,#bac-rt-cmp th{white-space:normal}@media(max-width:600px){#bac-rt-cmp td,#bac-rt-cmp th{padding:0.55rem 0.35rem;font-size:0.78rem}#bac-rt-cmp th{font-size:0.6rem;letter-spacing:0}}</style>
   <table class="compare-table" id="bac-rt-cmp">
-    <thead><tr><th>Feature</th><th>Runtime &mdash; $59</th><th class="hl">BACManager &mdash; $149</th></tr></thead>
+    <thead><tr><th>Feature</th><th>Runtime &mdash; $59</th><th>Runtime+ &mdash; $79</th><th class="hl">BACManager &mdash; $149</th></tr></thead>
     <tbody>
-      <tr><td>Runs a runtime package full screen, locked</td><td class="yes">✓</td><td class="hl yes">✓</td></tr>
-      <tr><td>Live BACnet and Modbus polling, alarms, trends, writes</td><td class="yes">✓</td><td class="hl yes">✓</td></tr>
-      <tr><td>Service PIN, network settings, package updates</td><td class="yes">✓</td><td class="hl yes">✓</td></tr>
-      <tr><td>Dashboard editor, 📦 package export</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
-      <tr><td>Scanner, schedule editor, gateway, simulator</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
-      <tr><td>Licence bound to</td><td>one Machine ID</td><td class="hl">one Machine ID</td></tr>
-      <tr><td>Price (one-time)</td><td style="color:var(--amber-ink)">$59 per machine</td><td class="hl" style="color:var(--amber-ink)">$149</td></tr>
+      <tr><td>Runs a runtime package full screen, locked</td><td class="yes">✓</td><td class="yes">✓</td><td class="hl yes">✓</td></tr>
+      <tr><td>Live BACnet and Modbus polling, alarms, trends, writes</td><td class="yes">✓</td><td class="yes">✓</td><td class="hl yes">✓</td></tr>
+      <tr><td>Operator views at the machine: History, Alarms with acknowledging, CSV Report</td><td class="no">✗</td><td class="yes">✓</td><td class="hl yes">✓</td></tr>
+      <tr><td>Remote view: the machine&rsquo;s screen in a browser on your network or VPN</td><td class="no">✗</td><td class="yes">✓</td><td class="hl yes">✓</td></tr>
+      <tr><td>Service PIN, network settings, package updates</td><td class="yes">✓</td><td class="yes">✓</td><td class="hl yes">✓</td></tr>
+      <tr><td>Dashboard editor, 📦 package export</td><td class="no">✗</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
+      <tr><td>Scanner, schedule editor, gateway, simulator</td><td class="no">✗</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
+      <tr><td>Licence bound to</td><td>one Machine ID</td><td>one Machine ID</td><td class="hl">one Machine ID</td></tr>
+      <tr><td>Price (one-time)</td><td style="color:var(--amber-ink)">$59 per machine</td><td style="color:var(--amber-ink)">$79 per machine</td><td class="hl" style="color:var(--amber-ink)">$149</td></tr>
     </tbody>
   </table>
+  <p style="max-width:780px;margin:1.4rem auto 0;text-align:center;color:var(--muted);line-height:1.7"><strong>Runtime+</strong> is for machines whose operator needs more than the live picture: buttons on the dashboard open the logged values, the alarm list and a CSV report for a USB stick.</p>
 </section>
 
 <div class="divider-line"></div>
@@ -580,9 +584,9 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <ol style="margin:0 0 1.2rem 1.2rem;color:var(--body);line-height:1.8">
       <li>On each unit, read its <strong>Machine ID</strong> &mdash; it is on the screen when the demo ends, and in the licence window.</li>
       <li>Send the IDs, your company name and invoice details to <a href="mailto:license@bacmanager.com" style="color:var(--amber-ink)">license@bacmanager.com</a>.</li>
-      <li>You receive an invoice for $59 per machine. After payment, each unit&rsquo;s key comes by e-mail: open the licence window on that unit and paste it in.</li>
+      <li>You receive an invoice for $59 per machine, or $79 for Runtime+ (say which one you want). After payment, each unit&rsquo;s key comes by e-mail: open the licence window on that unit and paste it in.</li>
     </ol>
-    <a class="btn-primary" href="mailto:license@bacmanager.com?subject=BACManager%20Runtime%20order&amp;body=Company%3A%0AInvoice%20address%20and%20VAT%20number%3A%0ANumber%20of%20machines%3A%0A%0AMachine%20IDs%20(one%20per%20line)%3A%0A" onclick="gtag('event', 'runtime_order_mail', {'event_category': 'Runtime', 'event_label': 'BAC-Runtime-Order'})">E-mail an order</a>
+    <a class="btn-primary" href="mailto:license@bacmanager.com?subject=BACManager%20Runtime%20order&amp;body=Company%3A%0AInvoice%20address%20and%20VAT%20number%3A%0ANumber%20of%20machines%3A%0ARuntime%20or%20Runtime%2B%3A%0A%0AMachine%20IDs%20(one%20per%20line)%3A%0A" onclick="gtag('event', 'runtime_order_mail', {'event_category': 'Runtime', 'event_label': 'BAC-Runtime-Order'})">E-mail an order</a>
   </div>
 </section>
 
@@ -626,7 +630,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">How is Runtime licensed and bought?<span class="icon">+</span></div>
-      <div class="faq-a">$59 one-time per machine, bound to that PC&rsquo;s Machine ID. Order by e-mail at license@bacmanager.com with the Machine IDs; you pay an invoice and receive one key per machine.</div>
+      <div class="faq-a">Runtime is $59 and Runtime+ $79, one-time per machine, bound to that PC&rsquo;s Machine ID. Order by e-mail at license@bacmanager.com with the Machine IDs; you pay an invoice and receive one key per machine.</div>
     </div>
   </div>
 </section>
