@@ -1,6 +1,6 @@
 {
  "about": "The device library ModbusManager and BACManager read (Device library, Open in app). One entry per ready workspace on this site.",
- "updated": "2026-12-22",
+ "updated": "2026-12-26",
  "devices": [
   {
    "id": "daikin-itm",
@@ -307,6 +307,15 @@
    "desc": "BTU meter (MS/TP or IP): energy rate, flow, supply/return temperature, energy and volume totals with resets BV 11/12 at priority 8, operating mode",
    "ws": "ONICON_System-10_BTU_Meter_BACnet.json",
    "page": "onicon-system-10-bacnet.html"
+  },
+  {
+   "id": "belimo-lmv-d3-mod",
+   "name": "Belimo VAV-Compact LMV-D3-MOD",
+   "cat": "hvac",
+   "proto": "BACnet",
+   "desc": "BACnet MS/TP VAV controller: setpoint AO 1, override MO 1, flow, damper, Min/Max limits, bus watchdog and status",
+   "ws": "Belimo_VAV-Compact_LMV-D3-MOD_BACnet.json",
+   "page": "belimo-lmv-d3-mod-bacnet.html"
   }
  ]
 }

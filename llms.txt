@@ -51,6 +51,7 @@ BACManager is a native Windows desktop application from E-Netter OÜ (Estonia), 
 - [Lennox CORE](https://bacmanager.com/lennox-core-bacnet.html): the 5-minute backup rule
 - [Systemair Access](https://bacmanager.com/systemair-access-bacnet.html): Geniox air handlers, BMS watchdog
 - [Swegon GOLD](https://bacmanager.com/swegon-gold-bacnet.html): IQlogic, device ID 0 from the factory
+- [Belimo VAV-Compact LMV-D3-MOD](https://bacmanager.com/belimo-lmv-d3-mod-bacnet.html): BACnet MS/TP VAV controller, ships as Modbus RTU, address 1, device 1, SpRel AO 1 scaled between Min AV 97 and Max AV 98, Override MO 1, bus watchdog AV 130
 - [KMC Conquest VAV](https://bacmanager.com/kmc-conquest-vav-bacnet.html): BAC-9001A, which setpoints to write
 - [Schneider SE8300](https://bacmanager.com/schneider-se8000-bacnet.html): room controller, write setpoints to Relinquish_Default
 - [Lochinvar Crest](https://bacmanager.com/lochinvar-crest-bacnet.html): boiler, MTR-01 board, BAS timer
