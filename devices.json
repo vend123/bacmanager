@@ -1,6 +1,6 @@
 {
  "about": "The device library ModbusManager and BACManager read (Device library, Open in app). One entry per ready workspace on this site.",
- "updated": "2026-12-22",
+ "updated": "2026-12-26",
  "devices": [
   {
    "id": "daikin-itm",
@@ -307,6 +307,15 @@
    "desc": "BTU meter (MS/TP or IP): energy rate, flow, supply/return temperature, energy and volume totals with resets BV 11/12 at priority 8, operating mode",
    "ws": "ONICON_System-10_BTU_Meter_BACnet.json",
    "page": "onicon-system-10-bacnet.html"
+  },
+  {
+   "id": "abb-ach550",
+   "name": "ABB ACH550",
+   "cat": "drives",
+   "proto": "BACnet",
+   "desc": "Fan or pump drive on BACnet MS/TP: start, speed %, fault log in words, any parameter through the mailbox",
+   "ws": "ABB_ACH550_Drive_BACnet.json",
+   "page": "abb-ach550-bacnet.html"
   }
  ]
 }

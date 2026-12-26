@@ -66,6 +66,7 @@ BACManager is a native Windows desktop application from E-Netter OÜ (Estonia), 
 ## Device guides: drives, pumps, valves, meters and routers
 
 - [ABB ACH580](https://bacmanager.com/abb-ach580-bacnet.html): MS/TP, group 58, EFB comm loss 6681
+- [ABB ACH550](https://bacmanager.com/abb-ach550-bacnet.html): MS/TP built in, factory address 128 = slave and not discovered, parameters 9802, 5302, 5311/5317, BV10 start and AV16 speed %, all 72 objects, ReadProperty only (needs BACManager 1.4.18)
 - [Danfoss VLT FC 102](https://bacmanager.com/danfoss-fc102-bacnet.html): native MS/TP, terminal 27, alarm 17
 - [Siemens SINAMICS G120P](https://bacmanager.com/siemens-g120p-bacnet.html): macro 110, F01910
 - [Yaskawa HV600](https://bacmanager.com/yaskawa-hv600-bacnet.html): instance in hex across H5-14 / H5-15
