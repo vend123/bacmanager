@@ -1,6 +1,6 @@
 {
  "about": "The device library ModbusManager and BACManager read (Device library, Open in app). One entry per ready workspace on this site.",
- "updated": "2026-12-26",
+ "updated": "2026-12-31",
  "devices": [
   {
    "id": "daikin-itm",
