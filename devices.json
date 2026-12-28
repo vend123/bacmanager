@@ -316,6 +316,15 @@
    "desc": "BACnet MS/TP VAV controller: setpoint AO 1, override MO 1, flow, damper, Min/Max limits, bus watchdog and status",
    "ws": "Belimo_VAV-Compact_LMV-D3-MOD_BACnet.json",
    "page": "belimo-lmv-d3-mod-bacnet.html"
+  },
+  {
+   "id": "abb-ach550",
+   "name": "ABB ACH550",
+   "cat": "drives",
+   "proto": "BACnet",
+   "desc": "Fan or pump drive on BACnet MS/TP: start, speed %, fault log in words, any parameter through the mailbox",
+   "ws": "ABB_ACH550_Drive_BACnet.json",
+   "page": "abb-ach550-bacnet.html"
   }
  ]
 }
