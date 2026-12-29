@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BACnet Device Guides: Points Lists &amp; Setup for 34 Devices</title>
+<title>BACnet Device Guides: Points Lists &amp; Setup for 37 Devices</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -13,7 +13,7 @@
 <meta name="author" content="BACManager">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bacmanager.com/bacnet-devices.html">
-<meta property="og:title" content="BACnet Device Guides: Points Lists &amp; Setup for 34 Devices">
+<meta property="og:title" content="BACnet Device Guides: Points Lists &amp; Setup for 37 Devices">
 <meta property="og:site_name" content="BACManager">
 <meta property="og:description" content="Guides to bringing real equipment onto a BMS over BACnet: Daikin, Trane, AAON, Lennox, Lochinvar, Mitsubishi, ABB, Schneider, Grundfos, Wilo, Belimo and a BACnet router. Factory settings, points lists, the rule that bites and a free BACManager workspace for each.">
 <meta property="og:url" content="https://bacmanager.com/bacnet-devices.html">
@@ -22,7 +22,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BACnet Device Guides: Points Lists &amp; Setup for 34 Devices">
+<meta name="twitter:title" content="BACnet Device Guides: Points Lists &amp; Setup for 37 Devices">
 <meta name="twitter:description" content="Guides to bringing real equipment onto a BMS over BACnet: Daikin, Trane, AAON, Lennox, Lochinvar, Mitsubishi, ABB, Schneider, Grundfos, Wilo, Belimo and a BACnet router. Factory settings, points lists, the rule that bites and a free BACManager workspace for each.">
 <meta name="twitter:image" content="https://bacmanager.com/og-bacnet-devices.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -38,8 +38,8 @@
     "description": "Guides to bringing real equipment onto a BMS over BACnet: Daikin, Trane, AAON, Lennox, Lochinvar, Mitsubishi, ABB, Schneider, Grundfos, Wilo, Belimo and a BACnet router. Factory settings, points lists, the rule that bites and a free BACManager workspace for each.",
     "url": "https://bacmanager.com/bacnet-devices.html",
     "image": "https://bacmanager.com/og-bacnet-devices.png",
-    "datePublished": "2026-12-31",
-    "dateModified": "2026-12-31",
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29",
     "author": {
       "@type": "Organization",
       "name": "BACManager",
@@ -299,6 +299,8 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
       <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
       <div class="nav-drop-menu"><div class="nd-box">
         <a href="/bacnet-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>BACnet Scanner</a>
+        <a href="/bacnet-client.html"><span class="ni">&#128421;&#65039;</span>BACnet Client</a>
+        <a href="/bacnet-monitoring-software.html"><span class="ni">&#128065;&#65039;</span>Monitoring &amp; Data Logger</a>
         <a href="/bacnet-schedule-editor.html"><span class="ni">&#128197;&#65039;</span>Schedule &amp; Calendar Editor</a>
         <a href="/bacnet-modbus-gateway.html"><span class="ni">&#128256;&#65039;</span>BACnet &harr; Modbus Gateway</a>
         <a href="/bacnet-to-mqtt-home-assistant.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>BACnet to MQTT</a>
@@ -325,7 +327,9 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <div class="nd-sec"><div class="nd-head">Chillers and rooftop units</div>
               <a href="/daikin-microtech-iii-bacnet.html">Daikin MicroTech III chiller</a>
               <a href="/trane-symbio-700-bacnet.html">Trane Symbio 700</a>
+              <a href="/trane-intellipak-bacnet.html">Trane IntelliPak (Symbio 800)</a>
               <a href="/carrier-30rc-bacnet.html">Carrier AquaSnap 30RC</a>
+              <a href="/carrier-rtu-open-bacnet.html">Carrier RTU Open rooftop unit</a>
               <a href="/york-ylaa-bacnet.html">York YLAA chiller</a>
               <a href="/aaon-vccx2-bacnet.html">AAON VCCX2</a>
               <a href="/lennox-core-bacnet.html">Lennox CORE</a>
@@ -341,8 +345,9 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
               <a href="/honeywell-tb3026b-bacnet.html">Honeywell TB3026B thermostat</a>
               <a href="/belimo-lmv-d3-mod-bacnet.html">Belimo VAV-Compact LMV-D3-MOD</a>
             </div>
-            <div class="nd-sec"><div class="nd-head">Data centre cooling</div>
+            <div class="nd-sec"><div class="nd-head">Data centre: cooling and UPS</div>
               <a href="/liebert-icom-bacnet.html">Vertiv Liebert iCOM</a>
+              <a href="/apc-smart-ups-bacnet.html">APC Smart-UPS (NMC 2)</a>
             </div>
             <div class="nd-sec"><div class="nd-head">Boilers</div>
               <a href="/lochinvar-crest-bacnet.html">Lochinvar Crest boiler</a>
@@ -382,6 +387,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
           <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128216;&#65039;</span>BACnet basics<span class="nd-arrow">&#9656;</span></button>
           <div class="nd-flyout"><div class="nd-box">
             <a href="/bacnet-mstp-rs485.html">MS/TP &amp; RS-485</a>
+            <a href="/bacnet-troubleshooting.html">Troubleshooting</a>
             <a href="/bacnet-priority-array.html">Priority Array Explained</a>
             <a href="/bacnet-bbmd-foreign-device.html">BBMD &amp; Foreign Device</a>
           </div></div>
@@ -434,7 +440,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <a href="#download" data-dl="github.com/vend123/bacmanager/releases/download/v1.4.18/BACManager.Setup.1.4.18.exe" class="btn-primary" onclick="trackDownload()">Download free trial</a>
     <a href="#devices" class="btn-ghost">Pick a device</a>
   </div>
-  <p class="hero-note">34 devices &middot; made from the makers' own manuals, PICS and EDE lists</p>
+  <p class="hero-note">37 devices &middot; made from the makers' own manuals, PICS and EDE lists</p>
 </section>
 
 <div class="divider-line"></div>
@@ -445,7 +451,9 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <div class="feat-grid">
     <div class="feat"><h3><a href="/daikin-microtech-iii-bacnet.html" style="color:inherit">Daikin MicroTech III chiller</a></h3><p>Daikin MicroTech III chiller on BACnet MS/TP or IP: module, keypad setup, key points list, priority 8 writes, why setpoints are ignored. Free workspace.</p><p style="margin-top:0.6rem"><a href="/daikin-microtech-iii-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
     <div class="feat"><h3><a href="/trane-symbio-700-bacnet.html" style="color:inherit">Trane Symbio 700</a></h3><p>Trane Symbio 700 rooftop on BACnet MS/TP or IP: rotary address, app setup, J17 wiring, key points, the priority 14 rule. Symbio 800 notes. Free workspace.</p><p style="margin-top:0.6rem"><a href="/trane-symbio-700-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
+    <div class="feat"><h3><a href="/trane-intellipak-bacnet.html" style="color:inherit">Trane IntelliPak (Symbio 800)</a></h3><p>Trane IntelliPak with Symbio 800 on BACnet: points list, writable setpoints, why BV-10113 = 1 means unoccupied, demand limit enables. Free workspace.</p><p style="margin-top:0.6rem"><a href="/trane-intellipak-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
     <div class="feat"><h3><a href="/carrier-30rc-bacnet.html" style="color:inherit">Carrier AquaSnap 30RC</a></h3><p>Carrier AquaSnap 30RC on BACnet/IP: BACNET menu off from the factory, device ID 1600001, Network control, metric units. Points list, free workspace.</p><p style="margin-top:0.6rem"><a href="/carrier-30rc-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
+    <div class="feat"><h3><a href="/carrier-rtu-open-bacnet.html" style="color:inherit">Carrier RTU Open rooftop unit</a></h3><p>Carrier rooftop unit with RTU Open on BACnet MS/TP: device 16101xx, 76.8k baud, points list, and why network sensors need priority 16. Free workspace.</p><p style="margin-top:0.6rem"><a href="/carrier-rtu-open-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
     <div class="feat"><h3><a href="/york-ylaa-bacnet.html" style="color:inherit">York YLAA chiller</a></h3><p>York YLAA chiller on BACnet MS/TP: keypad setup, instance = address x 100 + offset, 4800 baud trap, SC-EQ card, Local/Remote. Free workspace.</p><p style="margin-top:0.6rem"><a href="/york-ylaa-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
     <div class="feat"><h3><a href="/aaon-vccx2-bacnet.html" style="color:inherit">AAON VCCX2</a></h3><p>AAON VCCX2 on BACnet MS/TP: LCD setup, the BACnet port vs the 485 loop, key points, overrides released by 65535, the damper trap. Free workspace.</p><p style="margin-top:0.6rem"><a href="/aaon-vccx2-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
     <div class="feat"><h3><a href="/lennox-core-bacnet.html" style="color:inherit">Lennox CORE</a></h3><p>Lennox CORE on BACnet MS/TP or IP: setup wizard, defaults, key points, and the 5-minute rule that drops a unit into backup mode. Free workspace.</p><p style="margin-top:0.6rem"><a href="/lennox-core-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
@@ -480,10 +488,11 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 <div class="divider-line"></div>
 
 <section class="section">
-  <div class="sec-label">// data centre cooling</div>
-  <h2 class="sec-title">Data centre cooling</h2>
+  <div class="sec-label">// data centre: cooling and ups</div>
+  <h2 class="sec-title">Data centre: cooling and UPS</h2>
   <div class="feat-grid">
     <div class="feat"><h3><a href="/liebert-icom-bacnet.html" style="color:inherit">Vertiv Liebert iCOM</a></h3><p>Vertiv Liebert iCOM on BACnet via the IntelliSlot Unity card: write access, IP or MS/TP, data map, iCOM points, relinquish trap. Free workspace.</p><p style="margin-top:0.6rem"><a href="/liebert-icom-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
+    <div class="feat"><h3><a href="/apc-smart-ups-bacnet.html" style="color:inherit">APC Smart-UPS (NMC 2)</a></h3><p>APC Smart-UPS on BACnet/IP with the Network Management Card 2: points list, runtime in seconds, what BACnet ID 8388608 means, alarms. Free workspace.</p><p style="margin-top:0.6rem"><a href="/apc-smart-ups-bacnet.html" style="color:var(--amber-ink)">Read the guide &rarr;</a></p></div>
   </div>
 </section>
 

@@ -23,6 +23,9 @@ BACManager is a native Windows desktop application from E-Netter OÜ (Estonia), 
 ## Features
 
 - [BACnet scanner and discovery](https://bacmanager.com/bacnet-scanner.html): whoIs, every object of a device, devices behind routers
+- [BACnet client for Windows](https://bacmanager.com/bacnet-client.html): client vs server, services used, BACnet/IP, MS/TP and BACnet/SC, first value in five steps
+- [BACnet troubleshooting](https://bacmanager.com/bacnet-troubleshooting.html): from the symptom to the cause, on IP and MS/TP; what unknown-object, write-access-denied, value-out-of-range, Reject and Abort mean
+- [BACnet monitoring software and data logger](https://bacmanager.com/bacnet-monitoring-software.html): log by poll, COV or Trend Log, CSV, alarms by e-mail / Telegram / webhook, device-not-answering alarm
 - [BACnet MS/TP over RS-485](https://bacmanager.com/bacnet-mstp-rs485.html): a real master node in the token ring
 - [BBMD and foreign device registration](https://bacmanager.com/bacnet-bbmd-foreign-device.html): BACnet broadcasts across subnets
 - [BACnet/SC Secure Connect](https://bacmanager.com/bacnet-sc-secure-connect.html): hub connection with PEM or PFX certificates, failover hub
@@ -43,6 +46,9 @@ BACManager is a native Windows desktop application from E-Netter OÜ (Estonia), 
 ## Device guides: chillers, rooftop units, air handlers and boilers
 
 - [Trane Symbio 700](https://bacmanager.com/trane-symbio-700-bacnet.html): rooftop unit, rotary address, the priority 14 rule
+- [Trane IntelliPak, Symbio 800](https://bacmanager.com/trane-intellipak-bacnet.html): points list, BV-10113 0 = Occupied against MV-10106 1 = Occupied, setpoints with their own enable point
+- [Carrier RTU Open](https://bacmanager.com/carrier-rtu-open-bacnet.html): MS/TP switches, device 16101xx, network inputs only at priority 16, BAS On/Off needs occ_source 3
+- [APC Smart-UPS, Network Management Card 2](https://bacmanager.com/apc-smart-ups-bacnet.html): BACnet/IP points list, BACnet ID 8388608 = AV 0, runtime in seconds, UPS Control can drop the load
 - [Carrier AquaSnap 30RC](https://bacmanager.com/carrier-30rc-bacnet.html): BACnet menu off from the factory, device ID 1600001
 - [Daikin MicroTech III](https://bacmanager.com/daikin-microtech-iii-bacnet.html): chillers, priority 8 writes
 - [York YLAA](https://bacmanager.com/york-ylaa-bacnet.html): instance = address x 100 + offset

@@ -1,0 +1,863 @@
+{
+  "version": 2,
+  "activePoll": 0,
+  "polls": [],
+  "tags": [
+    {
+      "name": "_bac_21_13_10101",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 13,
+      "bacInstance": 10101,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_13_10103",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 13,
+      "bacInstance": 10103,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_13_10119",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 13,
+      "bacInstance": 10119,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_19_10106",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 19,
+      "bacInstance": 10106,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_19_10104",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 19,
+      "bacInstance": 10104,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_2_10121",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 2,
+      "bacInstance": 10121,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_2_10143",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 2,
+      "bacInstance": 10143,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_2_10144",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 2,
+      "bacInstance": 10144,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_2_10163",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 2,
+      "bacInstance": 10163,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_5_10116",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 5,
+      "bacInstance": 10116,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_5_10115",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 5,
+      "bacInstance": 10115,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_5_10110",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 5,
+      "bacInstance": 10110,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_3_10176",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 3,
+      "bacInstance": 10176,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_3_10619",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 3,
+      "bacInstance": 10619,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_0_10124",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 0,
+      "bacInstance": 10124,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_0_10126",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 0,
+      "bacInstance": 10126,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_0_10156",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 0,
+      "bacInstance": 10156,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_0_10111",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 0,
+      "bacInstance": 10111,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_3_10111",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 3,
+      "bacInstance": 10111,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_3_10112",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 3,
+      "bacInstance": 10112,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_3_10114",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 3,
+      "bacInstance": 10114,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_3_10115",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 3,
+      "bacInstance": 10115,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_3_10140",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 3,
+      "bacInstance": 10140,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_0_10182",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 0,
+      "bacInstance": 10182,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_0_10101",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 0,
+      "bacInstance": 10101,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_0_10173",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 0,
+      "bacInstance": 10173,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_0_10246",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 0,
+      "bacInstance": 10246,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_0_10262",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 0,
+      "bacInstance": 10262,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_0_10271",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 0,
+      "bacInstance": 10271,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_0_10228",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 0,
+      "bacInstance": 10228,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_0_10121",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 0,
+      "bacInstance": 10121,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    },
+    {
+      "name": "_bac_21_0_10123",
+      "type": "bacnet",
+      "bacDeviceId": 21,
+      "bacType": 0,
+      "bacInstance": 10123,
+      "bacProp": 85,
+      "value": 0,
+      "description": "Managed by a dashboard element"
+    }
+  ],
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "IPAK-21",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 12,
+          "w": 560,
+          "h": 36,
+          "text": "IPAK-21  ·  Trane IntelliPak, Symbio 800",
+          "fontSize": 22,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "multistate",
+          "x": 600,
+          "y": 10,
+          "w": 210,
+          "h": 48,
+          "label": "Mode (MI-10101)",
+          "states": "1=Auto:#9fb3cc,2=Heat:#f0883e,3=Morning warm-up:#f0883e,4=Cool:#5aa9ff,5=Night purge:#22d3ee,6=Pre cool:#22d3ee,7=Off:#8892a4,8=Test:#f0c040,9=Emergency heat:#f85149,10=Fan only:#c4b5fd,11=Free cool:#22d3ee,13=Max heat:#f0883e,14=Economizer:#22d3ee,15=Dehumidify:#c4b5fd,16=Calibrate:#f0c040",
+          "sourceType": "tag",
+          "tagName": "_bac_21_13_10101"
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "multistate",
+          "x": 830,
+          "y": 10,
+          "w": 210,
+          "h": 48,
+          "label": "Occupancy (MI-10103)",
+          "states": "1=Occupied:#3fd28a,2=Unoccupied:#8892a4,3=Occupied bypass:#f0c040,4=Occupied standby:#c4b5fd,5=Auto:#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_21_13_10103"
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "multistate",
+          "x": 1060,
+          "y": 10,
+          "w": 210,
+          "h": 48,
+          "label": "Arbitration (MI-10119)",
+          "states": "1=Full (auto):#3fd28a,2=Local: BAS ignored:#f85149,3=Default:#f0c040",
+          "sourceType": "tag",
+          "tagName": "_bac_21_13_10119"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 66,
+          "w": 330,
+          "h": 26,
+          "text": "BAS commands, priority 8",
+          "fontSize": 15,
+          "bold": true,
+          "color": "#9fb3cc"
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "enumwrite",
+          "x": 20,
+          "y": 94,
+          "w": 330,
+          "h": 64,
+          "label": "Occupancy request (MV-10106)",
+          "options": "1=Occupied,2=Unoccupied,5=Auto",
+          "sourceType": "tag",
+          "tagName": "_bac_21_19_10106"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "enumwrite",
+          "x": 20,
+          "y": 168,
+          "w": 330,
+          "h": 64,
+          "label": "Heat/cool mode request (MV-10104)",
+          "options": "1=Auto,4=Cool,2=Heat,10=Fan only,7=Off",
+          "sourceType": "tag",
+          "tagName": "_bac_21_19_10104"
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "setpoint",
+          "x": 20,
+          "y": 246,
+          "w": 330,
+          "h": 74,
+          "label": "Discharge cooling SP (AV-10121)",
+          "unit": "°F",
+          "decimals": 0,
+          "spMin": 50,
+          "spMax": 70,
+          "spStep": 1,
+          "sourceType": "tag",
+          "tagName": "_bac_21_2_10121"
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "setpoint",
+          "x": 20,
+          "y": 330,
+          "w": 330,
+          "h": 74,
+          "label": "Duct static SP (AV-10143)",
+          "unit": "inH₂O",
+          "decimals": 1,
+          "spMin": 0.5,
+          "spMax": 3,
+          "spStep": 0.1,
+          "sourceType": "tag",
+          "tagName": "_bac_21_2_10143"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "setpoint",
+          "x": 20,
+          "y": 414,
+          "w": 330,
+          "h": 74,
+          "label": "Economizer min position (AV-10144)",
+          "unit": "%",
+          "decimals": 0,
+          "spMin": 0,
+          "spMax": 100,
+          "spStep": 5,
+          "sourceType": "tag",
+          "tagName": "_bac_21_2_10144"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 502,
+          "w": 330,
+          "h": 26,
+          "text": "Demand limit: a value and its switch",
+          "fontSize": 15,
+          "bold": true,
+          "color": "#9fb3cc"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "setpoint",
+          "x": 20,
+          "y": 530,
+          "w": 160,
+          "h": 74,
+          "label": "Limit (AV-10163)",
+          "unit": "%",
+          "decimals": 0,
+          "spMin": 25,
+          "spMax": 100,
+          "spStep": 25,
+          "sourceType": "tag",
+          "tagName": "_bac_21_2_10163"
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "enumwrite",
+          "x": 190,
+          "y": 530,
+          "w": 160,
+          "h": 64,
+          "label": "Request (BV-10116)",
+          "options": "0=Not limited,1=Limited",
+          "sourceType": "tag",
+          "tagName": "_bac_21_5_10116"
+        },
+        {
+          "id": 14,
+          "value": 0,
+          "type": "multistate",
+          "x": 20,
+          "y": 616,
+          "w": 160,
+          "h": 48,
+          "label": "Cooling lockout (BV-10115)",
+          "states": "0=Normal:#3fd28a,1=Locked out:#f85149",
+          "sourceType": "tag",
+          "tagName": "_bac_21_5_10115"
+        },
+        {
+          "id": 15,
+          "value": 0,
+          "type": "button",
+          "x": 190,
+          "y": 614,
+          "w": 160,
+          "h": 50,
+          "label": "Reset diagnostic",
+          "btnMode": "fixed",
+          "writeVal": 1,
+          "btnAsk": true,
+          "color": "#5aa9ff",
+          "colorOn": "#5aa9ff",
+          "colorOff": "#3a4a5c",
+          "sourceType": "tag",
+          "tagName": "_bac_21_5_10110"
+        },
+        {
+          "id": 16,
+          "value": 0,
+          "type": "multistate",
+          "x": 20,
+          "y": 676,
+          "w": 160,
+          "h": 48,
+          "label": "Diagnostic (BI-10176)",
+          "states": "0=Normal:#3fd28a,1=IN ALARM:#f85149",
+          "sourceType": "tag",
+          "tagName": "_bac_21_3_10176"
+        },
+        {
+          "id": 17,
+          "value": 0,
+          "type": "multistate",
+          "x": 190,
+          "y": 676,
+          "w": 160,
+          "h": 48,
+          "label": "Shutdown (BI-10619)",
+          "states": "0=Normal:#3fd28a,1=IN ALARM:#f85149",
+          "sourceType": "tag",
+          "tagName": "_bac_21_3_10619"
+        },
+        {
+          "id": 18,
+          "value": 0,
+          "type": "rtu",
+          "x": 370,
+          "y": 72,
+          "w": 440,
+          "h": 280,
+          "label": "IPAK-21",
+          "threshold": 1,
+          "comps": 4,
+          "view": "values",
+          "tUnit": "°F",
+          "decimals": 1,
+          "colorOn": "#00d4aa",
+          "colorOff": "#5b6470",
+          "items": [
+            {
+              "role": "supT",
+              "sourceType": "tag",
+              "tagName": "_bac_21_0_10124"
+            },
+            {
+              "role": "retT",
+              "sourceType": "tag",
+              "tagName": "_bac_21_0_10126"
+            },
+            {
+              "role": "oaT",
+              "sourceType": "tag",
+              "tagName": "_bac_21_0_10156"
+            },
+            {
+              "role": "oaD",
+              "sourceType": "tag",
+              "tagName": "_bac_21_0_10111"
+            },
+            {
+              "role": "cmp1",
+              "sourceType": "tag",
+              "tagName": "_bac_21_3_10111"
+            },
+            {
+              "role": "cmp2",
+              "sourceType": "tag",
+              "tagName": "_bac_21_3_10112"
+            },
+            {
+              "role": "cmp3",
+              "sourceType": "tag",
+              "tagName": "_bac_21_3_10114"
+            },
+            {
+              "role": "cmp4",
+              "sourceType": "tag",
+              "tagName": "_bac_21_3_10115"
+            },
+            {
+              "role": "fault",
+              "sourceType": "tag",
+              "tagName": "_bac_21_3_10619"
+            }
+          ],
+          "sourceType": "tag",
+          "tagName": "_bac_21_3_10140"
+        },
+        {
+          "id": 19,
+          "value": 0,
+          "type": "kpi",
+          "x": 370,
+          "y": 366,
+          "w": 215,
+          "h": 104,
+          "label": "Discharge air (AI-10124)",
+          "unit": "°F",
+          "decimals": 1,
+          "periodMin": 15,
+          "color": "#5aa9ff",
+          "sourceType": "tag",
+          "tagName": "_bac_21_0_10124"
+        },
+        {
+          "id": 20,
+          "value": 0,
+          "type": "kpi",
+          "x": 595,
+          "y": 366,
+          "w": 215,
+          "h": 104,
+          "label": "Duct static (AI-10182)",
+          "unit": "inH₂O",
+          "decimals": 2,
+          "periodMin": 15,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "_bac_21_0_10182"
+        },
+        {
+          "id": 21,
+          "value": 0,
+          "type": "text",
+          "x": 370,
+          "y": 484,
+          "w": 215,
+          "h": 74,
+          "label": "Cooling capacity (AI-10101)",
+          "unit": "%",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#5aa9ff",
+          "sourceType": "tag",
+          "tagName": "_bac_21_0_10101"
+        },
+        {
+          "id": 22,
+          "value": 0,
+          "type": "text",
+          "x": 595,
+          "y": 484,
+          "w": 215,
+          "h": 74,
+          "label": "Supply fan (AI-10173)",
+          "unit": "%",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "_bac_21_0_10173"
+        },
+        {
+          "id": 23,
+          "value": 0,
+          "type": "text",
+          "x": 370,
+          "y": 568,
+          "w": 215,
+          "h": 74,
+          "label": "Discharge, circuit 1 (AI-10246)",
+          "unit": "psi",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#f0883e",
+          "sourceType": "tag",
+          "tagName": "_bac_21_0_10246"
+        },
+        {
+          "id": 24,
+          "value": 0,
+          "type": "text",
+          "x": 595,
+          "y": 568,
+          "w": 215,
+          "h": 74,
+          "label": "Suction, circuit 1 (AI-10262)",
+          "unit": "psi",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#22d3ee",
+          "sourceType": "tag",
+          "tagName": "_bac_21_0_10262"
+        },
+        {
+          "id": 25,
+          "value": 0,
+          "type": "text",
+          "x": 370,
+          "y": 652,
+          "w": 215,
+          "h": 74,
+          "label": "Power (AI-10271)",
+          "unit": "kW",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#f0c040",
+          "sourceType": "tag",
+          "tagName": "_bac_21_0_10271"
+        },
+        {
+          "id": 26,
+          "value": 0,
+          "type": "text",
+          "x": 595,
+          "y": 652,
+          "w": 215,
+          "h": 74,
+          "label": "Starts, compressor 1A (AI-10228)",
+          "unit": "",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "_bac_21_0_10228"
+        },
+        {
+          "id": 27,
+          "value": 0,
+          "type": "multitend",
+          "x": 830,
+          "y": 72,
+          "w": 440,
+          "h": 230,
+          "label": "Discharge air and its setpoint (°F)",
+          "maxPoints": 1200,
+          "decimals": 1,
+          "items": [
+            {
+              "name": "Discharge air",
+              "color": "#5aa9ff",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_21_0_10124"
+            },
+            {
+              "name": "Setpoint in use",
+              "color": "#f0c040",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_21_0_10121"
+            }
+          ],
+          "yMin": 45,
+          "yMax": 70
+        },
+        {
+          "id": 28,
+          "value": 0,
+          "type": "multitend",
+          "x": 830,
+          "y": 316,
+          "w": 440,
+          "h": 200,
+          "label": "Duct static and its setpoint (inH₂O)",
+          "maxPoints": 1200,
+          "decimals": 2,
+          "items": [
+            {
+              "name": "Duct static",
+              "color": "#00d4aa",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_21_0_10182"
+            },
+            {
+              "name": "Setpoint in use",
+              "color": "#f0c040",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_21_0_10123"
+            }
+          ],
+          "yMin": 0,
+          "yMax": 3
+        },
+        {
+          "id": 29,
+          "value": 0,
+          "type": "multitend",
+          "x": 830,
+          "y": 530,
+          "w": 440,
+          "h": 196,
+          "label": "Cooling capacity and fan (%)",
+          "maxPoints": 1200,
+          "decimals": 0,
+          "items": [
+            {
+              "name": "Cooling",
+              "color": "#5aa9ff",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_21_0_10101"
+            },
+            {
+              "name": "Supply fan",
+              "color": "#00d4aa",
+              "history": [],
+              "sourceType": "tag",
+              "tagName": "_bac_21_0_10173"
+            }
+          ],
+          "yMin": 0,
+          "yMax": 100
+        }
+      ]
+    }
+  ],
+  "dashTheme": "modern",
+  "dashFx": true
+}

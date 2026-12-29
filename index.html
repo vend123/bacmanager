@@ -306,6 +306,8 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
       <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
       <div class="nav-drop-menu"><div class="nd-box">
         <a href="/bacnet-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>BACnet Scanner</a>
+        <a href="/bacnet-client.html"><span class="ni">&#128421;&#65039;</span>BACnet Client</a>
+        <a href="/bacnet-monitoring-software.html"><span class="ni">&#128065;&#65039;</span>Monitoring &amp; Data Logger</a>
         <a href="/bacnet-schedule-editor.html"><span class="ni">&#128197;&#65039;</span>Schedule &amp; Calendar Editor</a>
         <a href="/bacnet-modbus-gateway.html"><span class="ni">&#128256;&#65039;</span>BACnet &harr; Modbus Gateway</a>
         <a href="/bacnet-to-mqtt-home-assistant.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>BACnet to MQTT</a>
@@ -332,7 +334,9 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <div class="nd-sec"><div class="nd-head">Chillers and rooftop units</div>
               <a href="/daikin-microtech-iii-bacnet.html">Daikin MicroTech III chiller</a>
               <a href="/trane-symbio-700-bacnet.html">Trane Symbio 700</a>
+              <a href="/trane-intellipak-bacnet.html">Trane IntelliPak (Symbio 800)</a>
               <a href="/carrier-30rc-bacnet.html">Carrier AquaSnap 30RC</a>
+              <a href="/carrier-rtu-open-bacnet.html">Carrier RTU Open rooftop unit</a>
               <a href="/york-ylaa-bacnet.html">York YLAA chiller</a>
               <a href="/aaon-vccx2-bacnet.html">AAON VCCX2</a>
               <a href="/lennox-core-bacnet.html">Lennox CORE</a>
@@ -348,8 +352,9 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
               <a href="/honeywell-tb3026b-bacnet.html">Honeywell TB3026B thermostat</a>
               <a href="/belimo-lmv-d3-mod-bacnet.html">Belimo VAV-Compact LMV-D3-MOD</a>
             </div>
-            <div class="nd-sec"><div class="nd-head">Data centre cooling</div>
+            <div class="nd-sec"><div class="nd-head">Data centre: cooling and UPS</div>
               <a href="/liebert-icom-bacnet.html">Vertiv Liebert iCOM</a>
+              <a href="/apc-smart-ups-bacnet.html">APC Smart-UPS (NMC 2)</a>
             </div>
             <div class="nd-sec"><div class="nd-head">Boilers</div>
               <a href="/lochinvar-crest-bacnet.html">Lochinvar Crest boiler</a>
@@ -389,6 +394,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
           <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128216;&#65039;</span>BACnet basics<span class="nd-arrow">&#9656;</span></button>
           <div class="nd-flyout"><div class="nd-box">
             <a href="/bacnet-mstp-rs485.html">MS/TP &amp; RS-485</a>
+            <a href="/bacnet-troubleshooting.html">Troubleshooting</a>
             <a href="/bacnet-priority-array.html">Priority Array Explained</a>
             <a href="/bacnet-bbmd-foreign-device.html">BBMD &amp; Foreign Device</a>
           </div></div>
@@ -538,7 +544,7 @@ document.addEventListener('keydown', function(e){
     <div class="feat">
       <div class="feat-icon">&#128269;</div>
       <h3>Device discovery</h3>
-      <p>Broadcast or directed whoIs across BACnet/IP and MS/TP. Find every device, its ID, name and address &mdash; including devices behind routers via BBMD foreign-device registration. <a href="/bacnet-scanner.html" style="color:var(--amber-ink)">Scanner guide &rarr;</a></p>
+      <p>Broadcast or directed whoIs across BACnet/IP and MS/TP. Find every device, its ID, name and address &mdash; including devices behind routers via BBMD foreign-device registration. <a href="/bacnet-scanner.html" style="color:var(--amber-ink)">Scanner guide &rarr;</a> &middot; <a href="/bacnet-client.html" style="color:var(--amber-ink)">BACnet client &rarr;</a></p>
     </div>
     <div class="feat">
       <div class="feat-icon">&#128193;</div>
@@ -596,6 +602,16 @@ document.addEventListener('keydown', function(e){
       <p>A BACnet/IP device on this PC or your local network: your own objects or a controller&rsquo;s EDE file, moving values, a real priority array, COV, a Schedule, Calendar and Trend Log &mdash; test the BMS before the controller arrives. <a href="/bacnet-simulator.html" style="color:var(--amber-ink)">Simulator guide &rarr;</a></p>
     </div>
     <div class="feat">
+      <div class="feat-icon">&#128065;</div>
+      <h3>Monitoring &amp; logging</h3>
+      <p>Leave it running on one PC: values kept by polling, COV or from the controller&rsquo;s own Trend Log, charts and CSV, and an e-mail or Telegram message when a value is wrong or a device stops answering. <a href="/bacnet-monitoring-software.html" style="color:var(--amber-ink)">Monitoring guide &rarr;</a></p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">&#129520;</div>
+      <h3>Troubleshooting guide</h3>
+      <p>No devices found, a trunk that drops out, a write that does not stick: from the symptom to the check that finds the cause, and what each BACnet error means. <a href="/bacnet-troubleshooting.html" style="color:var(--amber-ink)">Troubleshooting &rarr;</a></p>
+    </div>
+    <div class="feat">
       <div class="feat-icon">&#128218;</div>
       <h3>Device library</h3>
       <p>The ready workspaces from this site's <a href="/bacnet-devices.html" style="color:var(--amber-ink)">device guides</a>, searchable inside the app; <strong>Open in BACManager</strong> on a guide loads one straight from the browser, and asks before it replaces yours.</p>
@@ -646,12 +662,14 @@ document.addEventListener('keydown', function(e){
 <section class="section" id="devices">
   <div class="sec-label">// device guides</div>
   <h2 class="sec-title">Step-by-step guides for real equipment</h2>
-  <p class="sec-sub">Points lists, factory settings and the rule that bites &mdash; for 34 devices, each with a free workspace to download.</p>
+  <p class="sec-sub">Points lists, factory settings and the rule that bites &mdash; for 37 devices, each with a free workspace to download.</p>
   <div style="max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem 2rem">
     <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Chillers and rooftop units</div>
       <div style="margin:0.25rem 0"><a href="/daikin-microtech-iii-bacnet.html" style="color:var(--amber-ink)">Daikin MicroTech III chiller</a></div>
       <div style="margin:0.25rem 0"><a href="/trane-symbio-700-bacnet.html" style="color:var(--amber-ink)">Trane Symbio 700</a></div>
+      <div style="margin:0.25rem 0"><a href="/trane-intellipak-bacnet.html" style="color:var(--amber-ink)">Trane IntelliPak (Symbio 800)</a></div>
       <div style="margin:0.25rem 0"><a href="/carrier-30rc-bacnet.html" style="color:var(--amber-ink)">Carrier AquaSnap 30RC</a></div>
+      <div style="margin:0.25rem 0"><a href="/carrier-rtu-open-bacnet.html" style="color:var(--amber-ink)">Carrier RTU Open rooftop unit</a></div>
       <div style="margin:0.25rem 0"><a href="/york-ylaa-bacnet.html" style="color:var(--amber-ink)">York YLAA chiller</a></div>
       <div style="margin:0.25rem 0"><a href="/aaon-vccx2-bacnet.html" style="color:var(--amber-ink)">AAON VCCX2</a></div>
       <div style="margin:0.25rem 0"><a href="/lennox-core-bacnet.html" style="color:var(--amber-ink)">Lennox CORE</a></div>
@@ -667,8 +685,9 @@ document.addEventListener('keydown', function(e){
       <div style="margin:0.25rem 0"><a href="/schneider-se8000-bacnet.html" style="color:var(--amber-ink)">Schneider SE8300 room controller</a></div>
       <div style="margin:0.25rem 0"><a href="/honeywell-tb3026b-bacnet.html" style="color:var(--amber-ink)">Honeywell TB3026B thermostat</a></div>
     </div>
-    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Data centre cooling</div>
+    <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Data centre: cooling and UPS</div>
       <div style="margin:0.25rem 0"><a href="/liebert-icom-bacnet.html" style="color:var(--amber-ink)">Vertiv Liebert iCOM</a></div>
+      <div style="margin:0.25rem 0"><a href="/apc-smart-ups-bacnet.html" style="color:var(--amber-ink)">APC Smart-UPS (NMC 2)</a></div>
     </div>
     <div><div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem">Boilers</div>
       <div style="margin:0.25rem 0"><a href="/lochinvar-crest-bacnet.html" style="color:var(--amber-ink)">Lochinvar Crest boiler</a></div>

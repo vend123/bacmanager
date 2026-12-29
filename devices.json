@@ -1,6 +1,6 @@
 {
  "about": "The device library ModbusManager and BACManager read (Device library, Open in app). One entry per ready workspace on this site.",
- "updated": "2026-12-31",
+ "updated": "2026-12-29",
  "devices": [
   {
    "id": "daikin-itm",
@@ -325,6 +325,33 @@
    "desc": "Fan or pump drive on BACnet MS/TP: start, speed %, fault log in words, any parameter through the mailbox",
    "ws": "ABB_ACH550_Drive_BACnet.json",
    "page": "abb-ach550-bacnet.html"
+  },
+  {
+   "id": "trane-intellipak",
+   "name": "Trane IntelliPak (Symbio 800)",
+   "cat": "hvac",
+   "proto": "BACnet",
+   "desc": "VAV rooftop unit: discharge air, duct static, compressors, BAS commands, demand limit, diagnostics",
+   "ws": "Trane_IntelliPak_Symbio800_BACnet.json",
+   "page": "trane-intellipak-bacnet.html"
+  },
+  {
+   "id": "apc-smart-ups",
+   "name": "APC Smart-UPS (NMC 2)",
+   "cat": "meters",
+   "proto": "BACnet",
+   "desc": "Charge, runtime, load, UPS state, last transfer, events, self test, trends",
+   "ws": "APC_Smart-UPS_BACnet.json",
+   "page": "apc-smart-ups-bacnet.html"
+  },
+  {
+   "id": "carrier-rtu-open",
+   "name": "Carrier RTU Open rooftop unit",
+   "cat": "hvac",
+   "proto": "BACnet",
+   "desc": "Setpoints, BAS On/Off with its source, network sensor at priority 16, alarms, trends",
+   "ws": "Carrier_RTU_Open_BACnet.json",
+   "page": "carrier-rtu-open-bacnet.html"
   }
  ]
 }
